@@ -99,7 +99,10 @@ export const BACKGROUNDS: BackgroundDef[] = [
     startCash: 12000,
     emergency: 0.82,
     carChance: 0.88,
-    connections: 12,
+    // Final project balance change (was 12): with 12, Auto Simulation employment for wealthy
+    // characters exceeded middle class by 18.3 points over 300 runs each, above the approved
+    // 15-point limit. At 8 (equal to upper-middle) the gap is 13.3 points; see tests/auto.test.ts.
+    connections: 8,
     startSkills: 0,
     startStress: 0,
     unpaidEase: 0.9,
