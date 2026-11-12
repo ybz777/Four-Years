@@ -49,3 +49,24 @@ Progress Through Four Years
 Graduate
         ↓
 Job / Graduate School / Other Outcome
+
+## CS 378 Final Project additions
+
+Built on branch `final-project` after the tagged starting point `four-years-project-start`
+(`8d2f552`). Details, test descriptions, and known limitations are in
+[docs/FINAL_PROJECT.md](docs/FINAL_PROJECT.md).
+
+- Four core personality traits (Introverted, Ambitious, Impulsive, Disciplined) with event-level effects
+- Randomize or Custom character creation; a rare (4%), random-only wealthy-family background
+- Twelve new or revised state-dependent events, each with its own image
+- A phone contacts panel with a friendship lifecycle (active, ended, reconciliation)
+- A calm original soundtrack with mute and volume controls
+- Optional rule-based Auto Simulation
+- Backward-compatible save migration and a Vitest test suite
+
+```bash
+npm install
+npm run dev      # play at http://localhost:5173
+npm test         # automated tests
+npm run build    # type-check and production build
+```
