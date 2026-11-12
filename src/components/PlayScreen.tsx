@@ -4,13 +4,15 @@ import { dateLine } from '../game/calendar';
 import { choose, continueGame, getEvent } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
-import { archetypeLabel, bondWord, conditionLine } from '../game/presentation';
+import { conditionLine } from '../game/presentation';
 import { clearGame } from '../game/save';
 import { dollars, gpaText } from '../game/text';
+import { traitById } from '../game/traits';
 import type { GameState } from '../game/types';
 import { EndingScreen } from './EndingScreen';
 import { Figures } from './Figures';
 import { Painting } from './Painting';
+import { PhonePanel } from './PhonePanel';
 import { Portrait, moodOf } from './Portrait';
 
 function continueLabel(state: GameState): string {
@@ -31,7 +33,7 @@ export function PlayScreen({
   onExit: () => void;
 }) {
   const [journal, setJournal] = useState(false);
-  const [tab, setTab] = useState<'people' | 'years'>('people');
+  const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
 
   useEffect(() => {
@@ -49,28 +51,44 @@ export function PlayScreen({
     return () => stopScene();
   }, [state.phase, state.currentEventId, state.death]);
 
+  function pick(choiceId: string) {
+    if (state.phase !== 'play') return;
+    const eventDef = getEvent(state.currentEventId);
+    const choice = eventDef.choices(state).find((item) => item.id === choiceId);
+    if (!choice || choice.disabled?.(state)) return;
+    unlockAudio();
+    const next = choose(state, choice.id);
+    playChoice({
+      eventId: eventDef.id,
+      choiceId: choice.id,
+      wild: choice.wild,
+      serious: choice.serious,
+      fatal: Boolean(next.death),
+    });
+    onChange(next);
+  }
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.key === 'p' || event.key === 'P') {
+        setPhone((open) => !open);
+        return;
+      }
+      if (event.key === 'Escape') {
+        setPhone(false);
+        setJournal(false);
+        return;
+      }
       if (state.phase !== 'play' || journal) return;
       const index = Number(event.key) - 1;
       if (index < 0 || index > 8) return;
-      const eventDef = getEvent(state.currentEventId);
-      const choice = eventDef.choices(state)[index];
-      if (!choice || choice.disabled?.(state)) return;
-      unlockAudio();
-      const next = choose(state, choice.id);
-      playChoice({
-        eventId: eventDef.id,
-        choiceId: choice.id,
-        wild: choice.wild,
-        serious: choice.serious,
-        fatal: Boolean(next.death),
-      });
-      onChange(next);
+      const choice = getEvent(state.currentEventId).choices(state)[index];
+      if (choice) pick(choice.id);
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [state, journal, onChange]);
+  });
 
   if ((state.phase === 'ending' || state.phase === 'dead') && state.ending) {
     return (
@@ -92,7 +110,6 @@ export function PlayScreen({
   const speaker = event?.speaker?.(state) ?? null;
   const paragraphs = (event?.narration(state) ?? '').split('\n\n');
   const choices = event?.choices(state) ?? [];
-  const people = Object.values(state.cast).filter((person) => person.known);
 
   return (
     <div className="stage">
@@ -102,6 +119,7 @@ export function PlayScreen({
         weather={state.sceneWeather}
         year={state.time.year}
         slogan={state.housing.slogan}
+        image={sceneEvent?.image}
       />
       <div className="grain" />
       <div className="vignette" />
@@ -119,6 +137,9 @@ export function PlayScreen({
             <span className="chip">{dollars(state.money)}</span>
             <span className="chip">GPA {gpaText(state.gpa)}</span>
             {state.debt > 0 && <span className="chip">Debt {dollars(state.debt)}</span>}
+            <button className={`icon-btn${phone ? ' on' : ''}`} onClick={() => setPhone((open) => !open)} aria-pressed={phone}>
+              Phone
+            </button>
             <button className="icon-btn" onClick={() => setJournal(true)}>Journal</button>
           </div>
           <p className="condition">{conditionLine(state)}</p>
@@ -163,19 +184,7 @@ export function PlayScreen({
                       key={choice.id}
                       className={`choice${choice.wild ? ' wild' : ''}${choice.serious ? ' serious' : ''}`}
                       disabled={Boolean(reason)}
-                      onClick={() => {
-                        if (!event) return;
-                        unlockAudio();
-                        const next = choose(state, choice.id);
-                        playChoice({
-                          eventId: event.id,
-                          choiceId: choice.id,
-                          wild: choice.wild,
-                          serious: choice.serious,
-                          fatal: Boolean(next.death),
-                        });
-                        onChange(next);
-                      }}
+                      onClick={() => pick(choice.id)}
                     >
                       <strong>{index + 1}. {choice.label}</strong>
                       {(choice.detail || reason) && <small>{reason ?? choice.detail}</small>}
@@ -187,34 +196,26 @@ export function PlayScreen({
           )}
         </article>
       </div>
+      {phone && <PhonePanel state={state} onClose={() => setPhone(false)} />}
       {journal && (
         <div className="overlay" onClick={() => setJournal(false)}>
           <aside className="overlay-card" onClick={(event) => event.stopPropagation()}>
             <div className="tabs">
-              <button className={tab === 'people' ? 'primary' : 'ghost'} onClick={() => setTab('people')}>People</button>
-              <button className={tab === 'years' ? 'primary' : 'ghost'} onClick={() => setTab('years')}>Years</button>
+              <h2 className="journal-title">Journal</h2>
               <button className="ghost" onClick={() => setJournal(false)}>Close</button>
             </div>
-            {tab === 'people' ? (
-              people.map((person) => (
-                <div className="person" key={person.name}>
-                  <Portrait spec={person.portrait} size={56} label="" />
-                  <div>
-                    <h3>{person.name}</h3>
-                    <p>{archetypeLabel(person.archetype)} · {bondWord(person.affection)}</p>
-                    {person.memories[person.memories.length - 1] && <p>{person.memories[person.memories.length - 1]}</p>}
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div>
-                {state.memories.length === 0 && <p className="blurb">Nothing has insisted on being remembered yet.</p>}
-                {state.memories.map((memory) => (
-                  <p key={`${memory.year}-${memory.text}`}><strong>{memory.yearLabel}.</strong> {memory.text}</p>
-                ))}
-                <p className="help">Life no. {state.seed}</p>
-              </div>
-            )}
+            <p className="blurb">
+              {state.character.name} · {state.character.traitIds.map((id) => traitById(id).name).join(', ')}
+              {state.character.origin === 'random' ? ' · randomized (locked)' : ''}
+            </p>
+            <p className="help">Your contacts are on the phone (press P).</p>
+            <div>
+              {state.memories.length === 0 && <p className="blurb">Nothing has insisted on being remembered yet.</p>}
+              {state.memories.map((memory, index) => (
+                <p key={`${memory.year}-${index}-${memory.text}`}><strong>{memory.yearLabel}.</strong> {memory.text}</p>
+              ))}
+              <p className="help">Life no. {state.seed}</p>
+            </div>
             {abandon ? (
               <div className="row">
                 <button

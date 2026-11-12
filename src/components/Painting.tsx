@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { LOCATION_NAMES } from '../game/locations';
 import type { LocationId, Season, Weather } from '../game/types';
 
@@ -39,24 +40,36 @@ export function Painting({
   weather,
   year,
   slogan,
+  image,
 }: {
   location: LocationId;
   season: Season;
   weather: Weather;
   year: number;
   slogan?: string | null;
+  /** Final project: an event-specific painting; falls back to the location painting if it fails to load. */
+  image?: string;
 }) {
-  const outdoor = OUTDOOR.has(location);
-  const night = weather === 'night' && !ALREADY_NIGHT.has(location);
+  const place = `/art/places/${location}.jpg`;
+  const [failed, setFailed] = useState<string | null>(null);
+  const eventImage = image && failed !== image ? image : null;
+  const outdoor = OUTDOOR.has(location) && !eventImage;
+  const night = weather === 'night' && !ALREADY_NIGHT.has(location) && !eventImage;
   const label = LOCATION_NAMES[location];
   return (
     <div
-      className={`painting-wrap season-${season} weather-${weather}${night ? ' dim-night' : ''} year-${year}`}
+      className={`painting-wrap${eventImage ? ' event-art' : ` season-${season} weather-${weather}`}${night ? ' dim-night' : ''} year-${year}`}
       role="img"
       aria-label={label}
     >
-      <img className="painting" src={`/art/places/${location}.jpg`} alt="" />
-      {location === 'apartment' && slogan && <p className="slogan-plaque">{slogan}</p>}
+      <img
+        key={eventImage ?? place}
+        className="painting"
+        src={eventImage ?? place}
+        alt=""
+        onError={() => eventImage && setFailed(eventImage)}
+      />
+      {!eventImage && location === 'apartment' && slogan && <p className="slogan-plaque">{slogan}</p>}
       {outdoor && (weather === 'rain' || weather === 'snow' || (season === 'winter' && weather !== 'night')) && (
         <svg className="weather-veil" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {weather === 'rain' && <Rain />}

@@ -606,3 +606,110 @@ input[type="text"], select {
 @media (prefers-reduced-motion: reduce) {
   .choice, .primary, .ghost { transition: none; }
 }
+
+/* ---- Final project: character creation modes ---- */
+.mode-switch { margin-bottom: 14px; }
+.mode-switch button { padding: 10px 16px; font-weight: 600; }
+.primary.randomize { width: 100%; margin: 4px 0 16px; padding: 14px 18px; font-size: 18px; letter-spacing: 0.04em; }
+.locked-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 4px; }
+.locked-grid > div { border-top: 1px solid var(--line); padding-top: 6px; font-family: Fraunces, Georgia, serif; font-size: 17px; }
+.rare-badge {
+  display: inline-block;
+  margin: 2px 0 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lock-note { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--plum); margin: 6px 0; }
+.trait-line strong { color: var(--ink); }
+.tag {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--plum);
+  color: var(--plum);
+}
+.row.center { justify-content: center; }
+.save-notice {
+  margin: 14px auto 0;
+  max-width: 560px;
+  background: rgba(246, 239, 226, 0.92);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.icon-btn.on { background: rgba(246, 239, 226, 0.92); color: var(--ink); }
+.journal-title { margin: 0 auto 0 0; font-family: Fraunces, Georgia, serif; font-weight: 560; }
+
+/* ---- Final project: phone contacts panel ---- */
+.phone {
+  position: absolute;
+  z-index: 3;
+  top: 112px;
+  right: 22px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100% - 136px);
+  overflow: auto;
+  background: #16110e;
+  color: #f6efe2;
+  border: 6px solid #2c231d;
+  border-radius: 34px;
+  padding: 26px 16px 16px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  animation: phone-in 180ms ease-out;
+}
+@keyframes phone-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.phone-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 84px;
+  height: 8px;
+  margin-left: -42px;
+  border-radius: 999px;
+  background: #2c231d;
+}
+.phone-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.phone-head h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 560; }
+.phone-time { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+.phone-close {
+  border: 0;
+  background: rgba(246, 239, 226, 0.12);
+  color: #f6efe2;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+}
+.contacts { list-style: none; margin: 0; padding: 0; }
+.contact { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(246, 239, 226, 0.12); }
+.contact .portrait { border-radius: 999px; flex: none; }
+.contact.ended .portrait { filter: grayscale(1) brightness(0.7); }
+.contact-body { flex: 1; min-width: 0; }
+.contact-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.contact-role, .contact-stats, .contact-note { margin: 2px 0; font-size: 13px; opacity: 0.82; }
+.contact-note { font-style: italic; opacity: 0.68; }
+.status-pill { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; }
+.status-pill.active { background: rgba(45, 106, 79, 0.85); }
+.status-pill.ended { background: rgba(156, 64, 48, 0.9); }
+.meter { position: relative; height: 6px; margin: 6px 0 2px; border-radius: 999px; background: rgba(246, 239, 226, 0.14); overflow: hidden; }
+.meter-fill { position: absolute; top: 0; bottom: 0; }
+.meter-fill.pos { background: #7fbf98; }
+.meter-fill.neg { background: #d9765f; }
+.meter-mid { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: rgba(246, 239, 226, 0.5); }
+.phone-foot { margin: 12px 0 0; font-size: 12px; opacity: 0.6; }
+
+@media (max-width: 800px) {
+  .locked-grid { grid-template-columns: 1fr; }
+  .phone { top: auto; bottom: 12px; right: 12px; max-height: 60vh; }
+}

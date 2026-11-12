@@ -5,13 +5,24 @@ import { PlayScreen } from './components/PlayScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { rollLife } from './game/create';
 import { startGame } from './game/engine';
-import { clearGame, loadGame, saveGame } from './game/save';
+import { clearGame, loadGameResult, saveGame, type LoadResult } from './game/save';
 import type { GameState, LifeDraft } from './game/types';
 
 type Screen = 'title' | 'create' | 'play';
 
+function noticeFor(result: LoadResult): string | null {
+  if (result.status === 'unreadable') {
+    return `Your previous save could not be read (${result.reason}). A backup copy was kept in this browser.`;
+  }
+  if (result.status === 'loaded' && result.migratedFrom !== null) {
+    return 'Your save from the earlier version of Four Years was upgraded. Your progress is intact.';
+  }
+  return null;
+}
+
 export function App() {
-  const [save, setSave] = useState<GameState | null>(() => loadGame());
+  const [initial] = useState(() => loadGameResult());
+  const [save, setSave] = useState<GameState | null>(initial.state);
   const [screen, setScreen] = useState<Screen>('title');
   const [draft, setDraft] = useState<LifeDraft | null>(null);
 
@@ -30,7 +41,9 @@ export function App() {
       {screen === 'title' && (
         <TitleScreen
           save={save}
+          notice={noticeFor(initial)}
           onNew={() => {
+            unlockAudio();
             setDraft(rollLife());
             setScreen('create');
           }}

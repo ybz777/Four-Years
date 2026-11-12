@@ -5,10 +5,12 @@ import { Painting } from './Painting';
 
 export function TitleScreen({
   save,
+  notice,
   onContinue,
   onNew,
 }: {
   save: GameState | null;
+  notice?: string | null;
   onContinue: () => void;
   onNew: () => void;
 }) {
@@ -33,6 +35,7 @@ export function TitleScreen({
             </button>
           )}
         </div>
+        {notice && <p className="save-notice" role="status">{notice}</p>}
         <p className="note">
           Wealth changes the walls, not the ending. The years can include debt, sex, drinking, violence, and rare death.
           None of it is required. All of it can happen.
