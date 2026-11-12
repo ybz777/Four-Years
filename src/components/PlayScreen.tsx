@@ -160,6 +160,7 @@ export function PlayScreen({
           <div>
             <h1>Four Years</h1>
             <p className="when">{dateLine(state.time)} · Age {state.time.age}</p>
+            <AudioControls />
           </div>
         </div>
         <div>
@@ -179,7 +180,6 @@ export function PlayScreen({
             >
               {auto ? 'Auto: on' : 'Auto'}
             </button>
-            <AudioControls />
           </div>
           <p className="condition">{conditionLine(state)}</p>
         </div>

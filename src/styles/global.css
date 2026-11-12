@@ -625,7 +625,6 @@ input[type="text"], select {
   text-transform: uppercase;
 }
 .lock-note { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--plum); margin: 6px 0; }
-.trait-line strong { color: var(--ink); }
 .tag {
   font-style: normal;
   font-size: 10px;
@@ -743,3 +742,94 @@ input[type="text"], select {
   letter-spacing: 0.04em;
 }
 .auto-banner .ghost { padding: 4px 10px; }
+
+/* ---- Character creation layout: viewport-sized, scrolling panel body, pinned Start Life footer ---- */
+.dossier.create {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 24px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+}
+.create .identity { box-sizing: border-box; max-height: 100%; overflow-y: auto; }
+.identity-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px; }
+.create-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.create-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px 14px;
+  overscroll-behavior: contain;
+}
+.create-body h2 { margin-top: 4px; }
+.create-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-solid);
+  border-radius: 0 0 18px 18px;
+}
+.create-status { margin: 0; min-width: 0; font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.create-status.problem { color: var(--brick); font-weight: 600; }
+.primary.start-life { flex: none; padding: 13px 30px; font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+.primary.start-life:disabled { opacity: 0.45; cursor: not-allowed; }
+.trait-list { list-style: none; margin: 4px 0 10px; padding: 0; }
+.trait-list li { margin: 0 0 8px; line-height: 1.45; color: var(--ink-soft); overflow-wrap: break-word; }
+.trait-list strong { color: var(--ink); margin-right: 4px; }
+.trait-list .tag { margin: 0 6px 0 2px; }
+.locked-grid > div { min-width: 0; overflow-wrap: break-word; }
+
+@media (max-width: 800px) {
+  .dossier.create {
+    overflow-y: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 12px;
+  }
+  .create .identity { max-height: none; overflow: visible; }
+  .create-panel { max-height: none; overflow: visible; }
+  .create-body { overflow: visible; }
+  .create-footer { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 -8px 20px rgba(20, 12, 8, 0.12); }
+}
+
+.trait-desc { margin-top: 1px; }
+.name-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 4px; }
+.name-row .field { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.name-row .primary.randomize { width: auto; flex: none; margin: 0; padding: 11px 20px; font-size: 16px; }
+@media (max-width: 560px) {
+  .name-row { flex-direction: column; align-items: stretch; }
+}
+.create-body > :last-child, .create-body .field:last-child, .create-body .trait-list:last-child { margin-bottom: 0; }
+.create-body .trait-list li:last-child { margin-bottom: 0; }
+.brand .audio-controls { margin-top: 6px; }
+.brand .audio-controls .icon-btn { padding: 4px 10px; font-size: 12px; }
+.create .identity .portrait { display: block; margin: 0 auto; }
+@media (max-width: 800px) {
+  /* Stacked layout: the Start Life footer is pinned to the bottom of the window. */
+  .create-body { padding-bottom: 104px; }
+  .create-footer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 5;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 -6px 28px rgba(20, 12, 8, 0.28);
+  }
+}

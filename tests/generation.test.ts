@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  draftProblem,
   ORDINARY_BACKGROUNDS,
   rollLife,
   shuffleTraits,
@@ -97,5 +98,34 @@ describe('Locking and custom characters', () => {
     const shuffled = shuffleTraits(withCoreTrait(custom, 'introverted'));
     expect(shuffled.traitIds[0]).toBe('introverted');
     expect(shuffled.traitIds.filter((id) => isCoreTrait(id))).toHaveLength(1);
+  });
+});
+
+describe('Start Life validation', () => {
+  it('a randomized draft and a custom draft are both complete and start a game that keeps every attribute', () => {
+    for (const draft of [rollLife(42), withCoreTrait(withBackground(toCustom(rollLife(43)), 'low'), 'introverted')]) {
+      expect(draftProblem(draft)).toBeNull();
+      const state = startGame(draft);
+      expect(state.phase).toBe('play');
+      expect(state.currentEventId).toBe('move-in');
+      expect(state.character).toMatchObject({
+        name: draft.name,
+        pronouns: draft.pronouns,
+        majorId: draft.majorId,
+        backgroundId: draft.backgroundId,
+        traitIds: draft.traitIds,
+        origin: draft.origin,
+      });
+    }
+  });
+
+  it('reports incomplete drafts instead of starting', () => {
+    const draft = toCustom(rollLife(44));
+    expect(draftProblem({ ...draft, name: '   ' })).toBe('Enter a name to start.');
+    expect(draftProblem({ ...draft, backgroundId: 'wealthy' })).toBe('Choose an economic background.');
+    expect(draftProblem({ ...draft, traitIds: ['night-owl', 'blunt', 'optimistic'] })).toBe('Choose one core personality trait.');
+    expect(draftProblem({ ...draft, traitIds: ['ambitious', 'ambitious', 'blunt'] })).toBe('The character needs three different traits.');
+    // A randomized wealthy draft is valid: wealthy is only blocked for custom characters.
+    expect(draftProblem({ ...rollLife(45), backgroundId: 'wealthy' })).toBeNull();
   });
 });

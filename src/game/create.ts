@@ -63,6 +63,18 @@ export function rollLife(seed = newSeed()): LifeDraft {
   };
 }
 
+/**
+ * Why a draft cannot start a game yet, or null when it is complete. Checked before Start Life.
+ */
+export function draftProblem(draft: LifeDraft): string | null {
+  if (!draft.name.trim()) return 'Enter a name to start.';
+  if (!MAJORS.some((major) => major.id === draft.majorId)) return 'Choose a major.';
+  if (draft.traitIds.length !== 3 || new Set(draft.traitIds).size !== 3) return 'The character needs three different traits.';
+  if (draft.traitIds.filter((id) => isCoreTrait(id)).length !== 1) return 'Choose one core personality trait.';
+  if (draft.origin === 'custom' && !ORDINARY_BACKGROUNDS.includes(draft.backgroundId)) return 'Choose an economic background.';
+  return null;
+}
+
 /** Switches a draft to custom editing. A wealthy roll falls back to middle class. */
 export function toCustom(draft: LifeDraft): LifeDraft {
   const backgroundId = draft.backgroundId === 'wealthy' ? 'middle' : draft.backgroundId;

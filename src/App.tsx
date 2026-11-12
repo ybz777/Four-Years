@@ -4,7 +4,7 @@ import { AudioControls } from './components/AudioControls';
 import { CreateScreen } from './components/CreateScreen';
 import { PlayScreen } from './components/PlayScreen';
 import { TitleScreen } from './components/TitleScreen';
-import { rollLife } from './game/create';
+import { draftProblem, rollLife } from './game/create';
 import { startGame } from './game/engine';
 import { clearGame, loadGameResult, saveGame, type LoadResult } from './game/save';
 import type { GameState, LifeDraft } from './game/types';
@@ -28,7 +28,8 @@ export function App() {
   const [draft, setDraft] = useState<LifeDraft | null>(null);
 
   function begin() {
-    if (!draft || !draft.name.trim()) return;
+    // Start Life: only a complete character starts a real game through the engine.
+    if (!draft || draftProblem(draft)) return;
     unlockAudio();
     clearGame();
     const next = startGame(draft);
@@ -59,7 +60,7 @@ export function App() {
           onBack={() => setScreen('title')}
         />
       )}
-      {screen !== 'play' && <AudioControls floating />}
+      {screen === 'title' && <AudioControls floating />}
       {screen === 'play' && save && (
         <PlayScreen
           state={save}
