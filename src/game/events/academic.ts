@@ -13,7 +13,7 @@ export const academicEvents: GameEvent[] = [
     location: 'lecture',
     narration: (s) => {
       const major = majorById(s.character.majorId);
-      return `The professor is halfway through ${major.exam.replace(/^an? /, 'the ')}. Around you, people nod with the confidence of those who will look this up later.\n\nYou understand the shape of the idea and almost none of the middle.`;
+      return `The professor is halfway through a lecture that will end up on ${major.exam}. Around you, people nod with the confidence of those who will look this up later.\n\nYou understand the shape of the idea and almost none of the middle.`;
     },
     choices: () => [
       say('notes', 'Take honest notes', 'You write "I do not get this yet" in the margin, which is the first true sentence of the day. Later, it helps.', {

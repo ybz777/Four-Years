@@ -96,7 +96,7 @@ export const socialEvents: GameEvent[] = [
         tone: 'funny',
         highlight: true,
       }),
-      say('real', 'Join the one that does something', 'The tutoring collective meets in a ugly room and does not have a backdrop. They need people. You stay. It is not content. It is useful.', {
+      say('real', 'Join the one that does something', 'The tutoring collective meets in an ugly room without a backdrop or a banner. They need people. You stay. It is not content. It is useful.', {
         effects: { social: 3, skills: 3, reputation: 3, network: 2, energy: -3 },
         club: 'Harbor Tutoring Collective',
         ties: 1,
@@ -159,7 +159,7 @@ export const socialEvents: GameEvent[] = [
     weather: 'golden',
     narration: (s) => {
       const friend = who(s, 'friend');
-      return `You are cutting across the quad because you are late, and then you are not late, because the light has laid itself down in the grass like it paid tuition.\n\n${friend.name} is on the steps, squinting, already smiling as if they saved you a seat in the afternoon.`;
+      return `You are cutting across the quad because you are late, and then you are not late, because the light has laid itself down in the grass like it paid tuition.\n\n${friend.name} is on the steps, squinting, already smiling as if ${friend.p.sub} saved you a seat in the afternoon.`;
     },
     speaker: (s) => {
       const friend = who(s, 'friend');
@@ -197,7 +197,7 @@ export const socialEvents: GameEvent[] = [
     weather: 'rain',
     narration: (s) => {
       const friend = who(s, 'friend');
-      return `Rain makes a job of the windows. You meant to outline a chapter. ${friend.name} sits down without asking and slides you a coffee they cannot really afford either.\n\nNeither of you is impressive tonight. That seems to be the point.`;
+      return `Rain makes a job of the windows. You meant to outline a chapter. ${friend.name} sits down without asking and slides you a coffee ${friend.p.sub} cannot really afford either.\n\nNeither of you is impressive tonight. That seems to be the point.`;
     },
     choices: () => [
       say('stay-talk', 'Close the laptop', 'You talk until the rain thins. It is not advice. It is company. You walk out into a cleaner air and a worse outline, and you would not undo it.', {

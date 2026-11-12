@@ -26,7 +26,7 @@ export const personalEvents: GameEvent[] = [
     choices: (s) => {
       const p = who(s, 'interest');
       return [
-        say('coffee', 'Get coffee and tell the truth', `You admit you understood about forty percent. ${p.name} laughs like a person who has been waiting to be a person. The coffee is too expensive. The hour is not.`, {
+        say('coffee', 'Get coffee and tell the truth', `You admit you understood about forty percent. ${p.name} laughs, clearly relieved that someone else stopped pretending. The coffee is too expensive. The hour is not.`, {
           effects: { happiness: 6, social: 4, money: -8, stress: -3 },
           stage: 'talking',
           rel: [{ who: 'interest', affection: 14, trust: 8, known: true, archetype: 'romantic', memory: 'Coffee after class. Nobody performed.' }],
@@ -102,7 +102,7 @@ export const personalEvents: GameEvent[] = [
     weather: 'rain',
     narration: (s) => {
       const p = who(s, 'interest');
-      return `${p.name} says you have been somewhere else for weeks. They are not wrong. You have been inside a portal, a shift, a fear you called "busy."\n\nThe rain makes the argument feel more important than it is, which is already quite important.`;
+      return `${p.name} says you have been somewhere else for weeks. It is true. You have been inside a portal, a shift, a fear you called "busy."\n\nThe rain makes the argument feel more important than it is, which is already quite important.`;
     },
     choices: (s) => {
       const p = who(s, 'interest');
@@ -114,7 +114,7 @@ export const personalEvents: GameEvent[] = [
           tone: 'warm',
           highlight: true,
         }),
-        say('defend', 'Explain your schedule like a case', 'You are correct about the calendar and wrong about the night. They go home early. The righteousness does not keep you company.', {
+        say('defend', 'Explain your schedule like a case', 'You are correct about the calendar and wrong about the night. The evening ends early. The righteousness does not keep you company.', {
           effects: { stress: 6, happiness: -4 },
           rel: [{ who: 'interest', affection: -8, trust: -6, memory: 'You won an argument and lost the evening.' }],
           tone: 'brutal',
@@ -652,7 +652,7 @@ export const personalEvents: GameEvent[] = [
           tone: 'serious',
           highlight: true,
         }, { serious: true, detail: 'Costs a fare. You get home.', disabled: (state) => (state.money >= 22 ? null : 'You do not have the fare.') }),
-        say('friend', `Call ${friend.name}`, `${friend.name} comes, annoyed and glad, which is what care looks like at 1 a.m. You owe them breakfast and a better story.`, {
+        say('friend', `Call ${friend.name}`, `${friend.name} comes, annoyed and glad, which is what care looks like at 1 a.m. You owe ${friend.p.obj} breakfast and a better story.`, {
           effects: { social: 2, stress: -3, happiness: 2 },
           rel: [{ who: 'friend', affection: 6, trust: 5, memory: 'They picked you up when you should not have driven.' }],
           memory: `${friend.name} came to get you.`,
