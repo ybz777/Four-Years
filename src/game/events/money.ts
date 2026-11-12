@@ -1,8 +1,10 @@
 import { backgroundById } from '../backgrounds';
+import { expenseCost, formulaPct, scholarshipAward, scholarshipChance, splitAward } from '../formulas';
 import { JOBS } from '../jobs';
-import { dollars } from '../text';
-import { ev, say } from './helpers';
-import type { GameEvent } from './types';
+import { dollars, gpaText } from '../text';
+import { hasTrait } from '../traits';
+import { ev, say, who } from './helpers';
+import type { Choice, GameEvent } from './types';
 
 export const moneyEvents: GameEvent[] = [
   ev({
@@ -172,34 +174,127 @@ export const moneyEvents: GameEvent[] = [
       }),
     ],
   }),
+  // Final project: substantially revised (Scholarship Opportunity). The id is kept so saves
+  // that already saw the old version do not see it again.
   ev({
     id: 'scholarship',
-    title: 'A letter you did not expect',
-    weight: 4,
+    title: 'Scholarship Opportunity',
+    weight: 5,
     once: true,
-    categories: ['money', 'warm'],
+    categories: ['money', 'academic'],
     focuses: ['life'],
-    years: [1, 2],
-    when: (s) => s.character.backgroundId === 'low' || s.character.backgroundId === 'lower-middle',
-    location: 'dorm',
+    years: [2, 3],
+    requires: [
+      { path: 'gpa', op: '>=', value: 3.0 },
+      { path: 'character.backgroundId', op: '!=', value: 'wealthy' },
+    ],
+    image: '/art/events/scholarship.webp',
+    location: 'office',
+    weather: 'golden',
     narration: (s) => {
-      const amount = s.character.backgroundId === 'low' ? 4500 : 2200;
-      return `An email from Calder Financial Aid uses your full name correctly, which is how you know it is real.\n\nA departmental grant: ${dollars(amount)}. Not a miracle. A door held for one semester.`;
+      const award = scholarshipAward(s.character.backgroundId);
+      return `Calder Financial Aid has opened applications for a departmental scholarship: ${dollars(award)} for students with a GPA of 3.0 or higher. Your ${gpaText(s.gpa)} qualifies.\n\nThe application is a 500-word essay due Friday. A faculty letter is optional but "strongly encouraged."`;
     },
     choices: (s) => {
-      const amount = s.character.backgroundId === 'low' ? 4500 : 2200;
+      const award = scholarshipAward(s.character.backgroundId);
+      const resolve = (withLetter: boolean): Choice['resolve'] => ({ state, rng }) => {
+        if (rng.chance(scholarshipChance(state, withLetter))) {
+          const split = splitAward(state.debt, award);
+          return {
+            text: `The email starts with "Congratulations." The ${dollars(award)} goes to your balance first${split.money > 0 ? `, and ${dollars(split.money)} lands in your account` : ''}. You read it twice and then call someone.`,
+            effects: { debt: split.debt, money: split.money, stress: -3, happiness: 8, energy: -6 },
+            memory: `You won a ${dollars(award)} scholarship.`,
+            tone: 'warm',
+            highlight: true,
+          };
+        }
+        return {
+          text: 'The committee thanks you for a "competitive application." The award goes to someone else. The essay was good, and it is now a file you can reuse.',
+          effects: { stress: 3, happiness: -3, energy: -6 },
+          memory: 'You applied for a scholarship and did not get it.',
+          tone: 'serious',
+        };
+      };
+      const mentor = who(s, 'mentor');
       return [
-        say('debt', 'Put it against the debt', 'The balance shrinks by a number you can feel. You do not celebrate loudly. You eat a real dinner.', {
-          effects: { debt: -amount, stress: -8, happiness: 6 },
-          memory: `A grant cut ${dollars(amount)} off what you owed.`,
-          tone: 'warm',
-          highlight: true,
+        {
+          id: 'essay',
+          label: 'Write the essay and apply',
+          detail: `About a ${formulaPct(scholarshipChance(s, false))} chance.`,
+          resolve: resolve(false),
+        },
+        {
+          id: 'letter',
+          label: `Ask Prof. ${mentor.person.name.split(' ').slice(-1)[0]} for a letter, then apply`,
+          detail: `About a ${formulaPct(scholarshipChance(s, true))} chance with the letter.`,
+          disabled: (state) => (state.cast.mentor.affection >= 8 ? null : 'Your professor does not know you well enough to write a letter yet.'),
+          resolve: resolve(true),
+        },
+        say('skip', 'Skip it this year', 'You decide the week cannot hold one more deadline. The scholarship will run again next year, probably.', {
+          effects: { stress: -1 },
+          tone: 'serious',
         }),
-        say('cash', 'Keep it as breathing room', 'You leave the loans alone and put the money where the next emergency can find it. The emergency, sensing this, waits.', {
-          effects: { money: amount, stress: -6, happiness: 5 },
-          memory: `A grant gave you ${dollars(amount)} of air.`,
-          tone: 'warm',
-          highlight: true,
+      ];
+    },
+  }),
+  // Final project.
+  ev({
+    id: 'unexpected-expense',
+    title: 'Unexpected Expense',
+    weight: 4,
+    categories: ['money'],
+    focuses: ['life', 'midterm'],
+    terms: ['fall', 'spring'],
+    requires: [{ path: 'flags.expenseYear', op: '!=', value: { ref: 'time.year' } }],
+    image: '/art/events/unexpected-expense.webp',
+    location: (s) => (s.character.hasCar ? 'street' : 'store'),
+    narration: (s) => {
+      const cost = expenseCost(s);
+      return s.character.hasCar
+        ? `Your car makes a grinding noise at a stoplight and then refuses to make any noise at all. The mechanic is apologetic and specific: ${dollars(cost)}, and it needs to be done this week.`
+        : `Your phone slides off a bench and lands screen-first. The repair counter quotes ${dollars(cost)} for a new screen, and your two-factor login lives on that phone.`;
+    },
+    choices: (s) => {
+      const cost = expenseCost(s);
+      const year = s.time.year;
+      const bg = backgroundById(s.character.backgroundId);
+      const disciplined = hasTrait(s, 'disciplined');
+      return [
+        say('pay', `Pay ${dollars(cost)} from savings`, 'You pay it and move on. The number in your account gets smaller, and that is the end of it.', {
+          effects: { money: -cost, stress: disciplined ? 0 : 3 },
+          flags: { expenseYear: year },
+          tone: 'serious',
+        }, {
+          disabled: (state) => (state.money >= cost ? null : 'You do not have enough saved.'),
+          detail: disciplined ? 'Disciplined: you had an emergency fund for exactly this.' : undefined,
+        }),
+        {
+          id: 'home',
+          label: 'Ask your family for help',
+          detail: `Depends on your family's situation (${formulaPct(bg.emergency)}).`,
+          resolve: ({ rng }) => {
+            if (rng.chance(bg.emergency)) {
+              return {
+                text: `You call home and explain. There is a pause, and then the money arrives with a text that says "be more careful." You are, for now.`,
+                effects: { stress: -2 },
+                flags: { expenseYear: year },
+                memory: 'Your family covered an unexpected bill.',
+                tone: 'warm' as const,
+              };
+            }
+            return {
+              text: `Your family wants to help and cannot this month. You put the ${dollars(cost)} on a card and try not to think about the interest.`,
+              effects: { stress: 6, debt: cost },
+              flags: { expenseYear: year },
+              memory: 'An unexpected bill went onto your debt.',
+              tone: 'brutal' as const,
+            };
+          },
+        },
+        say('card', 'Put it on a credit card', `The card covers it. The statement will cover you, with a ${dollars(25)} fee for the privilege.`, {
+          effects: { debt: cost + 25, stress: 4 },
+          flags: { expenseYear: year },
+          tone: 'serious',
         }),
       ];
     },

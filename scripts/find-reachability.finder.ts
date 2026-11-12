@@ -45,6 +45,13 @@ const SCORERS: Record<string, Scorer> = {
   'friend-crashout': (_s, _c, o) => rel(o, 'friend', 'affection'),
   'friendship-conflict': (s, c, o) =>
     s.currentEventId === 'friend-crashout' ? (c.id === 'negative' ? 100 : 0) : rel(o, 'friend', 'affection') - 2 * rel(o, 'friend', 'trust'),
+  scholarship: (_s, _c, o) => 2 * fx(o, 'termScore') - fx(o, 'stress') + (o.recommendations ?? 0) * 5,
+  'unexpected-expense': (_s, _c, o) => fx(o, 'money'),
+  'roommate-conflict': (_s, _c, o) => -rel(o, 'roommate', 'affection'),
+  'internship-offer': (_s, _c, o) => 2 * fx(o, 'termScore') + 5 * (o.projects ?? 0) + fx(o, 'network'),
+  'graduation-job-offer': (_s, _c, o) =>
+    fx(o, 'termScore') + (o.applications ?? 0) * 0.5 + (o.interviews ?? 0) * 20 - (o.flags?.rescinded ? 50 : 0),
+  'friend-support': (_s, _c, o) => 2 * rel(o, 'friend', 'affection') + 2 * rel(o, 'friend', 'trust') + fx(o, 'stress'),
   'friend-reconcile': (s, c, o) => {
     if (s.currentEventId === 'friend-crashout') return c.id === 'negative' ? 100 : 0;
     if (s.currentEventId === 'friendship-conflict') return c.id === 'cut-off' ? 100 : 0;

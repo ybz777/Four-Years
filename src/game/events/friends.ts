@@ -1,13 +1,68 @@
 import { RECONCILE_DELAY_BEATS, RECONCILE_MIN_AFFECTION } from '../friendship';
+import { dollars } from '../text';
 import { hasTrait } from '../traits';
 import type { LocationId } from '../types';
 import { ev, say, who } from './helpers';
-import type { GameEvent } from './types';
+import type { Choice, GameEvent } from './types';
 
 const homeLocation = (s: { housing: { kind: string } }): LocationId => (s.housing.kind === 'apartment' ? 'apartment' : 'dorm');
 
-/** Friendship events added for the final project. */
+/** Friendship and roommate events added for the final project. */
 export const friendEvents: GameEvent[] = [
+  ev({
+    id: 'roommate-conflict',
+    title: 'Roommate Conflict',
+    weight: 4,
+    once: true,
+    categories: ['housing', 'social'],
+    focuses: ['life', 'midterm'],
+    years: [1, 2],
+    requires: [{ path: 'cast.roommate.affection', op: '<', value: 20 }],
+    image: '/art/events/roommate-conflict.webp',
+    location: homeLocation,
+    weather: 'night',
+    narration: (s) => {
+      const room = who(s, 'roommate');
+      return `It is 1 a.m., and ${room.name} is on a video call at full volume for the third night this week. The sink holds a tower of dishes that neither of you will admit to starting.\n\nYou have a 9 a.m. class. ${room.p.cap} has headphones. ${room.p.cap} is not wearing them.`;
+    },
+    speaker: (s) => {
+      const room = who(s, 'roommate');
+      return { name: room.name, line: 'Sorry, sorry. Five more minutes, I swear.', portrait: room.person.portrait };
+    },
+    choices: (s) => {
+      const room = who(s, 'roommate');
+      const choices: Choice[] = [
+        say('talk', 'Talk it out tomorrow', `You wait until you are both awake and say it plainly: the calls, the dishes, the 9 a.m. class. ${room.name} is embarrassed, then relieved. You agree on quiet hours and a dish rule. It holds better than either of you expected.`, {
+          effects: { stress: -3, happiness: 2 },
+          rel: [{ who: 'roommate', affection: 10, trust: 8, memory: 'You set quiet hours together.' }],
+          memory: `You and ${room.name} talked through the late-night calls.`,
+          tone: 'warm',
+          highlight: true,
+        }),
+        say('mediate', s.housing.kind === 'dorm' ? 'Ask the RA to mediate' : 'Call a formal house meeting', `A neutral third party, a printed agreement, and two signatures. The noise stops. So does the easy part of living together. ${room.name} is polite now, carefully.`, {
+          effects: { stress: -2 },
+          rel: [{ who: 'roommate', affection: -4, trust: 2, memory: 'You brought in a mediator.' }],
+          tone: 'serious',
+        }),
+        say('note', 'Leave a passive-aggressive note', `You write "Some of us have class :)" and tape it to the bathroom mirror. The smiley face does a lot of work. ${room.name} reads it, says nothing, and starts leaving the dishes on purpose.`, {
+          effects: { stress: 2, happiness: -1 },
+          rel: [{ who: 'roommate', affection: -10, trust: -8, memory: 'The note on the mirror.' }],
+          memory: 'You and your roommate started a cold war over a note.',
+          tone: 'funny',
+        }),
+      ];
+      if (hasTrait(s, 'introverted')) {
+        choices.push(
+          say('headphones', 'Put on noise-canceling headphones and let it go', 'You build your own quiet instead of negotiating for it. It works, mostly. You sleep. You also notice you have stopped talking to each other at all.', {
+            effects: { stress: -3 },
+            rel: [{ who: 'roommate', affection: -2 }],
+            tone: 'serious',
+          }, { detail: 'Introverted: a quieter way out.' }),
+        );
+      }
+      return choices;
+    },
+  }),
   ev({
     id: 'friend-crashout',
     title: "Friend's Crashout",
@@ -138,6 +193,59 @@ export const friendEvents: GameEvent[] = [
           effects: { stress: -1 },
           memory: `You chose not to reconcile with ${friend.name}.`,
           tone: 'serious',
+        }),
+      ];
+    },
+  }),
+  ev({
+    id: 'friend-support',
+    title: 'Unexpected Support from a Friend',
+    weight: 5,
+    categories: ['warm', 'social'],
+    focuses: ['life', 'midterm', 'finals'],
+    requires: [
+      { path: 'cast.friend.status', op: '==', value: 'active' },
+      { path: 'cast.friend.affection', op: '>=', value: 40 },
+      { path: 'cast.friend.trust', op: '>=', value: 25 },
+      { anyOf: [
+        { path: 'stats.stress', op: '>=', value: 70 },
+        { path: 'money', op: '<', value: 150 },
+      ] },
+      { path: 'flags.friendSupportYear', op: '!=', value: { ref: 'time.year' } },
+    ],
+    image: '/art/events/friend-support.webp',
+    location: 'dining',
+    narration: (s) => {
+      const friend = who(s, 'friend');
+      const broke = s.money < 150;
+      return broke
+        ? `${friend.name} has noticed that you keep "not being hungry" at dinner. Tonight ${friend.p.sub} slides a tray across the table and a folded envelope with it.\n\n"Rent money is a stupid thing to be proud about," ${friend.p.sub} says. "Pay me back whenever."`
+        : `${friend.name} has noticed that you have stopped finishing sentences. Tonight ${friend.p.sub} shows up with takeout, sits down, and announces that the two of you are doing nothing for an hour.\n\n"You look like you're carrying a piano," ${friend.p.sub} says.`;
+    },
+    choices: (s) => {
+      const friend = who(s, 'friend');
+      const year = s.time.year;
+      const broke = s.money < 150;
+      return [
+        say('accept', 'Accept the help', broke
+          ? `You take the envelope. It is $200 and a note that says "no interest, obviously." The relief is so sharp it embarrasses you. You thank ${friend.name} twice.`
+          : `You let the hour happen. You eat, you laugh at something stupid, and by the end the weight is smaller. ${friend.name} does not make it a big deal, which is the best part.`, {
+          effects: broke ? { money: 200, happiness: 3 } : { stress: -12, happiness: 4 },
+          flags: { friendSupportYear: year },
+          rel: [{ who: 'friend', affection: 4, memory: broke ? 'They lent you money without making it weird.' : 'They sat with you when you were overwhelmed.' }],
+          memory: `${friend.name} showed up when you needed it.`,
+          tone: 'warm',
+          highlight: true,
+        }, { detail: broke ? `${dollars(200)}, no strings.` : undefined }),
+        say('decline', 'Thank them, but say you are fine', `You say you are okay, and ${friend.name} lets you pretend. ${friend.p.cap} leaves the offer open. You both know where it is.`, {
+          flags: { friendSupportYear: year },
+          tone: 'serious',
+        }),
+        say('refuse', 'Tell them you do not need their pity', `It comes out harder than you meant. ${friend.name} goes quiet, picks up the tray, and says "okay." The help was real. So was the insult.`, {
+          effects: { stress: 2 },
+          flags: { friendSupportYear: year },
+          rel: [{ who: 'friend', affection: -6, memory: 'You turned their help into an argument.' }],
+          tone: 'brutal',
         }),
       ];
     },

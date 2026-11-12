@@ -73,6 +73,16 @@ export function assess(state: GameState, rng: Rng): Outlook {
       shaky: score < 118,
     };
   }
+  // Graduation Job Offer (final project): an accepted early offer stands only if the student graduates.
+  const earlyEmployer = state.flags.earlyOfferEmployer;
+  const earlyRole = state.flags.earlyOfferRole;
+  if (graduated && typeof earlyEmployer === 'string' && typeof earlyRole === 'string') {
+    offer = {
+      employer: earlyEmployer,
+      role: earlyRole,
+      shaky: state.flags.earlyOfferNegotiated ? false : score < 118,
+    };
+  }
 
   let grad: GradAdmit | null = null;
   const gradFloor = Math.min(major.gradMin, 3.2);

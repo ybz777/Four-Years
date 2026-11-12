@@ -32,6 +32,12 @@ export const PROJECT_EVENT_IDS = [
   'friend-crashout',
   'friendship-conflict',
   'friend-reconcile',
+  'scholarship',
+  'unexpected-expense',
+  'roommate-conflict',
+  'internship-offer',
+  'graduation-job-offer',
+  'friend-support',
 ] as const;
 
 const seenIds = new Set<string>();

@@ -1,8 +1,10 @@
 import { backgroundById } from '../backgrounds';
+import { formulaPct, internshipNegotiationChance, jobOfferNegotiationChance } from '../formulas';
 import { friendActive, friendUnavailable } from '../friendship';
 import { majorById } from '../majors';
+import { hasTrait } from '../traits';
 import { ev, say, who } from './helpers';
-import type { GameEvent } from './types';
+import type { GameEvent, Outcome } from './types';
 
 const ORGS = [
   'Northline Systems',
@@ -492,6 +494,154 @@ export const careerEvents: GameEvent[] = [
       }, { disabled: friendUnavailable }),
     ],
   }),
+  // Final project.
+  ev({
+    id: 'internship-offer',
+    title: 'Internship Opportunity',
+    weight: 5,
+    once: true,
+    categories: ['career', 'work'],
+    focuses: ['life'],
+    years: [2, 3],
+    terms: ['spring'],
+    requires: [
+      { path: 'gpa', op: '>=', value: 2.8 },
+      { anyOf: [
+        { path: 'projects', op: '>=', value: 1 },
+        { path: 'stats.network', op: '>=', value: 25 },
+      ] },
+    ],
+    image: '/art/events/internship-offer.webp',
+    location: 'career',
+    narration: (s) => {
+      const org = offerOrg(s, 0);
+      const why = s.projects >= 1 ? 'They saw a project you built' : 'Someone in your network passed your name along';
+      return `${org} emails about a part-time spring internship: twelve hours a week, paid, with a real supervisor. ${why}, and they would like an answer by Monday.\n\nIt would sit on top of your classes, not instead of them.`;
+    },
+    choices: (s) => {
+      const org = offerOrg(s, 0);
+      const major = majorById(s.character.majorId);
+      const title = `${major.roles[0] ?? 'Associate'} intern`;
+      const chance = internshipNegotiationChance(s);
+      return [
+        say('accept', 'Accept the offer', `You say yes. The work is real and so is the paycheck. Your evenings get shorter, and your resume gets a line you can talk about for ten minutes.`, {
+          effects: { money: 1200, skills: 8, termScore: -4, energy: -8 },
+          internship: { title, org, paid: true },
+          memory: `You took a paid internship at ${org}.`,
+          tone: 'warm',
+          highlight: true,
+        }, { detail: '$1,200 for the term; classes will feel it.' }),
+        {
+          id: 'negotiate',
+          label: 'Negotiate the hours and pay',
+          detail: `About a ${formulaPct(chance)} chance.${hasTrait(s, 'ambitious') ? ' Ambitious: you know what to ask for.' : ''}`,
+          resolve: ({ state, rng }): Outcome => {
+            if (rng.chance(internshipNegotiationChance(state))) {
+              return {
+                text: `${org} agrees to fewer hours and a higher rate. You start the job on better terms than you were offered.`,
+                effects: { money: 1600, skills: 8, termScore: -2, energy: -6 },
+                internship: { title, org, paid: true },
+                memory: `You negotiated a better internship at ${org}.`,
+                tone: 'warm' as const,
+                highlight: true,
+              };
+            }
+            return {
+              text: `${org} replies that they have "decided to move forward with other candidates." The negotiation is over, and so is the offer.`,
+              effects: { stress: 4, happiness: -3 },
+              memory: 'An internship offer disappeared when you negotiated.',
+              tone: 'brutal' as const,
+              highlight: true,
+            };
+          },
+        },
+        say('decline', 'Decline and protect your semester', 'You thank them and say no. The semester stays manageable. You keep their email in case they ask again.', {
+          effects: { stress: -2 },
+          tone: 'serious',
+        }),
+      ];
+    },
+  }),
+  // Final project.
+  ev({
+    id: 'graduation-job-offer',
+    title: 'Graduation Job Offer',
+    weight: 8,
+    once: true,
+    categories: ['career'],
+    focuses: ['life', 'midterm'],
+    years: [4],
+    terms: ['spring'],
+    requires: [
+      { path: 'applications', op: '>=', value: 12 },
+      { path: 'interviews', op: '>=', value: 1 },
+      { path: 'gpa', op: '>=', value: 2.0 },
+      { path: 'flags.rescinded', op: '!=', value: true },
+    ],
+    image: '/art/events/graduation-job-offer.webp',
+    location: 'graduation',
+    weather: 'golden',
+    narration: (s) => {
+      const org = offerOrg(s, 1);
+      const role = offerRole(s);
+      return `After ${s.applications} applications and ${s.interviews} ${s.interviews === 1 ? 'interview' : 'interviews'}, ${org} sends a written offer: ${role}, starting after graduation.\n\nThe offer depends on you actually graduating. They would like a signature within the week.`;
+    },
+    choices: (s) => {
+      const org = offerOrg(s, 1);
+      const role = offerRole(s);
+      const chance = jobOfferNegotiationChance(s);
+      return [
+        say('accept', 'Accept the offer', `You sign. For the first time in four years, the future has a start date. Now you just have to finish the semester.`, {
+          effects: { stress: -8, happiness: 6 },
+          flags: { earlyOfferEmployer: org, earlyOfferRole: role },
+          memory: `You accepted an offer from ${org} before graduation.`,
+          tone: 'warm',
+          highlight: true,
+        }),
+        {
+          id: 'negotiate',
+          label: 'Negotiate before signing',
+          detail: `About a ${formulaPct(chance)} chance.${hasTrait(s, 'ambitious') ? ' Ambitious: you came prepared.' : ''}`,
+          resolve: ({ state, rng }): Outcome => {
+            if (rng.chance(jobOfferNegotiationChance(state))) {
+              return {
+                text: `You ask for a better salary and a firm start date. ${org} says yes to both. The offer is stronger, and so is your confidence.`,
+                effects: { stress: -8, happiness: 8 },
+                flags: { earlyOfferEmployer: org, earlyOfferRole: role, earlyOfferNegotiated: true },
+                memory: `You negotiated a stronger offer from ${org}.`,
+                tone: 'warm' as const,
+                highlight: true,
+              };
+            }
+            return {
+              text: `${org} writes back that the role "is no longer available." You read it three times. It does not change.`,
+              effects: { stress: 6, happiness: -6 },
+              flags: { rescinded: true },
+              memory: `An offer from ${org} was rescinded after you negotiated.`,
+              tone: 'brutal' as const,
+              highlight: true,
+            };
+          },
+        },
+        say('decline', 'Decline and keep searching', 'You decide this is not the job you want. You send five more applications that night.', {
+          effects: { stress: 3 },
+          applications: 5,
+          memory: 'You turned down an early offer to keep looking.',
+          tone: 'serious',
+        }),
+      ];
+    },
+  }),
 ];
+
+/** Deterministic employer for an offer, so the narration and the outcome agree. */
+function offerOrg(state: { seed: number; time: { year: number } }, salt: number): string {
+  return ORGS[(state.seed + state.time.year * 7 + salt * 5) % ORGS.length] as string;
+}
+
+function offerRole(state: { seed: number; character: { majorId: Parameters<typeof majorById>[0] } }): string {
+  const roles = majorById(state.character.majorId).roles;
+  return roles[state.seed % roles.length] ?? 'Associate';
+}
 
 export { ORGS };
