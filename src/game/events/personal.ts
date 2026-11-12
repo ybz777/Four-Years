@@ -1,4 +1,5 @@
 import { backgroundById } from '../backgrounds';
+import { friendUnavailable } from '../friendship';
 import { firstName } from '../names';
 import { ev, say, who } from './helpers';
 import type { Choice, GameEvent } from './types';
@@ -328,7 +329,7 @@ export const personalEvents: GameEvent[] = [
         memory: 'A friend came with you to the clinic and stayed.',
         tone: 'warm',
         highlight: true,
-      }, { serious: true }),
+      }, { serious: true, disabled: friendUnavailable }),
     ],
   }),
   ev({
@@ -409,7 +410,7 @@ export const personalEvents: GameEvent[] = [
           memory: `After ${p.name}, your friend showed up without a speech.`,
           tone: 'warm',
           highlight: true,
-        }, { serious: true }),
+        }, { serious: true, disabled: friendUnavailable }),
       ];
     },
   }),
@@ -659,7 +660,7 @@ export const personalEvents: GameEvent[] = [
           highlight: true,
         }, {
           serious: true,
-          disabled: (state) => (state.cast.friend.affection >= 18 ? null : `${friend.name} is not picking up for you.`),
+          disabled: (state) => friendUnavailable(state) ?? (state.cast.friend.affection >= 18 ? null : `${friend.name} is not picking up for you.`),
         }),
         say('walk', 'Walk', 'Forty minutes. A podcast you do not hear. You arrive cold and intact. Your shoes will remember the puddle. You will remember that you chose the long way.', {
           effects: { energy: -8, stress: -2, health: 1, happiness: 1 },

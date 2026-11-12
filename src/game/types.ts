@@ -73,7 +73,15 @@ export type TraitId =
   | 'lonely'
   | 'optimistic'
   | 'cynical'
-  | 'caretaker';
+  | 'caretaker'
+  | 'introverted'
+  | 'disciplined';
+
+/** Planned addition: friendship lifecycle. Only the `friend` role can become 'ended'. */
+export type FriendStatus = 'active' | 'ended';
+
+/** Planned addition: how the character was created. Randomized characters are locked. */
+export type CharacterOrigin = 'custom' | 'random';
 
 export type Archetype =
   | 'genuine'
@@ -115,6 +123,7 @@ export interface Character {
   portrait: PortraitSpec;
   hasCar: boolean;
   luck: number;
+  origin: CharacterOrigin;
 }
 
 export interface Stats {
@@ -138,6 +147,7 @@ export interface Person {
   known: boolean;
   memories: string[];
   portrait: PortraitSpec;
+  status: FriendStatus;
 }
 
 export interface Cast {
@@ -252,7 +262,7 @@ export interface OutcomeView {
 }
 
 export interface GameState {
-  version: 1;
+  version: 2;
   seed: number;
   rng: number;
   phase: Phase;
@@ -351,4 +361,5 @@ export interface LifeDraft {
   portrait: PortraitSpec;
   hasCar: boolean;
   luck: number;
+  origin: CharacterOrigin;
 }

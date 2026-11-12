@@ -1,4 +1,6 @@
 import { backgroundById } from './backgrounds';
+import { CONDUCT_WARNING_PENALTY } from './formulas';
+import { friendUnavailable } from './friendship';
 import { majorById } from './majors';
 import { clamp, type Rng } from './rng';
 import { dollars, gpaText, pronouns, yearName } from './text';
@@ -56,6 +58,7 @@ export function assess(state: GameState, rng: Rng): Outlook {
   if (state.record) score -= 18;
   if (state.probation) score -= 6;
   if (state.flags.rescinded) score -= 4;
+  if (state.flags.conductWarning) score -= CONDUCT_WARNING_PENALTY;
   const marketRoll = rng.next();
   const market: Outlook['market'] = marketRoll < 0.3 ? 'bleak' : marketRoll > 0.82 ? 'open' : 'ordinary';
   if (market === 'bleak') score -= 11;
@@ -282,7 +285,7 @@ export const ceremonyEvent: GameEvent = ev({
           memory: `${friend.name} picked up when graduation did not.`,
           tone: 'warm',
           highlight: true,
-        }),
+        }, { disabled: friendUnavailable }),
         say('leave', 'Leave campus', 'You walk out past the banners. Find your forever, they say, to someone else. You find the bus.', {
           effects: { stress: -1, happiness: -1 },
           memory: 'You left campus without a ceremony.',
@@ -303,7 +306,7 @@ export const ceremonyEvent: GameEvent = ev({
         memory: 'At graduation, someone found you in the crowd.',
         tone: 'warm',
         highlight: true,
-      }),
+      }, { disabled: friendUnavailable }),
       say('library', 'Skip it and sit in the library', 'The ceremony booms somewhere behind the stacks. You sit where you actually lived. It is a private graduation, witnessed by a chair.', {
         effects: { happiness: 4, stress: -3 },
         memory: 'You skipped the pomp and sat in the library one last time.',

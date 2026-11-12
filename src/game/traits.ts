@@ -194,9 +194,55 @@ export const TRAITS: TraitDef[] = [
     startHappiness: 2,
     startSkills: 0,
   },
+  // Final project: two new core personality traits.
+  {
+    id: 'introverted',
+    name: 'Introverted',
+    blurb: 'You recharge alone. A loud room costs you more than it costs most people.',
+    stressMul: 1,
+    study: 1,
+    socialMul: 0.9,
+    spendMul: 0.95,
+    startStress: 0,
+    startHappiness: 0,
+    startSkills: 1,
+  },
+  {
+    id: 'disciplined',
+    name: 'Disciplined',
+    blurb: 'You keep the routine when motivation leaves the building.',
+    stressMul: 0.95,
+    study: 2,
+    socialMul: 1,
+    spendMul: 0.9,
+    startStress: 0,
+    startHappiness: 0,
+    startSkills: 1,
+  },
 ];
 
+/**
+ * The four core personality traits. Every randomized character gets exactly one, in
+ * trait slot 1. Ambitious and Impulsive existed at the starting commit and keep their values.
+ */
+export const CORE_TRAITS = ['introverted', 'ambitious', 'impulsive', 'disciplined'] as const satisfies readonly TraitId[];
+
+export type CoreTraitId = (typeof CORE_TRAITS)[number];
+
+export function isCoreTrait(id: TraitId): id is CoreTraitId {
+  return (CORE_TRAITS as readonly TraitId[]).includes(id);
+}
+
+/** The 13 existing traits that fill slots 2–3. */
+export const SECONDARY_TRAITS: TraitId[] = [];
+
+/** The character's core trait: the first core trait among its traits (saves may have none). */
+export function coreTraitOf(traitIds: readonly TraitId[]): CoreTraitId | null {
+  return (traitIds.find((id) => isCoreTrait(id)) as CoreTraitId | undefined) ?? null;
+}
+
 const BY_ID = new Map(TRAITS.map((trait) => [trait.id, trait]));
+for (const trait of TRAITS) if (!isCoreTrait(trait.id)) SECONDARY_TRAITS.push(trait.id);
 
 export function traitById(id: TraitId): TraitDef {
   const trait = BY_ID.get(id);
@@ -210,6 +256,11 @@ export function traitList(ids: readonly TraitId[]): TraitDef[] {
 
 export function hasTrait(state: GameState, id: TraitId): boolean {
   return state.character.traitIds.includes(id);
+}
+
+/** 1 if the character has the trait, else 0 — used in the planned probability formulas. */
+export function traitFlag(state: GameState, id: TraitId): number {
+  return hasTrait(state, id) ? 1 : 0;
 }
 
 export function stressMultiplier(ids: readonly TraitId[]): number {

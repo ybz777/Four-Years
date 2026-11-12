@@ -71,3 +71,19 @@ export function assignApartment(rng: Rng): Housing {
     rent: company.rent + rng.int(-50, 90),
   };
 }
+
+/**
+ * Moving Out lease plans (final project). `housing.rent` is monthly; `economy.ts`
+ * `applyWeeks` charges rent / 4 × (1 − rentHelp) per week, so these are $195 and
+ * $290 per week before family rent help.
+ */
+export const PLAN_RENT = { shared: 780, solo: 1160 } as const;
+
+/** Deposits charged when the Moving Out choice is made. */
+export const PLAN_DEPOSIT = { shared: 500, solo: 700 } as const;
+
+export function planRent(plan: unknown): number | null {
+  if (plan === 'shared') return PLAN_RENT.shared;
+  if (plan === 'solo') return PLAN_RENT.solo;
+  return null;
+}

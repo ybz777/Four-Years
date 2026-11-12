@@ -1,4 +1,5 @@
 import { backgroundById } from '../backgrounds';
+import { friendUnavailable } from '../friendship';
 import { JOBS } from '../jobs';
 import { majorById } from '../majors';
 import { dollars } from '../text';
@@ -34,7 +35,7 @@ export const lifeEvents: GameEvent[] = [
           effects: { happiness: 5, social: 4, stress: -4, money: -12, termScore: -1 },
           rel: [{ who: 'friend', affection: 5, memory: 'You made time that was not productive.' }],
           tone: 'warm',
-        }),
+        }, { disabled: friendUnavailable }),
       ];
       if (s.job) {
         choices.push(
@@ -189,7 +190,7 @@ export const lifeEvents: GameEvent[] = [
         memory: 'You cooked a bad soup with a friend and winter loosened.',
         tone: 'warm',
         highlight: true,
-      }),
+      }, { disabled: friendUnavailable }),
       say('grind', 'Use the gray as cover and work', 'You disappear into the semester. February will not remember you. Your GPA might. Your friends send a meme you answer too late.', {
         effects: { termScore: 5, stress: 3, social: -2, energy: -4 },
         rel: [{ who: 'friend', affection: -2 }],

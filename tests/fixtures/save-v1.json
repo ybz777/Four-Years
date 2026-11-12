@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "seed": 330,
+  "rng": 3975261641,
+  "phase": "outcome",
+  "finale": "none",
+  "beatIndex": 9,
+  "time": {
+    "year": 2,
+    "term": "fall",
+    "week": 6,
+    "label": "September",
+    "focus": "life",
+    "age": 19,
+    "span": 5
+  },
+  "character": {
+    "name": "Amina Traore",
+    "pronouns": "she",
+    "majorId": "psychology",
+    "backgroundId": "upper-middle",
+    "traitIds": [
+      "blunt",
+      "bookish",
+      "impulsive"
+    ],
+    "portrait": {
+      "look": "11",
+      "skin": 4,
+      "hair": 3,
+      "hairColor": 0,
+      "face": 0,
+      "shirt": 5,
+      "accessory": 2
+    },
+    "hasCar": true,
+    "luck": 0
+  },
+  "stats": {
+    "energy": 80.9,
+    "stress": 28.955199999999998,
+    "health": 95.29999999999998,
+    "happiness": 76.08000000000001,
+    "social": 56.1372,
+    "reputation": 37,
+    "skills": 21.2,
+    "network": 16
+  },
+  "money": 8052.929,
+  "debt": 31162,
+  "gpa": 3.69,
+  "credits": 30,
+  "qualityPoints": 110.69999999999999,
+  "termScore": 80,
+  "terms": [
+    {
+      "label": "Freshman Fall",
+      "gpa": 3.67
+    },
+    {
+      "label": "Freshman Spring",
+      "gpa": 3.71
+    }
+  ],
+  "probation": false,
+  "housing": {
+    "kind": "apartment",
+    "building": "The Amenity",
+    "company": "Luxury Student Housing Group",
+    "slogan": "Because You Deserve Quartz",
+    "quirk": "pool",
+    "rent": 1439
+  },
+  "job": {
+    "id": "delivery",
+    "title": "Delivery driver",
+    "weekly": 255,
+    "stress": 4.5,
+    "skill": 1,
+    "load": "heavy"
+  },
+  "jobsHeld": [
+    "Delivery driver"
+  ],
+  "cast": {
+    "roommate": {
+      "name": "Yuna Cho",
+      "pronouns": "she",
+      "role": "roommate",
+      "archetype": "roommate",
+      "affection": 24,
+      "trust": 16,
+      "known": true,
+      "memories": [
+        "You hung the chore wheel."
+      ],
+      "portrait": {
+        "look": "09",
+        "skin": 0,
+        "hair": 2,
+        "hairColor": 0,
+        "face": 2,
+        "shirt": 5,
+        "accessory": 0
+      }
+    },
+    "friend": {
+      "name": "Freya Frost",
+      "pronouns": "she",
+      "role": "friend",
+      "archetype": "genuine",
+      "affection": 25,
+      "trust": 18,
+      "known": true,
+      "memories": [
+        "You studied together.",
+        "You took the coffee and not the hour."
+      ],
+      "portrait": {
+        "look": "14",
+        "skin": 0,
+        "hair": 2,
+        "hairColor": 2,
+        "face": 0,
+        "shirt": 3,
+        "accessory": 0
+      }
+    },
+    "network": {
+      "name": "Imani Okoye",
+      "pronouns": "she",
+      "role": "network",
+      "archetype": "network",
+      "affection": 10,
+      "trust": 2,
+      "known": true,
+      "memories": [],
+      "portrait": {
+        "look": "03",
+        "skin": 5,
+        "hair": 1,
+        "hairColor": 0,
+        "face": 0,
+        "shirt": 0,
+        "accessory": 2
+      }
+    },
+    "interest": {
+      "name": "Enzo Bianchi",
+      "pronouns": "he",
+      "role": "interest",
+      "archetype": "romantic",
+      "affection": 8,
+      "trust": 4,
+      "known": true,
+      "memories": [
+        "You traded numbers."
+      ],
+      "portrait": {
+        "look": "04",
+        "skin": 2,
+        "hair": 1,
+        "hairColor": 2,
+        "face": 0,
+        "shirt": 2,
+        "accessory": 0
+      }
+    },
+    "mentor": {
+      "name": "Sungho Suzuki",
+      "pronouns": "he",
+      "role": "mentor",
+      "archetype": "mentor",
+      "affection": 8,
+      "trust": 6,
+      "known": true,
+      "memories": [],
+      "portrait": {
+        "look": "06",
+        "skin": 0,
+        "hair": 5,
+        "hairColor": 0,
+        "face": 1,
+        "shirt": 6,
+        "accessory": 0
+      }
+    }
+  },
+  "stage": "talking",
+  "flags": {
+    "resolvedTerm": "1-spring",
+    "moveInPhotos": true,
+    "drank": true
+  },
+  "seen": [
+    "move-in",
+    "meet-someone",
+    "package-theft",
+    "rain-friend"
+  ],
+  "recent": [
+    "rain-friend",
+    "energy-drinks",
+    "summer-fork",
+    "apartment-august",
+    "party"
+  ],
+  "lastCategories": [
+    "social",
+    "housing",
+    "work"
+  ],
+  "queue": [
+    "getting-home"
+  ],
+  "currentEventId": "party",
+  "sceneLocation": "party",
+  "sceneWeather": "night",
+  "outcome": {
+    "title": "A house near campus",
+    "text": "You drink enough to sand the week down. People are funnier. So are your decisions. The night will want a ride home, and that is a separate question.",
+    "deltas": [
+      "Money −−$13",
+      "Stress −4",
+      "Energy −8",
+      "Health −4",
+      "Mood +4"
+    ]
+  },
+  "memories": [
+    {
+      "year": 1,
+      "term": "fall",
+      "yearLabel": "Freshman",
+      "text": "Move-in day. A roommate, a stuck window, an actual hello.",
+      "tone": "warm",
+      "highlight": true
+    },
+    {
+      "year": 1,
+      "term": "fall",
+      "yearLabel": "Freshman",
+      "text": "You and Enzo started texting.",
+      "tone": "warm",
+      "highlight": false
+    },
+    {
+      "year": 1,
+      "term": "spring",
+      "yearLabel": "Freshman",
+      "text": "Freshman Spring ended at a 3.71. You did not announce it. You did sleep.",
+      "tone": "warm",
+      "highlight": true
+    },
+    {
+      "year": 1,
+      "term": "summer",
+      "yearLabel": "Freshman",
+      "text": "You worked a plain summer job and kept yourself afloat.",
+      "tone": "warm",
+      "highlight": true
+    },
+    {
+      "year": 2,
+      "term": "fall",
+      "yearLabel": "Sophomore",
+      "text": "You photographed the apartment like a crime scene.",
+      "tone": "serious",
+      "highlight": false
+    },
+    {
+      "year": 2,
+      "term": "fall",
+      "yearLabel": "Sophomore",
+      "text": "You drank at a house party and the night kept going.",
+      "tone": "serious",
+      "highlight": false
+    }
+  ],
+  "internships": [],
+  "projects": 0,
+  "applications": 0,
+  "interviews": 0,
+  "ghosts": 0,
+  "offers": 0,
+  "gradIntent": 0,
+  "recommendations": 0,
+  "research": false,
+  "pregnant": false,
+  "child": false,
+  "record": false,
+  "clubs": [],
+  "ties": 3,
+  "hospitalizations": 0,
+  "banner": null,
+  "upkeepNote": null,
+  "weeksLived": 51,
+  "outlook": null,
+  "ending": null,
+  "death": null
+}

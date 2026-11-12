@@ -1,0 +1,124 @@
+{
+ "underage-party-incident": {
+  "seed": 5,
+  "choices": [
+   "space",
+   "library",
+   "both",
+   "friend",
+   "clinic",
+   "push",
+   "walk",
+   "call",
+   "settle",
+   "pdf",
+   "leave",
+   "steady",
+   "drink",
+   "friend"
+  ]
+ },
+ "academic-warning": {
+  "seed": 1872,
+  "choices": [
+   "parents",
+   "group",
+   "honest",
+   "email",
+   "note",
+   "send",
+   "fate",
+   "shift",
+   "fight-fee",
+   "research",
+   "support",
+   "email",
+   "tech",
+   "library",
+   "go",
+   "take",
+   "fight-fee",
+   "skip"
+  ]
+ },
+ "moving-out": {
+  "seed": 2,
+  "choices": [
+   "parents",
+   "library",
+   "notes",
+   "skip",
+   "skip-meal"
+  ]
+ },
+ "friend-crashout": {
+  "seed": 1,
+  "choices": [
+   "party",
+   "ai",
+   "trade",
+   "sleep",
+   "talk",
+   "stay-talk",
+   "walk",
+   "unpaid",
+   "photos",
+   "sick",
+   "help",
+   "friend",
+   "photos",
+   "walk"
+  ]
+ },
+ "friendship-conflict": {
+  "seed": 1,
+  "choices": [
+   "party",
+   "ai",
+   "trade",
+   "sleep",
+   "talk",
+   "rush",
+   "walk",
+   "unpaid",
+   "photos",
+   "sick",
+   "help",
+   "grind",
+   "photos",
+   "walk",
+   "negative",
+   "take",
+   "photos",
+   "buy",
+   "leave",
+   "friend"
+  ]
+ },
+ "friend-reconcile": {
+  "seed": 90,
+  "choices": [
+   "kind",
+   "walk",
+   "trade",
+   "sleep",
+   "all",
+   "replace",
+   "sleep",
+   "work",
+   "settle",
+   "cook",
+   "shifts",
+   "negative",
+   "revenge",
+   "research",
+   "pay",
+   "work",
+   "tour",
+   "cut-off",
+   "one",
+   "steady",
+   "number"
+  ]
+ }
+}

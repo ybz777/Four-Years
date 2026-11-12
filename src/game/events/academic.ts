@@ -467,4 +467,56 @@ export const academicEvents: GameEvent[] = [
       }),
     ],
   }),
+  // Final project.
+  ev({
+    id: 'academic-warning',
+    title: 'Academic Warning',
+    weight: 8,
+    categories: ['academic'],
+    focuses: ['midterm'],
+    terms: ['fall', 'spring'],
+    requires: [
+      { path: 'derived.projectedTermScore', op: '<', value: 52 },
+      { anyOf: [
+        { path: 'flags.academicWarningYear', op: '!=', value: { ref: 'time.year' } },
+        { path: 'flags.academicWarningTerm', op: '!=', value: { ref: 'time.term' } },
+      ] },
+    ],
+    image: '/art/events/academic-warning.webp',
+    location: 'office',
+    narration: (s) => {
+      const major = majorById(s.character.majorId);
+      const job = s.job ? ` Your shifts as a ${s.job.title.toLowerCase()} are not helping.` : '';
+      return `Midterm grades are posted, and your advisor emails before you can close the portal: your ${major.name} courses are on track for a term GPA near 2.0 or below.${job}\n\nThere is still half a term left. The email asks you to choose a plan by Friday.`;
+    },
+    choices: (s) => {
+      const year = s.time.year;
+      const term = s.time.term;
+      const mark = { academicWarningYear: year, academicWarningTerm: term };
+      const tutoring = hasTrait(s, 'disciplined') ? 14 : 10;
+      return [
+        say('tutoring', 'Sign up for paid tutoring', 'You book two sessions a week for the rest of the term. The tutor finds the gap in your understanding in twenty minutes, which is humbling and useful.', {
+          effects: { termScore: tutoring, money: -60, energy: -6 },
+          flags: mark,
+          memory: 'An academic warning sent you to tutoring.',
+          tone: 'serious',
+          highlight: true,
+        }, { detail: hasTrait(s, 'disciplined') ? 'Disciplined: you will actually go to every session.' : '$60 for the rest of the term.' }),
+        ...(s.job
+          ? [say('hours', 'Cut back your work hours', 'You tell your manager you are stepping back for the rest of the term. The paycheck shrinks. The study time is real.', {
+              effects: { termScore: 8 },
+              job: null,
+              flags: mark,
+              memory: 'You quit your job to save your grades.',
+              tone: 'serious',
+            })]
+          : []),
+        say('ignore', 'Ignore the warning', 'You archive the email. Half a term is a long time, you tell yourself. The grade does not hear you.', {
+          effects: { termScore: -2, stress: 4 },
+          flags: mark,
+          tone: 'brutal',
+        }),
+      ];
+    },
+  }),
 ];

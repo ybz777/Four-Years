@@ -1,4 +1,5 @@
 import { backgroundById } from '../backgrounds';
+import { friendActive, friendUnavailable } from '../friendship';
 import { majorById } from '../majors';
 import { ev, say, who } from './helpers';
 import type { GameEvent } from './types';
@@ -206,7 +207,8 @@ export const careerEvents: GameEvent[] = [
     weather: 'night',
     narration: (s) => {
       const friend = who(s, 'friend');
-      return `${friend.name} says the puzzles are "kind of relaxing." On the screen, a problem asks you to invent a tree as if that were a personality.\n\nSomewhere a company believes this is the same skill as doing the job.`;
+      const speaker = friendActive(s) ? friend.name : 'A classmate';
+      return `${speaker} says the puzzles are "kind of relaxing." On the screen, a problem asks you to invent a tree as if that were a personality.\n\nSomewhere a company believes this is the same skill as doing the job.`;
     },
     choices: () => [
       say('practice', 'Practice, with a timer and a limit', 'You do an hour, then stop, like a person with a life. A few patterns stick. You do not become the sort of monk the forums recommend.', {
@@ -487,7 +489,7 @@ export const careerEvents: GameEvent[] = [
         memory: 'You almost had an offer. Then the company repaused itself.',
         tone: 'serious',
         highlight: true,
-      }),
+      }, { disabled: friendUnavailable }),
     ],
   }),
 ];

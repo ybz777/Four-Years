@@ -1,3 +1,4 @@
+import { AUTO_END_AFFECTION, endFriendship } from './friendship';
 import { clamp } from './rng';
 import { yearName } from './text';
 import { socialMultiplier, spendMultiplier, stressMultiplier } from './traits';
@@ -41,13 +42,22 @@ export function applyRelations(state: GameState, changes: RelChange[] | undefine
   if (!changes) return;
   for (const change of changes) {
     const person = state.cast[change.who];
+    // Friendship lifecycle: an ended friendship ignores positive changes (only
+    // Reconciliation restores it); negative changes still apply.
+    const ended = change.who === 'friend' && person.status === 'ended';
+    const affection = ended ? Math.min(0, change.affection ?? 0) : change.affection;
+    const trust = ended ? Math.min(0, change.trust ?? 0) : change.trust;
+    const positiveOnly = ended && !affection && !trust && ((change.affection ?? 0) > 0 || (change.trust ?? 0) > 0);
     if (change.known) person.known = true;
-    if (change.archetype) person.archetype = change.archetype;
-    if (change.affection) person.affection = clamp(person.affection + change.affection, -100, 100);
-    if (change.trust) person.trust = clamp(person.trust + change.trust, -100, 100);
-    if (change.memory) {
+    if (change.archetype && !ended) person.archetype = change.archetype;
+    if (affection) person.affection = clamp(person.affection + affection, -100, 100);
+    if (trust) person.trust = clamp(person.trust + trust, -100, 100);
+    if (change.memory && !positiveOnly) {
       person.memories.push(change.memory);
       if (person.memories.length > 4) person.memories.shift();
+    }
+    if (change.who === 'friend' && person.status === 'active' && person.affection <= AUTO_END_AFFECTION) {
+      endFriendship(state);
     }
   }
 }

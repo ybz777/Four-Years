@@ -1,9 +1,15 @@
 import { backgroundById } from './backgrounds';
 import { majorById, MAJORS } from './majors';
 import { rollPerson } from './names';
-import { makeRng } from './rng';
-import { TRAITS } from './traits';
+import { makeRng, type Rng } from './rng';
+import { CORE_TRAITS, isCoreTrait, SECONDARY_TRAITS, type CoreTraitId } from './traits';
 import type { BackgroundId, LifeDraft, MajorId, PortraitSpec, PronounId, TraitId } from './types';
+
+/** The four ordinary backgrounds, which custom characters may choose. */
+export const ORDINARY_BACKGROUNDS: BackgroundId[] = ['low', 'lower-middle', 'middle', 'upper-middle'];
+
+/** Planned random weights: wealthy 4%, each ordinary background 24%. */
+export const WEALTHY_CHANCE = 0.04;
 
 export function luckFor(seed: number): number {
   return makeRng(seed ^ 0x85ebca6b).int(-4, 4);
@@ -14,51 +20,94 @@ export function carFor(backgroundId: BackgroundId, seed: number): boolean {
   return rng.chance(backgroundById(backgroundId).carChance);
 }
 
-export function rollLife(seed = (Date.now() ^ (Math.floor(Math.random() * 0xffffffff))) >>> 0): LifeDraft {
+export function rollBackground(rng: Rng): BackgroundId {
+  const roll = rng.next();
+  if (roll < WEALTHY_CHANCE) return 'wealthy';
+  const share = (1 - WEALTHY_CHANCE) / ORDINARY_BACKGROUNDS.length;
+  const index = Math.min(ORDINARY_BACKGROUNDS.length - 1, Math.floor((roll - WEALTHY_CHANCE) / share));
+  return ORDINARY_BACKGROUNDS[index] as BackgroundId;
+}
+
+function newSeed(): number {
+  return (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+}
+
+/**
+ * A randomized character: one core trait in slot 1 (each with probability 1/4), two of the
+ * 13 secondary traits, a random major, and a weighted background. Deterministic per seed.
+ * Randomized characters are locked: their traits and background cannot be edited.
+ */
+export function rollLife(seed = newSeed()): LifeDraft {
   const rng = makeRng(seed);
-  const traits = [...TRAITS];
-  const picked: TraitId[] = [];
-  while (picked.length < 3) {
-    const index = rng.int(0, traits.length - 1);
-    const trait = traits.splice(index, 1)[0];
-    if (trait) picked.push(trait.id);
+  const core = rng.pick(CORE_TRAITS);
+  const pool = [...SECONDARY_TRAITS];
+  const secondary: TraitId[] = [];
+  while (secondary.length < 2) {
+    const picked = pool.splice(rng.int(0, pool.length - 1), 1)[0];
+    if (picked) secondary.push(picked);
   }
   const major = rng.pick(MAJORS).id;
-  const backgrounds: BackgroundId[] = ['low', 'lower-middle', 'middle', 'upper-middle', 'wealthy'];
-  const backgroundId = rng.pick(backgrounds);
+  const backgroundId = rollBackground(rng);
   const person = rollPerson(rng, new Set());
   return {
     name: person.name,
     pronouns: person.pronouns,
     majorId: major,
     backgroundId,
-    traitIds: [picked[0] as TraitId, picked[1] as TraitId, picked[2] as TraitId],
+    traitIds: [core, secondary[0] as TraitId, secondary[1] as TraitId],
     seed,
     portrait: person.portrait,
     hasCar: carFor(backgroundId, seed),
     luck: luckFor(seed),
+    origin: 'random',
   };
 }
 
+/** Switches a draft to custom editing. A wealthy roll falls back to middle class. */
+export function toCustom(draft: LifeDraft): LifeDraft {
+  const backgroundId = draft.backgroundId === 'wealthy' ? 'middle' : draft.backgroundId;
+  return { ...draft, origin: 'custom', backgroundId, hasCar: carFor(backgroundId, draft.seed) };
+}
+
+const locked = (draft: LifeDraft) => draft.origin === 'random';
+
+/** Replaces one secondary trait (slot 2 or 3). The core trait is chosen with withCoreTrait. */
 export function shuffleTraits(draft: LifeDraft): LifeDraft {
+  if (locked(draft)) return draft;
   const rng = makeRng((Math.floor(Math.random() * 0xffffffff) ^ draft.seed) >>> 0);
-  const pool = TRAITS.filter((trait) => !draft.traitIds.includes(trait.id));
+  const pool = SECONDARY_TRAITS.filter((id) => !draft.traitIds.includes(id));
   const next = rng.pick(pool);
-  const slot = rng.int(0, 2);
+  const slot = rng.int(1, 2);
   const traitIds: [TraitId, TraitId, TraitId] = [...draft.traitIds];
-  traitIds[slot] = next.id;
+  traitIds[slot] = next;
+  return { ...draft, traitIds };
+}
+
+export function withCoreTrait(draft: LifeDraft, core: CoreTraitId): LifeDraft {
+  if (locked(draft)) return draft;
+  const traitIds: [TraitId, TraitId, TraitId] = [...draft.traitIds];
+  traitIds[0] = core;
+  // Keep exactly one core trait: replace any core trait in slots 2–3.
+  for (const slot of [1, 2] as const) {
+    if (isCoreTrait(traitIds[slot])) {
+      traitIds[slot] = SECONDARY_TRAITS.find((id) => !traitIds.includes(id)) as TraitId;
+    }
+  }
   return { ...draft, traitIds };
 }
 
 export function withMajor(draft: LifeDraft, majorId: MajorId): LifeDraft {
+  if (locked(draft)) return draft;
   return { ...draft, majorId };
 }
 
 export function withBackground(draft: LifeDraft, backgroundId: BackgroundId): LifeDraft {
+  if (locked(draft) || !ORDINARY_BACKGROUNDS.includes(backgroundId)) return draft;
   return { ...draft, backgroundId, hasCar: carFor(backgroundId, draft.seed) };
 }
 
 export function withPronouns(draft: LifeDraft, pronouns: PronounId): LifeDraft {
+  if (locked(draft)) return draft;
   return { ...draft, pronouns };
 }
 

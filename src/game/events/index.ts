@@ -1,5 +1,6 @@
 import { academicEvents } from './academic';
 import { careerEvents } from './career';
+import { friendEvents } from './friends';
 import { housingEvents } from './housing';
 import { lifeEvents } from './life';
 import { moneyEvents } from './money';
@@ -20,7 +21,18 @@ export const EVENTS: GameEvent[] = [
   ...personalEvents,
   ...careerEvents,
   ...lifeEvents,
+  ...friendEvents,
 ];
+
+/** The twelve events added or substantially revised for the final project. */
+export const PROJECT_EVENT_IDS = [
+  'underage-party-incident',
+  'academic-warning',
+  'moving-out',
+  'friend-crashout',
+  'friendship-conflict',
+  'friend-reconcile',
+] as const;
 
 const seenIds = new Set<string>();
 for (const event of EVENTS) {

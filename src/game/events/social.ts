@@ -1,7 +1,80 @@
+import { formulaPct, talkOutChance } from '../formulas';
+import { friendActive, friendUnavailable } from '../friendship';
+import { meetsPrerequisites } from '../prereq';
 import { ev, say, who } from './helpers';
-import type { GameEvent } from './types';
+import type { GameEvent, Requirement } from './types';
+
+/** Existing friend-centred events require the friendship to be active (final project). */
+const ACTIVE_FRIEND: Requirement = { path: 'cast.friend.status', op: '==', value: 'active' };
+
+/**
+ * Final project. Queue-only: the party's "Drink" choice appends it after "Getting Home" when
+ * the character is 20 or younger at the party and has not had it before.
+ */
+export const underagePartyIncident: GameEvent = ev({
+  id: 'underage-party-incident',
+  title: 'Underage Party Incident',
+  weight: 0,
+  once: true,
+  maxAge: 20,
+  categories: ['risk', 'social'],
+  image: '/art/events/underage-party-incident.webp',
+  location: (s) => (s.housing.kind === 'apartment' ? 'apartment' : 'dorm'),
+  weather: 'overcast',
+  narration: (s) =>
+    `The house party was broken up after a noise complaint, and campus police took names at the door. Yours is on the list.\n\nThis morning an email from Student Conduct arrives: "Alcohol policy violation, underage." You are ${s.time.age}. The meeting is on Thursday.`,
+  speaker: () => ({ name: 'Student Conduct', line: 'Please bring a calm attitude and any questions to your scheduled meeting.' }),
+  choices: (s) => {
+    const friend = who(s, 'friend');
+    const chance = talkOutChance(s);
+    return [
+      say('cooperate', 'Own it at the meeting', 'You admit you were drinking and do not argue the details. The conduct officer is almost relieved. You leave with a formal warning on your record and an alcohol-education module to finish by Friday.', {
+        effects: { reputation: -2, stress: 6 },
+        flags: { conductWarning: true },
+        memory: 'You received a conduct warning after a party.',
+        tone: 'serious',
+        highlight: true,
+      }),
+      {
+        id: 'talk',
+        label: 'Talk your way out of it',
+        detail: `About a ${formulaPct(chance)} chance. Charming and Disciplined help; Impulsive hurts.`,
+        resolve: ({ state, rng }) => {
+          if (rng.chance(talkOutChance(state))) {
+            return {
+              text: 'You explain, calmly and in order, that you arrived late and were leaving when the police came. The officer checks a note, shrugs, and closes the file. You walk out shaking slightly and very glad.',
+              effects: { stress: 2 },
+              memory: 'You talked your way out of a conduct case.',
+              tone: 'funny',
+              highlight: true,
+            };
+          }
+          return {
+            text: 'Your story has three versions, and the officer hears all of them. The warning is issued anyway, with a note about "candor." It is worse than if you had simply owned it.',
+            effects: { reputation: -5, stress: 10 },
+            flags: { conductWarning: true },
+            memory: 'You tried to talk your way out of a conduct case and made it worse.',
+            tone: 'brutal',
+            highlight: true,
+          };
+        },
+      },
+      say('friend', `Ask ${friend.name} to vouch for you`, `${friend.name} writes a short statement that you left before the noise complaint, and sits with you outside the office. The case is closed without a warning. You owe ${friend.p.obj} a very good breakfast.`, {
+        effects: { energy: -4 },
+        rel: [{ who: 'friend', affection: 4, trust: 2, memory: 'They vouched for you after the party.' }],
+        memory: `${friend.name} vouched for you after the party.`,
+        tone: 'warm',
+      }, { disabled: friendUnavailable }),
+    ];
+  },
+});
+
+function underageQualifies(state: Parameters<typeof meetsPrerequisites>[1]): boolean {
+  return !state.seen.includes(underagePartyIncident.id) && meetsPrerequisites(underagePartyIncident, state);
+}
 
 export const socialEvents: GameEvent[] = [
+  underagePartyIncident,
   ev({
     id: 'club-fair',
     title: 'Free pizza, theoretically',
@@ -81,6 +154,7 @@ export const socialEvents: GameEvent[] = [
     once: true,
     categories: ['warm'],
     focuses: ['life'],
+    requires: [ACTIVE_FRIEND],
     location: 'quad',
     weather: 'golden',
     narration: (s) => {
@@ -118,6 +192,7 @@ export const socialEvents: GameEvent[] = [
     once: true,
     categories: ['warm', 'social'],
     focuses: ['life', 'midterm'],
+    requires: [ACTIVE_FRIEND],
     location: 'library',
     weather: 'rain',
     narration: (s) => {
@@ -256,12 +331,16 @@ export const socialEvents: GameEvent[] = [
     weather: 'night',
     narration: (s) => {
       const friend = who(s, 'friend');
-      return `The house is too warm and the music has opinions. ${friend.name} texted "come if you want," which is the only honest invitation of the term.\n\nA plastic cup is pressed toward you by someone whose name is already lost to the hallway.`;
+      const invite = friendActive(s)
+        ? `${friend.name} texted "come if you want," which is the only honest invitation of the term.`
+        : 'A classmate posted the address with "come if you want," which is the only honest invitation of the term.';
+      return `The house is too warm and the music has opinions. ${invite}\n\nA plastic cup is pressed toward you by someone whose name is already lost to the hallway.`;
     },
-    choices: () => [
+    choices: (s) => [
       say('drink', 'Stay and drink', 'You drink enough to sand the week down. People are funnier. So are your decisions. The night will want a ride home, and that is a separate question.', {
         effects: { happiness: 4, social: 5, stress: -4, energy: -8, health: -4, money: -12 },
-        queue: ['getting-home'],
+        // Final project: drinking at 20 or younger is followed by the Underage Party Incident.
+        queue: underageQualifies(s) ? ['getting-home', underagePartyIncident.id] : ['getting-home'],
         flags: { drank: true },
         ties: 1,
         memory: 'You drank at a house party and the night kept going.',

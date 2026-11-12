@@ -51,6 +51,11 @@ export interface Outcome {
   hospitalizations?: number;
   ending?: EndingPayload;
   majorId?: MajorId;
+  /**
+   * Friendship lifecycle (final project). 'end' ends the friend's friendship;
+   * 'restore' reactivates it with affection 10 and trust 0. Only Reconciliation restores.
+   */
+  friendship?: 'end' | 'restore';
 }
 
 export interface Choice {
@@ -63,6 +68,21 @@ export interface Choice {
   resolve: (ctx: EventContext) => Outcome;
 }
 
+/** A value in a requirement: a literal, or another state path (optionally offset). */
+export type RequirementValue = string | number | boolean | null | { ref: string; add?: number };
+
+export type RequirementOp = '==' | '!=' | '<' | '<=' | '>' | '>=';
+
+/**
+ * Declarative prerequisite (final project). `path` is a dotted GameState path
+ * (e.g. `cast.friend.status`), a registered flag (`flags.<name>`), or a registered
+ * derived value (`derived.<name>`). Absent flags compare as `undefined`: `!=` holds,
+ * and every ordered comparison fails.
+ */
+export type Requirement =
+  | { path: string; op: RequirementOp; value: RequirementValue }
+  | { anyOf: Requirement[] };
+
 export interface GameEvent {
   id: string;
   title: string;
@@ -72,6 +92,12 @@ export interface GameEvent {
   focuses?: Focus[];
   years?: number[];
   terms?: Term[];
+  /** Final project: the event's prerequisites hold only while `time.age <= maxAge`. */
+  maxAge?: number;
+  /** Final project: declarative prerequisites, validated by tests against the state schema. */
+  requires?: Requirement[];
+  /** Final project: event-specific painting under /art/events/. Falls back to the location painting. */
+  image?: string;
   when?: (state: GameState) => boolean;
   location: LocationId | ((state: GameState) => LocationId);
   weather?: Weather | ((state: GameState, rng: Rng) => Weather);

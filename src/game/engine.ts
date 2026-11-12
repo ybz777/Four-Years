@@ -14,10 +14,12 @@ import {
   crossroadsEvent,
   dismissalLetter,
 } from './finale';
-import { assignApartment, assignDorm } from './housing';
+import { endFriendship, restoreFriendship } from './friendship';
+import { assignApartment, assignDorm, planRent } from './housing';
 import { ambientWeather, seasonFor } from './locations';
 import { MAJORS } from './majors';
 import { rollPerson } from './names';
+import { meetsPrerequisites } from './prereq';
 import { describeDeltas } from './presentation';
 import { clamp, makeRng, restoreRng, weightedPick, type Rng } from './rng';
 import { traitList } from './traits';
@@ -32,6 +34,10 @@ export function getEvent(id: string): GameEvent {
   const event = MAP.get(id);
   if (!event) throw new Error(`Missing event ${id}`);
   return event;
+}
+
+export function hasEvent(id: string): boolean {
+  return MAP.has(id);
 }
 
 function makePerson(
@@ -55,6 +61,7 @@ function makePerson(
     known,
     memories: [],
     portrait: rolled.portrait,
+    status: 'active',
   };
 }
 
@@ -86,7 +93,7 @@ function blankState(draft: LifeDraft, rng: Rng): GameState {
   );
   const portrait: PortraitSpec = draft.portrait;
   return {
-    version: 1,
+    version: 2,
     seed: draft.seed,
     rng: rng.state(),
     phase: 'play',
@@ -102,6 +109,7 @@ function blankState(draft: LifeDraft, rng: Rng): GameState {
       portrait,
       hasCar: draft.hasCar,
       luck: draft.luck,
+      origin: draft.origin,
     },
     stats: {
       energy: 72,
@@ -164,10 +172,7 @@ function eligible(event: GameEvent, state: GameState, respectRecent: boolean): b
   if (event.weight <= 0) return false;
   if (event.once && state.seen.includes(event.id)) return false;
   if (respectRecent && state.recent.includes(event.id)) return false;
-  if (event.years && !event.years.includes(state.time.year)) return false;
-  if (event.terms && !event.terms.includes(state.time.term)) return false;
-  if (event.when && !event.when(state)) return false;
-  return true;
+  return meetsPrerequisites(event, state);
 }
 
 function adjustedWeight(event: GameEvent, state: GameState): number {
@@ -211,14 +216,40 @@ function takeQueued(state: GameState): GameEvent | null {
   return null;
 }
 
-function pickEvent(state: GameState, rng: Rng): GameEvent {
-  const queued = takeQueued(state);
-  if (queued) return queued;
+/** The pool `pickEvent` draws from when nothing is queued: eligibility, then the focus filter. */
+function drawPool(state: GameState): GameEvent[] {
   let pool = EVENTS.filter((event) => eligible(event, state, true));
   if (!pool.length) pool = EVENTS.filter((event) => eligible(event, state, false));
   const focused = pool.filter((event) => event.focuses?.includes(state.time.focus));
-  if (focused.length) pool = focused;
-  else pool = pool.filter((event) => !event.focuses || event.focuses.includes(state.time.focus));
+  if (focused.length) return focused;
+  return pool.filter((event) => !event.focuses || event.focuses.includes(state.time.focus));
+}
+
+function peekQueued(state: GameState): GameEvent | null {
+  for (const id of state.queue) {
+    const event = MAP.get(id);
+    if (!event) continue;
+    if (event.once && state.seen.includes(event.id)) continue;
+    return event;
+  }
+  return null;
+}
+
+/**
+ * The events that could be presented on the current beat, without the random draw:
+ * the next valid queued event if there is one, otherwise the weighted-draw pool.
+ */
+export function candidateEvents(state: GameState): GameEvent[] {
+  const queued = peekQueued(state);
+  if (queued) return [queued];
+  const pool = drawPool(state);
+  return pool.length ? pool : [fallbackEvent];
+}
+
+function pickEvent(state: GameState, rng: Rng): GameEvent {
+  const queued = takeQueued(state);
+  if (queued) return queued;
+  const pool = drawPool(state);
   if (!pool.length) return fallbackEvent;
   return weightedPick(pool, (event) => adjustedWeight(event, state), rng);
 }
@@ -231,6 +262,8 @@ function applyOutcome(state: GameState, outcome: Outcome): void {
   }
   applyEffect(state, outcome.effects);
   applyRelations(state, outcome.rel);
+  if (outcome.friendship === 'end') endFriendship(state);
+  if (outcome.friendship === 'restore') restoreFriendship(state);
   if (outcome.memory) addMemory(state, outcome.memory, outcome.tone ?? 'serious', Boolean(outcome.highlight));
   if (outcome.flags) {
     for (const [key, value] of Object.entries(outcome.flags)) {
@@ -289,6 +322,9 @@ function openFinale(state: GameState, rng: Rng): void {
 }
 
 export function startGame(draft: LifeDraft): GameState {
+  if (draft.origin === 'custom' && draft.backgroundId === 'wealthy') {
+    throw new Error('The wealthy background is only available through Randomize.');
+  }
   const safe: LifeDraft = {
     ...draft,
     name: draft.name.trim() || 'Alex Morgan',
@@ -415,7 +451,14 @@ export function continueGame(state: GameState): GameState {
   }
   next.time = toTime(beat);
   if (beat.year >= 2 && beat.term === 'fall' && beat.week === 1 && next.housing.kind === 'dorm') {
-    next.housing = assignApartment(rng);
+    // Moving Out (final project) records a plan for Year 2. 'dorm' keeps the dorm for
+    // Year 2 only; 'shared'/'solo' keep the existing apartment assignment but set the rent.
+    const plan = beat.year === 2 ? next.flags.housingPlan : undefined;
+    if (plan !== 'dorm') {
+      next.housing = assignApartment(rng);
+      const rent = planRent(plan);
+      if (rent !== null) next.housing.rent = rent;
+    }
   }
   const note = applyWeeks(next, beat.span);
   next.upkeepNote = note;

@@ -1,3 +1,7 @@
+import { friendActive, friendUnavailable } from '../friendship';
+import { PLAN_DEPOSIT, PLAN_RENT } from '../housing';
+import { dollars } from '../text';
+import { hasTrait } from '../traits';
 import { ev, say, who } from './helpers';
 import type { GameEvent } from './types';
 
@@ -352,5 +356,54 @@ export const housingEvents: GameEvent[] = [
         tone: 'warm',
       }),
     ],
+  }),
+  // Final project.
+  ev({
+    id: 'moving-out',
+    title: 'Moving Out',
+    weight: 7,
+    once: true,
+    categories: ['housing', 'money'],
+    focuses: ['life', 'midterm'],
+    years: [1],
+    terms: ['spring'],
+    requires: [
+      { path: 'housing.kind', op: '==', value: 'dorm' },
+      { path: 'money', op: '>=', value: 1500 },
+    ],
+    image: '/art/events/moving-out.webp',
+    location: 'apartment',
+    weather: 'clear',
+    narration: (s) => {
+      const friend = who(s, 'friend');
+      const shared = friendActive(s) ? ` ${friend.name} has already asked whether you want to split a two-bedroom.` : '';
+      return `It is lease-signing season, and everyone is deciding where they will live next year. You have ${dollars(s.money)} saved, which is enough for a deposit.${shared}\n\nThe dorm is expensive but simple. An apartment is cheaper per month and entirely your problem.`;
+    },
+    choices: (s) => {
+      const friend = who(s, 'friend');
+      const sharedBlock = friendUnavailable(s) ?? (s.cast.friend.affection >= 30 ? null : `${friend.name} is not sure you would be easy to live with.`);
+      return [
+        say('shared', `Sign a shared lease with ${friend.name}`, `You tour four places and sign for the one with the least suspicious carpet. Your half of the rent is ${dollars(PLAN_RENT.shared)} a month. ${friend.name} is already planning a housewarming party you did not agree to.`, {
+          effects: { money: -PLAN_DEPOSIT.shared, happiness: 3 },
+          flags: { housingPlan: 'shared' },
+          rel: [{ who: 'friend', affection: 5, memory: 'You signed a lease together.' }],
+          memory: `You and ${friend.name} signed a lease for next year.`,
+          tone: 'warm',
+          highlight: true,
+        }, { disabled: () => sharedBlock, detail: `${dollars(PLAN_DEPOSIT.shared)} deposit, ${dollars(PLAN_RENT.shared / 4)}/week rent from Year 2.` }),
+        say('solo', 'Rent a solo studio', `The studio is small and entirely yours. The rent is ${dollars(PLAN_RENT.solo)} a month. You stand in the empty room and decide where the desk will go.`, {
+          effects: { money: -PLAN_DEPOSIT.solo, happiness: hasTrait(s, 'introverted') ? 6 : 2 },
+          flags: { housingPlan: 'solo' },
+          memory: 'You signed a lease on a studio of your own.',
+          tone: 'warm',
+          highlight: true,
+        }, { detail: `${dollars(PLAN_DEPOSIT.solo)} deposit, ${dollars(PLAN_RENT.solo / 4)}/week rent from Year 2.${hasTrait(s, 'introverted') ? ' Introverted: the quiet matters to you.' : ''}` }),
+        say('dorm', 'Stay in the dorms another year', 'You renew your housing contract. It is not glamorous, but meals are included and the radiator is somebody else\'s job.', {
+          flags: { housingPlan: 'dorm' },
+          memory: 'You decided to stay in the dorms for another year.',
+          tone: 'serious',
+        }, { detail: 'No deposit. The dorm and meal plan are billed again in the fall.' }),
+      ];
+    },
   }),
 ];
