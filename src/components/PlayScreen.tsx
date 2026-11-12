@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { moodFor, playChoice, setMood, unlockAudio } from '../audio/cues';
 import { dateLine } from '../game/calendar';
-import { autoChoice } from '../game/auto';
+import { autoDecide, personalityOf } from '../game/auto';
 import { choose, continueGame, getEvent } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
 import { conditionLine } from '../game/presentation';
 import { clearGame } from '../game/save';
 import { dollars, gpaText } from '../game/text';
-import { coreTraitOf, traitById } from '../game/traits';
+import { traitById } from '../game/traits';
 import type { GameState } from '../game/types';
 import { AudioControls } from './AudioControls';
 import { EndingScreen } from './EndingScreen';
@@ -38,7 +38,14 @@ export function PlayScreen({
   const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
   const [auto, setAuto] = useState(false);
-  const autoRule = coreTraitOf(state.character.traitIds);
+  const [fast, setFast] = useState(false);
+  const [autoNotice, setAutoNotice] = useState<string | null>(null);
+  const [lastAuto, setLastAuto] = useState<{ title: string; label: string; reason: string } | null>(null);
+  /** The last game state Auto Simulation acted on: it never acts twice on the same state. */
+  const handled = useRef<GameState | null>(null);
+  const personality = useMemo(() => personalityOf(state.character.traitIds).summary, [state.character.traitIds]);
+  // The decision Auto Simulation is about to execute (highlighted while it waits).
+  const pending = useMemo(() => (auto && state.phase === 'play' ? autoDecide(state) : null), [auto, state]);
 
   // The soundtrack plays continuously; each scene only nudges its mood.
   useEffect(() => {
@@ -55,13 +62,16 @@ export function PlayScreen({
     }
   }, [state.phase, state.currentEventId, state.death]);
 
-  function pick(choiceId: string) {
-    if (state.phase !== 'play') return;
+  /** Executes a choice through the engine. Returns false if the engine rejected it. */
+  function pick(choiceId: string, byAuto = false): boolean {
+    if (state.phase !== 'play') return false;
     const eventDef = getEvent(state.currentEventId);
     const choice = eventDef.choices(state).find((item) => item.id === choiceId);
-    if (!choice || choice.disabled?.(state)) return;
+    if (!choice || choice.disabled?.(state)) return false;
     unlockAudio();
     const next = choose(state, choice.id);
+    if (next === state) return false;
+    if (!byAuto) setLastAuto(null);
     playChoice({
       eventId: eventDef.id,
       choiceId: choice.id,
@@ -70,26 +80,43 @@ export function PlayScreen({
       fatal: Boolean(next.death),
     });
     onChange(next);
+    return true;
   }
 
-  // Auto Simulation: one rule-based decision (or Continue) every 1.5 seconds until turned off.
+  function toggleAuto() {
+    unlockAudio();
+    setAutoNotice(null);
+    setAuto((on) => !on);
+  }
+
+  // Auto Simulation: on each new game state, wait so the player can read, then execute the
+  // personality-based decision (or Continue) through the engine. Turning Auto off cancels it.
   useEffect(() => {
     if (!auto) return undefined;
     if (state.phase === 'ending' || state.phase === 'dead') {
       setAuto(false);
+      setAutoNotice('Auto Simulation finished: the four years are over.');
       return undefined;
     }
+    if (handled.current === state) return undefined;
+    const delay = state.phase === 'play' ? (fast ? 700 : 1800) : (fast ? 600 : 1500);
     const timer = window.setTimeout(() => {
+      if (handled.current === state) return;
+      handled.current = state;
       if (state.phase === 'play') {
-        const id = autoChoice(state);
-        if (id) pick(id);
-        else setAuto(false);
+        const decision = pending ?? autoDecide(state);
+        if (!decision || !pick(decision.choiceId, true)) {
+          setAuto(false);
+          setAutoNotice('Auto Simulation paused: this event needs your choice.');
+          return;
+        }
+        setLastAuto({ title: getEvent(state.currentEventId).title, label: decision.label, reason: decision.reason });
       } else if (state.phase === 'outcome') {
         onChange(continueGame(state));
       }
-    }, 1500);
+    }, delay);
     return () => window.clearTimeout(timer);
-  });
+  }, [auto, fast, state, pending]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -99,7 +126,7 @@ export function PlayScreen({
         return;
       }
       if (event.key === 'a' || event.key === 'A') {
-        setAuto((on) => !on);
+        toggleAuto();
         return;
       }
       if (event.key === 'Escape') {
@@ -175,8 +202,8 @@ export function PlayScreen({
             <button
               className={`icon-btn${auto ? ' on' : ''}`}
               aria-pressed={auto}
-              onClick={() => { unlockAudio(); setAuto((on) => !on); }}
-              title="Rule-based Auto Simulation (A)"
+              onClick={toggleAuto}
+              title="Personality-driven Auto Simulation (A)"
             >
               {auto ? 'Auto: on' : 'Auto'}
             </button>
@@ -188,21 +215,28 @@ export function PlayScreen({
         <article className="card">
           <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
           {auto && (
-            <p className="auto-banner" role="status">
-              Auto Simulation · {autoRule ? `${traitById(autoRule).name} rules` : 'default rules'}
-              <button className="ghost" onClick={() => setAuto(false)}>Take over</button>
-            </p>
+            <div className="auto-banner" role="status">
+              <span>Auto Simulation · {personality}</span>
+              <span className="auto-actions">
+                <button className="ghost" onClick={() => setFast((on) => !on)}>{fast ? 'Speed: fast' : 'Speed: normal'}</button>
+                <button className="ghost" onClick={() => setAuto(false)}>Take over</button>
+              </span>
+            </div>
           )}
+          {!auto && autoNotice && <p className="auto-banner notice" role="status">{autoNotice}</p>}
           {state.phase === 'outcome' && state.outcome ? (
             <>
               <h2>{state.outcome.title}</h2>
+              {lastAuto && lastAuto.title === state.outcome.title && (
+                <p className="auto-chose">Auto chose “{lastAuto.label}” — {lastAuto.reason}.</p>
+              )}
               {state.outcome.text.split('\n\n').map((paragraph) => <p className="prose" key={paragraph}>{paragraph}</p>)}
               {state.outcome.deltas.length > 0 && (
                 <div className="deltas">
                   {state.outcome.deltas.map((delta) => <span className="delta" key={delta}>{delta}</span>)}
                 </div>
               )}
-              <button className="primary" onClick={() => { unlockAudio(); onChange(continueGame(state)); }}>{continueLabel(state)}</button>
+              <button className="primary" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{continueLabel(state)}</button>
             </>
           ) : (
             <>
@@ -227,7 +261,7 @@ export function PlayScreen({
                   return (
                     <button
                       key={choice.id}
-                      className={`choice${choice.wild ? ' wild' : ''}${choice.serious ? ' serious' : ''}`}
+                      className={`choice${choice.wild ? ' wild' : ''}${choice.serious ? ' serious' : ''}${pending?.choiceId === choice.id ? ' auto-pick' : ''}`}
                       disabled={Boolean(reason)}
                       onClick={() => pick(choice.id)}
                     >

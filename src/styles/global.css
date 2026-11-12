@@ -833,3 +833,23 @@ input[type="text"], select {
     box-shadow: 0 -6px 28px rgba(20, 12, 8, 0.28);
   }
 }
+
+/* ---- Auto Simulation: decision display ---- */
+.auto-banner { flex-wrap: wrap; }
+.auto-actions { display: inline-flex; gap: 6px; }
+.auto-banner.notice { background: rgba(156, 64, 48, 0.1); color: var(--brick); }
+.auto-chose {
+  margin: -2px 0 10px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--plum);
+  background: rgba(109, 61, 120, 0.08);
+  color: var(--plum);
+  font-size: 14px;
+}
+.choice.auto-pick {
+  border-color: var(--plum);
+  box-shadow: 0 0 0 2px rgba(109, 61, 120, 0.45);
+  animation: auto-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes auto-pulse { from { box-shadow: 0 0 0 2px rgba(109, 61, 120, 0.25); } to { box-shadow: 0 0 0 4px rgba(109, 61, 120, 0.55); } }
+@media (prefers-reduced-motion: reduce) { .choice.auto-pick { animation: none; } }
