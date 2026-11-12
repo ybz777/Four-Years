@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { moodFor, playChoice, setMood, unlockAudio } from '../audio/cues';
 import { dateLine } from '../game/calendar';
+import { autoChoice } from '../game/auto';
 import { choose, continueGame, getEvent } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
 import { conditionLine } from '../game/presentation';
 import { clearGame } from '../game/save';
 import { dollars, gpaText } from '../game/text';
-import { traitById } from '../game/traits';
+import { coreTraitOf, traitById } from '../game/traits';
 import type { GameState } from '../game/types';
 import { AudioControls } from './AudioControls';
 import { EndingScreen } from './EndingScreen';
@@ -36,6 +37,8 @@ export function PlayScreen({
   const [journal, setJournal] = useState(false);
   const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
+  const [auto, setAuto] = useState(false);
+  const autoRule = coreTraitOf(state.character.traitIds);
 
   // The soundtrack plays continuously; each scene only nudges its mood.
   useEffect(() => {
@@ -69,11 +72,34 @@ export function PlayScreen({
     onChange(next);
   }
 
+  // Auto Simulation: one rule-based decision (or Continue) every 1.5 seconds until turned off.
+  useEffect(() => {
+    if (!auto) return undefined;
+    if (state.phase === 'ending' || state.phase === 'dead') {
+      setAuto(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      if (state.phase === 'play') {
+        const id = autoChoice(state);
+        if (id) pick(id);
+        else setAuto(false);
+      } else if (state.phase === 'outcome') {
+        onChange(continueGame(state));
+      }
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  });
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.target instanceof HTMLInputElement) return;
       if (event.key === 'p' || event.key === 'P') {
         setPhone((open) => !open);
+        return;
+      }
+      if (event.key === 'a' || event.key === 'A') {
+        setAuto((on) => !on);
         return;
       }
       if (event.key === 'Escape') {
@@ -145,6 +171,14 @@ export function PlayScreen({
               Phone
             </button>
             <button className="icon-btn" onClick={() => setJournal(true)}>Journal</button>
+            <button
+              className={`icon-btn${auto ? ' on' : ''}`}
+              aria-pressed={auto}
+              onClick={() => { unlockAudio(); setAuto((on) => !on); }}
+              title="Rule-based Auto Simulation (A)"
+            >
+              {auto ? 'Auto: on' : 'Auto'}
+            </button>
             <AudioControls />
           </div>
           <p className="condition">{conditionLine(state)}</p>
@@ -153,6 +187,12 @@ export function PlayScreen({
       <div className="dock">
         <article className="card">
           <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
+          {auto && (
+            <p className="auto-banner" role="status">
+              Auto Simulation · {autoRule ? `${traitById(autoRule).name} rules` : 'default rules'}
+              <button className="ghost" onClick={() => setAuto(false)}>Take over</button>
+            </p>
+          )}
           {state.phase === 'outcome' && state.outcome ? (
             <>
               <h2>{state.outcome.title}</h2>

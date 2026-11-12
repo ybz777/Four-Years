@@ -727,3 +727,19 @@ input[type="text"], select {
   backdrop-filter: blur(8px);
 }
 .audio-controls input[type="range"] { width: 90px; accent-color: var(--gold); }
+
+/* ---- Final project: Auto Simulation ---- */
+.auto-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(109, 61, 120, 0.12);
+  color: var(--plum);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.auto-banner .ghost { padding: 4px 10px; }
