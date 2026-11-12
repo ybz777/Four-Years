@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { unlockAudio } from './audio/cues';
+import { AudioControls } from './components/AudioControls';
 import { CreateScreen } from './components/CreateScreen';
 import { PlayScreen } from './components/PlayScreen';
 import { TitleScreen } from './components/TitleScreen';
@@ -58,6 +59,7 @@ export function App() {
           onBack={() => setScreen('title')}
         />
       )}
+      {screen !== 'play' && <AudioControls floating />}
       {screen === 'play' && save && (
         <PlayScreen
           state={save}

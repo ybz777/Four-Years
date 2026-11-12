@@ -1,72 +1,231 @@
 import type { Category } from '../game/types';
 
-type Family =
-  | 'intimacy'
-  | 'party'
-  | 'money'
-  | 'housing'
-  | 'academic'
-  | 'career'
-  | 'dating'
-  | 'danger'
-  | 'serious'
-  | 'health'
-  | 'social'
-  | 'ceremony'
-  | 'warm'
-  | 'life';
+/**
+ * Audio for Four Years (final project rewrite).
+ *
+ * Music: one continuous, original ambient soundtrack generated with the Web Audio API — a slow
+ * four-chord progression (Fmaj7, Em7, Dm7, Cmaj7) played as soft pads, a quiet bass, and a sparse
+ * "felt piano" arpeggio. No audio files and no dependencies. Scenes only nudge its mood (filter
+ * brightness and how often the arpeggio plays), so it never restarts between events.
+ *
+ * Effects: short choice clicks, as before. Music and effects share one master volume and mute,
+ * stored in localStorage under `four-years-audio`.
+ */
+
+export interface AudioSettings {
+  volume: number;
+  muted: boolean;
+}
+
+export type Mood = 'calm' | 'bright' | 'tense' | 'quiet';
+
+const SETTINGS_KEY = 'four-years-audio';
+const DEFAULTS: AudioSettings = { volume: 0.5, muted: false };
 
 let ctx: AudioContext | null = null;
-let noise: AudioBuffer | null = null;
-let bed: GainNode | null = null;
-let generation = 0;
-let timer = 0;
+let master: GainNode | null = null;
+let musicBus: GainNode | null = null;
+let musicFilter: BiquadFilterNode | null = null;
+let sfxBus: GainNode | null = null;
+let schedulerTimer = 0;
+let nextBeatTime = 0;
+let beat = 0;
+let playing = false;
+let mood: Mood = 'calm';
+let settings: AudioSettings = readSettings();
+const listeners = new Set<(settings: AudioSettings) => void>();
+
+function readSettings(): AudioSettings {
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return { ...DEFAULTS };
+    const parsed = JSON.parse(raw) as Partial<AudioSettings>;
+    const volume = typeof parsed.volume === 'number' ? Math.min(1, Math.max(0, parsed.volume)) : DEFAULTS.volume;
+    return { volume, muted: Boolean(parsed.muted) };
+  } catch {
+    return { ...DEFAULTS };
+  }
+}
+
+export function getAudioSettings(): AudioSettings {
+  return settings;
+}
+
+export function setAudioSettings(next: Partial<AudioSettings>): void {
+  settings = { ...settings, ...next, volume: Math.min(1, Math.max(0, next.volume ?? settings.volume)) };
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // Storage may be unavailable (private mode); the setting still applies for this session.
+  }
+  applyVolume();
+  listeners.forEach((listener) => listener(settings));
+}
+
+export function subscribeAudio(listener: (settings: AudioSettings) => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function effectiveVolume(): number {
+  return settings.muted ? 0 : settings.volume;
+}
+
+function applyVolume(): void {
+  if (!ctx || !master) return;
+  master.gain.setTargetAtTime(effectiveVolume(), ctx.currentTime, 0.08);
+}
 
 function audio(): AudioContext {
-  if (!ctx) ctx = new AudioContext();
+  if (!ctx) {
+    ctx = new AudioContext();
+    master = ctx.createGain();
+    master.gain.value = effectiveVolume();
+    master.connect(ctx.destination);
+    musicFilter = ctx.createBiquadFilter();
+    musicFilter.type = 'lowpass';
+    musicFilter.frequency.value = 1500;
+    musicFilter.Q.value = 0.4;
+    musicBus = ctx.createGain();
+    musicBus.gain.value = 0;
+    musicBus.connect(musicFilter).connect(master);
+    sfxBus = ctx.createGain();
+    sfxBus.gain.value = 0.55;
+    sfxBus.connect(master);
+  }
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
 }
 
+/** Call from a user gesture (browsers block audio until then). Starts the soundtrack. */
 export function unlockAudio(): void {
   audio();
+  startSoundtrack();
 }
 
-export function stopScene(): void {
-  generation += 1;
-  window.clearTimeout(timer);
-  bed?.disconnect();
-  bed = null;
+// ---- Soundtrack ----
+
+const BPM = 66;
+const BEAT = 60 / BPM;
+const BEATS_PER_CHORD = 8;
+// Fmaj7, Em7, Dm7, Cmaj7 (MIDI notes): warm, slightly nostalgic, never resolving too hard.
+const CHORDS = [
+  [53, 57, 60, 64],
+  [52, 55, 59, 62],
+  [50, 53, 57, 60],
+  [48, 52, 55, 59],
+];
+const midi = (note: number) => 440 * 2 ** ((note - 69) / 12);
+
+const MOODS: Record<Mood, { cutoff: number; level: number; arp: number }> = {
+  calm: { cutoff: 1500, level: 0.16, arp: 0.55 },
+  bright: { cutoff: 2300, level: 0.18, arp: 0.75 },
+  tense: { cutoff: 800, level: 0.12, arp: 0.25 },
+  quiet: { cutoff: 650, level: 0.08, arp: 0.1 },
+};
+
+function voice(time: number, freq: number, dur: number, type: OscillatorType, peak: number, attack: number, dest: AudioNode): void {
+  const ac = ctx!;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, time);
+  gain.gain.setValueAtTime(0.0001, time);
+  gain.gain.linearRampToValueAtTime(peak, time + attack);
+  gain.gain.setTargetAtTime(0.0001, time + Math.max(attack, dur - 0.6), 0.5);
+  osc.connect(gain).connect(dest);
+  osc.start(time);
+  osc.stop(time + dur + 2.5);
 }
 
-function hash(text: string): number {
-  let n = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    n ^= text.charCodeAt(i);
-    n = Math.imul(n, 16777619);
+/** A deterministic, gently varying arpeggio pattern (no Math.random, so it is reproducible). */
+function arpHits(step: number): boolean {
+  return ((step * 7 + 3) % 11) < 6;
+}
+
+function scheduleBeat(time: number, index: number): void {
+  const bus = musicBus!;
+  const chord = CHORDS[Math.floor(index / BEATS_PER_CHORD) % CHORDS.length]!;
+  const within = index % BEATS_PER_CHORD;
+  if (within === 0) {
+    const length = BEAT * BEATS_PER_CHORD;
+    for (const [i, note] of chord.entries()) {
+      voice(time, midi(note), length, 'sine', 0.05, 1.6, bus);
+      voice(time, midi(note) * 1.004, length, 'triangle', 0.018 + i * 0.002, 2.2, bus);
+    }
+    voice(time, midi(chord[0]! - 12), length, 'sine', 0.06, 0.8, bus);
   }
-  return n >>> 0;
+  // Two eighth-notes per beat; play a chord tone an octave up on a sparse pattern.
+  for (const half of [0, 1]) {
+    const step = index * 2 + half;
+    if (arpHits(step) && ((step * 13) % 100) / 100 < MOODS[mood].arp) {
+      const note = chord[(step * 3) % chord.length]! + 12;
+      voice(time + half * (BEAT / 2), midi(note), 1.4, 'triangle', 0.035, 0.012, bus);
+    }
+  }
 }
 
-function burst(ac: AudioContext): AudioBuffer {
-  if (noise && noise.sampleRate === ac.sampleRate) return noise;
-  const buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-  const data = buf.getChannelData(0);
-  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
-  noise = buf;
-  return buf;
+function scheduler(): void {
+  if (!ctx || !playing) return;
+  while (nextBeatTime < ctx.currentTime + 1.2) {
+    scheduleBeat(nextBeatTime, beat);
+    nextBeatTime += BEAT;
+    beat += 1;
+  }
 }
 
-function tone(
-  ac: AudioContext,
-  dest: AudioNode,
-  time: number,
-  freq: number,
-  dur: number,
-  type: OscillatorType,
-  vol: number,
-  slide?: number,
-): void {
+export function startSoundtrack(): void {
+  const ac = audio();
+  if (playing) return;
+  playing = true;
+  beat = 0;
+  nextBeatTime = ac.currentTime + 0.1;
+  musicBus!.gain.cancelScheduledValues(ac.currentTime);
+  musicBus!.gain.setTargetAtTime(MOODS[mood].level, ac.currentTime, 1.2);
+  scheduler();
+  schedulerTimer = window.setInterval(scheduler, 250);
+}
+
+export function stopSoundtrack(): void {
+  if (!ctx || !playing) return;
+  playing = false;
+  window.clearInterval(schedulerTimer);
+  musicBus!.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.8);
+}
+
+/** For diagnostics and tests: whether the soundtrack is running, and in which mood. */
+export function soundtrackStatus(): { context: AudioContextState | 'none'; playing: boolean; mood: Mood; beat: number } {
+  return { context: ctx?.state ?? 'none', playing, mood, beat };
+}
+
+export function setMood(next: Mood): void {
+  mood = next;
+  if (!ctx || !musicFilter || !musicBus) return;
+  musicFilter.frequency.setTargetAtTime(MOODS[next].cutoff, ctx.currentTime, 1.5);
+  if (playing) musicBus.gain.setTargetAtTime(MOODS[next].level, ctx.currentTime, 1.5);
+}
+
+/** Maps an event to a soundtrack mood. Replaces the old per-category sound loops. */
+export function moodFor(eventId: string, categories: Category[]): Mood {
+  if (eventId === 'death') return 'quiet';
+  if (eventId === 'ceremony' || eventId === 'ending') return 'bright';
+  if (categories.includes('risk') || categories.includes('health')) return 'tense';
+  if (categories.includes('warm') || categories.includes('dating')) return 'bright';
+  return 'calm';
+}
+
+/** Kept for existing callers: sets the mood instead of starting a separate loop. */
+export function playScene(eventId: string, categories: Category[]): void {
+  setMood(moodFor(eventId, categories));
+}
+
+/** Kept for existing callers. The soundtrack continues between scenes, so this is a no-op. */
+export function stopScene(): void {}
+
+// ---- Effects ----
+
+function tone(time: number, freq: number, dur: number, type: OscillatorType, vol: number, slide?: number): void {
+  const ac = ctx!;
   const osc = ac.createOscillator();
   const gain = ac.createGain();
   osc.type = type;
@@ -75,27 +234,14 @@ function tone(
   gain.gain.setValueAtTime(0.0001, time);
   gain.gain.exponentialRampToValueAtTime(vol, time + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-  osc.connect(gain).connect(dest);
+  osc.connect(gain).connect(sfxBus!);
   osc.start(time);
   osc.stop(time + dur + 0.02);
 }
 
-function noiseHit(ac: AudioContext, dest: AudioNode, time: number, dur: number, vol: number, freq: number): void {
-  const src = ac.createBufferSource();
-  const filter = ac.createBiquadFilter();
-  const gain = ac.createGain();
-  src.buffer = burst(ac);
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(freq, time);
-  filter.Q.value = 0.7;
-  gain.gain.setValueAtTime(vol, time);
-  gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-  src.connect(filter).connect(gain).connect(dest);
-  src.start(time);
-  src.stop(time + dur);
-}
-
-function ohYeah(ac: AudioContext, dest: AudioNode, time: number, vol: number): void {
+/** Existing intimacy choice cue, unchanged in sound; now routed through the effects volume. */
+function ohYeah(time: number, vol: number): void {
+  const ac = ctx!;
   const osc = ac.createOscillator();
   const filter = ac.createBiquadFilter();
   const gain = ac.createGain();
@@ -112,138 +258,19 @@ function ohYeah(ac: AudioContext, dest: AudioNode, time: number, vol: number): v
   gain.gain.exponentialRampToValueAtTime(vol, time + 0.08);
   gain.gain.exponentialRampToValueAtTime(vol * 0.7, time + 0.45);
   gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.9);
-  osc.connect(filter).connect(gain).connect(dest);
+  osc.connect(filter).connect(gain).connect(sfxBus!);
   osc.start(time);
   osc.stop(time + 0.95);
-  tone(ac, dest, time + 0.34, 523, 0.28, 'sine', vol * 0.35);
+  tone(time + 0.34, 523, 0.28, 'sine', vol * 0.35);
 }
 
-function familyFor(eventId: string, categories: Category[]): Family {
-  if (eventId === 'intimacy') return 'intimacy';
-  if (eventId === 'party') return 'party';
-  if (eventId === 'ceremony' || eventId === 'ending') return 'ceremony';
-  if (eventId === 'getting-home' || eventId === 'night-walk' || eventId === 'public-incident' || eventId === 'medical-crisis' || eventId === 'death') return 'danger';
-  if (eventId === 'pregnancy-decision' || eventId === 'prenatal' || eventId === 'clinic-sti' || eventId === 'breakup') return 'serious';
-  if (categories.includes('money')) return 'money';
-  if (categories.includes('housing')) return 'housing';
-  if (categories.includes('academic')) return 'academic';
-  if (categories.includes('career') || categories.includes('work')) return 'career';
-  if (categories.includes('dating')) return 'dating';
-  if (categories.includes('risk')) return 'danger';
-  if (categories.includes('health')) return 'health';
-  if (categories.includes('social')) return 'social';
-  if (categories.includes('warm')) return 'warm';
-  return 'life';
-}
-
-function renderBed(ac: AudioContext, dest: AudioNode, family: Family, seed: number, time: number): number {
-  const step = (seed % 5) - 2;
-  const lift = 2 ** (step / 12);
-  const note = (freq: number) => freq * lift;
-  if (family === 'intimacy') {
-    ohYeah(ac, dest, time, 0.07);
-    return 2.4;
+function hash(text: string): number {
+  let n = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    n ^= text.charCodeAt(i);
+    n = Math.imul(n, 16777619);
   }
-  if (family === 'party') {
-    for (let i = 0; i < 4; i += 1) tone(ac, dest, time + i * 0.48, note(140), 0.12, 'sine', 0.08, 48);
-    noiseHit(ac, dest, time, 0.05, 0.04, 6000);
-    noiseHit(ac, dest, time + 0.96, 0.05, 0.03, 7000);
-    tone(ac, dest, time + 0.2, note(523), 0.12, 'square', 0.03);
-    tone(ac, dest, time + 1.15, note(659), 0.14, 'square', 0.03);
-    return 1.95;
-  }
-  if (family === 'money') {
-    tone(ac, dest, time, note(880), 0.08, 'square', 0.05);
-    tone(ac, dest, time + 0.09, note(1320), 0.1, 'square', 0.04);
-    tone(ac, dest, time + 0.7, note(660 + (seed % 3) * 40), 0.16, 'triangle', 0.05);
-    return 1.7;
-  }
-  if (family === 'housing') {
-    tone(ac, dest, time, note(196), 0.22, 'sawtooth', 0.04, note(140));
-    tone(ac, dest, time + 0.28, note(330), 0.12, 'square', 0.04);
-    noiseHit(ac, dest, time + 0.55, 0.08, 0.05, 220);
-    return 1.8;
-  }
-  if (family === 'academic') {
-    const scale = [523, 587, 659, 698, 784];
-    for (let i = 0; i < 4; i += 1) {
-      const freq = scale[(seed + i * 2) % scale.length] ?? 523;
-      tone(ac, dest, time + i * 0.34, note(freq), 0.22, 'sine', 0.05);
-    }
-    return 1.7;
-  }
-  if (family === 'career') {
-    tone(ac, dest, time, note(392), 0.4, 'triangle', 0.04);
-    tone(ac, dest, time, note(494), 0.4, 'sine', 0.03);
-    tone(ac, dest, time + 0.45, note(587), 0.35, 'triangle', 0.045);
-    return 1.6;
-  }
-  if (family === 'dating') {
-    tone(ac, dest, time, note(440), 0.45, 'sine', 0.045);
-    tone(ac, dest, time + 0.12, note(554), 0.4, 'sine', 0.03);
-    tone(ac, dest, time + 0.55, note(659), 0.35, 'triangle', 0.04);
-    return 1.8;
-  }
-  if (family === 'danger') {
-    tone(ac, dest, time, note(110), 0.45, 'sine', 0.07);
-    tone(ac, dest, time + 0.5, note(98), 0.5, 'sine', 0.06);
-    noiseHit(ac, dest, time + 0.15, 0.12, 0.03, 180);
-    return 1.8;
-  }
-  if (family === 'serious') {
-    tone(ac, dest, time, note(220), 0.7, 'sine', 0.04);
-    tone(ac, dest, time + 0.15, note(277), 0.6, 'sine', 0.025);
-    return 2.1;
-  }
-  if (family === 'health') {
-    noiseHit(ac, dest, time, 0.18, 0.04, 900);
-    tone(ac, dest, time + 0.28, note(392), 0.2, 'triangle', 0.04, note(300));
-    return 1.5;
-  }
-  if (family === 'social') {
-    tone(ac, dest, time, note(392), 0.18, 'triangle', 0.045);
-    tone(ac, dest, time + 0.02, note(494), 0.16, 'triangle', 0.03);
-    tone(ac, dest, time + 0.36, note(587), 0.2, 'sine', 0.04);
-    return 1.5;
-  }
-  if (family === 'ceremony') {
-    tone(ac, dest, time, note(523), 0.35, 'triangle', 0.05);
-    tone(ac, dest, time + 0.2, note(659), 0.35, 'triangle', 0.045);
-    tone(ac, dest, time + 0.4, note(784), 0.5, 'triangle', 0.05);
-    return 2.2;
-  }
-  if (family === 'warm') {
-    tone(ac, dest, time, note(349), 0.5, 'sine', 0.04);
-    tone(ac, dest, time + 0.08, note(440), 0.45, 'sine', 0.03);
-    tone(ac, dest, time + 0.5, note(523), 0.4, 'triangle', 0.035);
-    return 1.8;
-  }
-  tone(ac, dest, time, note(330 + (seed % 4) * 20), 0.28, 'sine', 0.04);
-  tone(ac, dest, time + 0.32, note(415), 0.24, 'triangle', 0.035);
-  return 1.6;
-}
-
-export function playScene(eventId: string, categories: Category[]): void {
-  stopScene();
-  const gen = generation;
-  const ac = audio();
-  const dest = ac.createGain();
-  dest.gain.value = 0.9;
-  dest.connect(ac.destination);
-  bed = dest;
-  const family = familyFor(eventId, categories);
-  const seed = hash(eventId);
-  const loop = () => {
-    if (gen !== generation) return;
-    const dur = renderBed(ac, dest, family, seed, ac.currentTime + 0.04);
-    timer = window.setTimeout(loop, Math.max(280, dur * 1000 - 30));
-  };
-  loop();
-}
-
-function clickTick(ac: AudioContext, dest: AudioNode, time: number, pitch: number): void {
-  noiseHit(ac, dest, time, 0.04, 0.06, 1800);
-  tone(ac, dest, time, pitch, 0.07, 'triangle', 0.06);
+  return n >>> 0;
 }
 
 export function playChoice(input: {
@@ -254,32 +281,31 @@ export function playChoice(input: {
   fatal?: boolean;
 }): void {
   const ac = audio();
-  const dest = ac.destination;
   const time = ac.currentTime + 0.01;
   const pitch = 480 + (hash(input.choiceId) % 7) * 40;
-  clickTick(ac, dest, time, pitch);
+  tone(time, pitch, 0.07, 'triangle', 0.06);
   if (input.fatal || input.eventId === 'death') {
-    stopScene();
-    tone(ac, dest, time + 0.05, 196, 0.9, 'sine', 0.07);
-    tone(ac, dest, time + 0.2, 146, 1.1, 'sine', 0.06);
+    stopSoundtrack();
+    tone(time + 0.05, 196, 0.9, 'sine', 0.07);
+    tone(time + 0.2, 146, 1.1, 'sine', 0.06);
     return;
   }
   if (input.eventId === 'intimacy' && (input.choiceId === 'protected' || input.choiceId === 'unprotected')) {
-    ohYeah(ac, dest, time + 0.04, 0.11);
+    ohYeah(time + 0.04, 0.11);
     return;
   }
   if (input.choiceId === 'drive') {
-    tone(ac, dest, time + 0.05, 90, 0.35, 'sawtooth', 0.05, 55);
+    tone(time + 0.05, 90, 0.35, 'sawtooth', 0.05, 55);
     return;
   }
   if (input.wild) {
-    tone(ac, dest, time + 0.04, 420, 0.28, 'sine', 0.06, 880);
+    tone(time + 0.04, 420, 0.28, 'sine', 0.06, 880);
     return;
   }
   if (input.serious) {
-    tone(ac, dest, time + 0.04, 220, 0.32, 'sine', 0.05);
+    tone(time + 0.04, 220, 0.32, 'sine', 0.05);
     return;
   }
-  tone(ac, dest, time + 0.04, 523, 0.16, 'triangle', 0.045);
-  tone(ac, dest, time + 0.1, 659, 0.18, 'sine', 0.035);
+  tone(time + 0.04, 523, 0.16, 'triangle', 0.045);
+  tone(time + 0.1, 659, 0.18, 'sine', 0.035);
 }

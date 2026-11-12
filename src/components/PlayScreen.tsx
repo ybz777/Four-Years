@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { playChoice, playScene, stopScene, unlockAudio } from '../audio/cues';
+import { moodFor, playChoice, setMood, unlockAudio } from '../audio/cues';
 import { dateLine } from '../game/calendar';
 import { choose, continueGame, getEvent } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
@@ -9,6 +9,7 @@ import { clearGame } from '../game/save';
 import { dollars, gpaText } from '../game/text';
 import { traitById } from '../game/traits';
 import type { GameState } from '../game/types';
+import { AudioControls } from './AudioControls';
 import { EndingScreen } from './EndingScreen';
 import { Figures } from './Figures';
 import { Painting } from './Painting';
@@ -36,19 +37,19 @@ export function PlayScreen({
   const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
 
+  // The soundtrack plays continuously; each scene only nudges its mood.
   useEffect(() => {
     if (state.phase === 'ending' || state.phase === 'dead') {
-      playScene(state.death ? 'death' : 'ending', state.death ? ['risk'] : ['warm']);
-      return () => stopScene();
+      setMood(state.death ? 'quiet' : 'bright');
+      return;
     }
-    if (state.phase !== 'play') return undefined;
+    if (state.currentEventId === 'dismissal-letter') return;
     try {
       const scene = getEvent(state.currentEventId);
-      playScene(scene.id, scene.categories);
+      setMood(moodFor(scene.id, scene.categories));
     } catch {
-      stopScene();
+      setMood('calm');
     }
-    return () => stopScene();
   }, [state.phase, state.currentEventId, state.death]);
 
   function pick(choiceId: string) {
@@ -92,13 +93,16 @@ export function PlayScreen({
 
   if ((state.phase === 'ending' || state.phase === 'dead') && state.ending) {
     return (
-      <EndingScreen
-        ending={state.ending}
-        onRestart={() => {
-          clearGame();
-          onExit();
-        }}
-      />
+      <>
+        <EndingScreen
+          ending={state.ending}
+          onRestart={() => {
+            clearGame();
+            onExit();
+          }}
+        />
+        <AudioControls floating />
+      </>
     );
   }
 
@@ -141,6 +145,7 @@ export function PlayScreen({
               Phone
             </button>
             <button className="icon-btn" onClick={() => setJournal(true)}>Journal</button>
+            <AudioControls />
           </div>
           <p className="condition">{conditionLine(state)}</p>
         </div>
