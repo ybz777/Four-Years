@@ -122,6 +122,15 @@ describe('Auto Simulation — personality-driven decisions', () => {
     expect(decision.personality).toBe('Disciplined (core), Night owl, Blunt');
   });
 
+  it('when every option is dangerous, picks the one with the lowest chance of disaster', () => {
+    // Campus incident: get down (3.5% fatal), run (6%), move toward the sound (16%).
+    for (const traits of Object.values(PROFILES)) {
+      const decision = autoDecide(at(traits, 'public-incident', 9))!;
+      expect(decision.choiceId).toBe('down');
+      expect(decision.reason).toContain('safety');
+    }
+  });
+
   it('never takes a choice that risks death, whatever the personality', () => {
     for (const traits of Object.values(PROFILES)) {
       expect(AUTO_NEVER.has(decide(traits, 'party', 4)!)).toBe(false);

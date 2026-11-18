@@ -9,9 +9,9 @@ import type { GameState, TraitId } from './types';
 /**
  * Auto Simulation: a deterministic, personality-driven decision system (not machine learning,
  * not random). For every available choice it:
- *   1. resolves the choice's real outcome function under five fixed probability levels
- *      (rolls of 0.1, 0.3, 0.5, 0.7, 0.9) and averages the consequences, so chance-based
- *      choices are judged by their spread of results rather than one lucky or unlucky roll;
+ *   1. resolves the choice's real outcome function at seven fixed probability levels (finer near
+ *      zero so rare disasters are noticed) and takes the probability-weighted average, so
+ *      chance-based choices are judged by their spread of results, not one lucky roll;
  *   2. turns those consequences into features (grades, money, debt, stress, career, …);
  *   3. scores the features with weights built from the character's whole personality —
  *      the core trait at full strength, each secondary trait at half strength — adjusted
@@ -108,7 +108,20 @@ function levelRng(v: number): Rng {
     state: () => 0,
   };
 }
-const LEVELS = [0.1, 0.3, 0.5, 0.7, 0.9].map(levelRng);
+/**
+ * Probability levels at which each choice is resolved, each weighted by the share of the 0–1 range
+ * it stands for. The fine steps near 0 make rare outcomes (a 3.5% or 6% chance of disaster) count
+ * in proportion to their probability instead of being missed. The weights sum to 1.
+ */
+const LEVELS: { rng: Rng; weight: number }[] = [
+  { v: 0.02, weight: 0.035 },
+  { v: 0.05, weight: 0.04 },
+  { v: 0.1, weight: 0.125 },
+  { v: 0.3, weight: 0.2 },
+  { v: 0.5, weight: 0.2 },
+  { v: 0.7, weight: 0.2 },
+  { v: 0.9, weight: 0.2 },
+].map(({ v, weight }) => ({ rng: levelRng(v), weight }));
 
 /**
  * A job's grade cost per term in the existing rules: beginTerm (−4 heavy / −2 medium) plus
@@ -240,12 +253,11 @@ export interface AutoDecision {
 /** `snapshot` is a private copy of the state, so resolving can never touch the real game. */
 function averageFeatures(state: GameState, snapshot: GameState, choice: Choice, crowded: boolean): Features {
   const sum: Features = Object.fromEntries(FEATURES.map((key) => [key, 0])) as Features;
-  for (const rng of LEVELS) {
+  for (const { rng, weight } of LEVELS) {
     const outcome = choice.resolve({ state: snapshot, rng });
     const features = featuresOf(state, choice, outcome, crowded);
-    for (const key of FEATURES) sum[key] += features[key] / LEVELS.length;
-    // A fatal possibility at any level is weighted at full strength, not averaged away.
-    if (outcome.fatal) sum.risk -= 1000;
+    // A fatal outcome scores −1000 risk at its level, so it weighs in proportion to its likelihood.
+    for (const key of FEATURES) sum[key] += features[key] * weight;
   }
   return sum;
 }

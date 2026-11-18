@@ -169,7 +169,7 @@ export function PlayScreen({
   const choices = event?.choices(state) ?? [];
 
   return (
-    <div className="stage">
+    <div className={`stage${phone ? ' phone-open' : ''}`}>
       <Painting
         location={state.sceneLocation}
         season={seasonFor(state.time.term, state.time.week)}
