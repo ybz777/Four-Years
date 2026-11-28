@@ -19,8 +19,23 @@ import type { GameState, TraitId } from './types';
  * The highest score wins; ties go to the choice listed first.
  */
 
-/** Choices that can kill the character or are reckless beyond any personality; never taken automatically. */
-export const AUTO_NEVER = new Set(['pill', 'drive', 'fight', 'unprotected', 'five', 'toward', 'wait', 'run', 'down']);
+/**
+ * Choice ids that are reckless on every event that uses them. Never taken automatically
+ * while another enabled choice exists.
+ *
+ * `wait` is not in this set. On medical-crisis it can be fatal, so it is banned only there.
+ * On almost-offer the same id is a non-fatal reply, and a global ban forced Auto to rescind
+ * the offer whenever a friend was available.
+ */
+export const AUTO_NEVER = new Set(['pill', 'drive', 'fight', 'unprotected', 'five', 'toward', 'run', 'down']);
+
+const EVENT_NEVER: Record<string, ReadonlySet<string>> = {
+  'medical-crisis': new Set(['wait']),
+};
+
+function autoForbidden(eventId: string, choiceId: string): boolean {
+  return AUTO_NEVER.has(choiceId) || (EVENT_NEVER[eventId]?.has(choiceId) ?? false);
+}
 
 export const FEATURES = [
   'grades', 'money', 'debt', 'stress', 'happiness', 'energy', 'health', 'social',
@@ -283,7 +298,7 @@ export function autoDecide(state: GameState): AutoDecision | null {
   if (state.phase !== 'play') return null;
   const personality = personalityOf(state.character.traitIds);
   const enabled = currentChoices(state).filter((choice) => !choice.disabled?.(state));
-  const allowed = enabled.filter((choice) => !AUTO_NEVER.has(choice.id));
+  const allowed = enabled.filter((choice) => !autoForbidden(state.currentEventId, choice.id));
   const pool = allowed.length ? allowed : enabled;
   if (!pool.length) return null;
   const weights = needsAdjusted(state, personality.weights);

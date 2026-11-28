@@ -179,6 +179,23 @@ describe('Auto Simulation — whole runs', () => {
     expect(new Set(all).size).toBe(4);
   });
 
+  it('does not ban a safe choice that reuses the id of a fatal choice on another event', () => {
+    const edit = (s: GameState) => {
+      s.applications = 10;
+      s.cast.friend.status = 'active';
+      s.cast.friend.known = true;
+      s.cast.friend.affection = 40;
+    };
+    const offerChoices = currentChoices(at(['ambitious', 'night-owl', 'blunt'], 'almost-offer', 25, edit));
+    expect(offerChoices.map((choice) => choice.id).sort()).toEqual(['vent', 'wait']);
+    // Ambitious prioritizes career. Replying can produce an interview; telling a friend always rescinds.
+    expect(decide(['ambitious', 'night-owl', 'blunt'], 'almost-offer', 25, edit)).toBe('wait');
+    // Introverted prioritizes lower stress and the friendship, so the reply is scored, not forced.
+    expect(decide(['introverted', 'night-owl', 'blunt'], 'almost-offer', 25, edit)).toBe('vent');
+    // The fatal medical delay stays out of the pool while going to the hospital is available.
+    for (const traits of Object.values(PROFILES)) expect(decide(traits, 'medical-crisis', 9)).toBe('go');
+  });
+
   it('personalities produce the expected tendencies over 30 seeds', () => {
     const gpa = (n: string) => mean(n, (r) => r.end.gpa ?? 0);
     const wild = (n: string) => mean(n, (r) => r.decisions.filter((d) => d.wild).length);
