@@ -230,7 +230,7 @@ export const moneyEvents: GameEvent[] = [
           disabled: (state) => (state.cast.mentor.affection >= 8 ? null : 'Your professor does not know you well enough to write a letter yet.'),
           resolve: resolve(true),
         },
-        say('skip', 'Skip it this year', 'You decide the week cannot hold one more deadline. The scholarship will run again next year, probably.', {
+        say('skip', 'Do not apply', 'You decide the week cannot hold one more deadline. You let the application close.', {
           effects: { stress: -1 },
           tone: 'serious',
         }),

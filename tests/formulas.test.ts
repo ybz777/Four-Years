@@ -61,6 +61,22 @@ describe('Planned probability formulas', () => {
     expect(splitAward(0, 4500)).toEqual({ debt: -0, money: 4500 });
   });
 
+  it('skipping the scholarship does not promise that it returns, because the event occurs once', () => {
+    const event = getEvent('scholarship');
+    expect(event.once).toBe(true);
+    const state = withTraits(['night-owl', 'blunt', 'optimistic'], (s) => {
+      s.gpa = 3.2;
+      s.currentEventId = 'scholarship';
+    });
+    const skip = event.choices(state).find((choice) => choice.id === 'skip')!;
+    expect(skip.label).toBe('Do not apply');
+    const text = skip.resolve({ state, rng: makeRng(1) }).text;
+    expect(text).not.toMatch(/again|next year|this year/i);
+    const after = mustChoose(state, 'skip');
+    expect(after.phase).toBe('outcome');
+    expect(after.queue).not.toContain('scholarship');
+  });
+
   it('Internship negotiation: 0.50 base, 0.80 for Ambitious with two projects', () => {
     expect(internshipNegotiationChance(withTraits(['night-owl', 'blunt', 'optimistic']))).toBeCloseTo(0.5, 9);
     expect(internshipNegotiationChance(withTraits(['ambitious', 'blunt', 'optimistic'], (s) => { s.projects = 2; }))).toBeCloseTo(0.8, 9);
