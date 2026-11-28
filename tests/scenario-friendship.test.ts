@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { CALENDAR } from '../src/game/calendar';
 import { applyRelations } from '../src/game/effects';
 import { candidateEvents, continueGame, currentChoices, getEvent } from '../src/game/engine';
+import { RECONCILE_DELAY_BEATS } from '../src/game/friendship';
 import { meetsPrerequisites } from '../src/game/prereq';
 import type { GameState } from '../src/game/types';
-import { candidateIds, firstSafeChoice, mustChoose, stateAt } from './helpers';
+import { candidateIds, firstSafeChoice, mustChoose, playToEnd, stateAt } from './helpers';
 
 const SEED = 9001;
 const ACTIVE_ONLY = ['friend-crashout', 'friendship-conflict', 'friend-support', 'quad-light', 'rain-friend'];
@@ -121,5 +123,45 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
     const state = conflictAtSeptember();
     state.queue = ['getting-home'];
     expect(candidateEvents(state).map((event) => event.id)).toEqual(['getting-home']);
+  });
+
+  it('a friendship ended in Year 4 spring February cannot be reconciled before the ending', () => {
+    // Reconciliation still waits three beats. Beat 28 is the last February, and only two beats remain.
+    expect(RECONCILE_DELAY_BEATS).toBe(3);
+    expect(CALENDAR).toHaveLength(31);
+    expect(CALENDAR[28]).toMatchObject({ year: 4, term: 'spring', label: 'February', focus: 'life' });
+    expect(CALENDAR[29]).toMatchObject({ year: 4, term: 'spring', label: 'March', focus: 'midterm' });
+    expect(CALENDAR[30]).toMatchObject({ year: 4, term: 'spring', label: 'May', focus: 'finals' });
+
+    const start = stateAt(SEED, 28, (s) => {
+      s.cast.friend.status = 'active';
+      s.cast.friend.affection = 30;
+      s.cast.friend.trust = 8;
+      s.cast.friend.known = true;
+      s.currentEventId = 'friendship-conflict';
+    });
+    expect(start.time).toMatchObject({ year: 4, term: 'spring', label: 'February', age: 22 });
+    expect(meetsPrerequisites(getEvent('friendship-conflict'), start)).toBe(true);
+
+    const ended = mustChoose(start, 'cut-off');
+    expect(ended.cast.friend).toMatchObject({ affection: -5, status: 'ended' });
+    expect(ended.flags.friendEndedBeat).toBe(28);
+
+    const reconcile = getEvent('friend-reconcile');
+    for (const beat of [29, 30]) {
+      const later = stateAt(SEED, beat, (s) => {
+        s.cast.friend.status = 'ended';
+        s.cast.friend.affection = -5;
+        s.cast.friend.trust = ended.cast.friend.trust;
+        s.flags.friendEndedBeat = 28;
+      });
+      expect(meetsPrerequisites(reconcile, later), `beat ${beat}`).toBe(false);
+      expect(candidateIds(later)).not.toContain('friend-reconcile');
+    }
+
+    const end = playToEnd(ended);
+    expect(['ending', 'dead']).toContain(end.phase);
+    expect(end.seen).not.toContain('friend-reconcile');
+    expect(end.cast.friend.status).toBe('ended');
   });
 });
