@@ -854,6 +854,25 @@ input[type="text"], select {
 @keyframes auto-pulse { from { box-shadow: 0 0 0 2px rgba(109, 61, 120, 0.25); } to { box-shadow: 0 0 0 4px rgba(109, 61, 120, 0.55); } }
 @media (prefers-reduced-motion: reduce) { .choice.auto-pick { animation: none; } }
 
+/* The story scrolls inside the card. Choices and Continue stay in the visible card. */
+.dock .card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.card-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.dock .card .choices {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: 62%;
+  overflow: auto;
+}
+.dock .card > .card-action { flex: none; margin-top: 8px; }
+
 /* Phone open: the story card narrows so the panel never covers its text (desktop widths). */
 @media (min-width: 801px) {
   .stage.phone-open .card { width: min(680px, calc(100vw - 340px - 22px - 24px - 18px)); }

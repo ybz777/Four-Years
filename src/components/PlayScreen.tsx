@@ -213,7 +213,6 @@ export function PlayScreen({
       </header>
       <div className="dock">
         <article className="card">
-          <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
           {auto && (
             <div className="auto-banner" role="status">
               <span>Auto Simulation · {personality}</span>
@@ -224,54 +223,60 @@ export function PlayScreen({
             </div>
           )}
           {!auto && autoNotice && <p className="auto-banner notice" role="status">{autoNotice}</p>}
-          {state.phase === 'outcome' && state.outcome ? (
-            <>
-              <h2>{state.outcome.title}</h2>
-              {lastAuto && lastAuto.title === state.outcome.title && (
-                <p className="auto-chose">Auto chose “{lastAuto.label}” — {lastAuto.reason}.</p>
-              )}
-              {state.outcome.text.split('\n\n').map((paragraph) => <p className="prose" key={paragraph}>{paragraph}</p>)}
-              {state.outcome.deltas.length > 0 && (
-                <div className="deltas">
-                  {state.outcome.deltas.map((delta) => <span className="delta" key={delta}>{delta}</span>)}
-                </div>
-              )}
-              <button className="primary" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{continueLabel(state)}</button>
-            </>
-          ) : (
-            <>
-              <h2>{event?.title}</h2>
-              {state.banner && <p className="banner">{state.banner}</p>}
-              {state.upkeepNote && <p className="upkeep">{state.upkeepNote}</p>}
-              <div className="prose">
-                {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-              {speaker && (
-                <blockquote className="quote">
-                  {speaker.portrait && <Portrait spec={speaker.portrait} size={56} label="" />}
-                  <div>
-                    <cite>{speaker.name}</cite>
-                    <p>{speaker.line}</p>
+          <div className="card-scroll">
+            <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
+            {state.phase === 'outcome' && state.outcome ? (
+              <>
+                <h2>{state.outcome.title}</h2>
+                {lastAuto && lastAuto.title === state.outcome.title && (
+                  <p className="auto-chose">Auto chose “{lastAuto.label}” — {lastAuto.reason}.</p>
+                )}
+                {state.outcome.text.split('\n\n').map((paragraph) => <p className="prose" key={paragraph}>{paragraph}</p>)}
+                {state.outcome.deltas.length > 0 && (
+                  <div className="deltas">
+                    {state.outcome.deltas.map((delta) => <span className="delta" key={delta}>{delta}</span>)}
                   </div>
-                </blockquote>
-              )}
-              <div className="choices">
-                {choices.map((choice, index) => {
-                  const reason = choice.disabled?.(state) ?? null;
-                  return (
-                    <button
-                      key={choice.id}
-                      className={`choice${choice.wild ? ' wild' : ''}${choice.serious ? ' serious' : ''}${pending?.choiceId === choice.id ? ' auto-pick' : ''}`}
-                      disabled={Boolean(reason)}
-                      onClick={() => pick(choice.id)}
-                    >
-                      <strong>{index + 1}. {choice.label}</strong>
-                      {(choice.detail || reason) && <small>{reason ?? choice.detail}</small>}
-                    </button>
-                  );
-                })}
-              </div>
-            </>
+                )}
+              </>
+            ) : (
+              <>
+                <h2>{event?.title}</h2>
+                {state.banner && <p className="banner">{state.banner}</p>}
+                {state.upkeepNote && <p className="upkeep">{state.upkeepNote}</p>}
+                <div className="prose">
+                  {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+                {speaker && (
+                  <blockquote className="quote">
+                    {speaker.portrait && <Portrait spec={speaker.portrait} size={56} label="" />}
+                    <div>
+                      <cite>{speaker.name}</cite>
+                      <p>{speaker.line}</p>
+                    </div>
+                  </blockquote>
+                )}
+              </>
+            )}
+          </div>
+          {state.phase === 'outcome' && state.outcome ? (
+            <button className="primary card-action" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{continueLabel(state)}</button>
+          ) : (
+            <div className="choices">
+              {choices.map((choice, index) => {
+                const reason = choice.disabled?.(state) ?? null;
+                return (
+                  <button
+                    key={choice.id}
+                    className={`choice${choice.wild ? ' wild' : ''}${choice.serious ? ' serious' : ''}${pending?.choiceId === choice.id ? ' auto-pick' : ''}`}
+                    disabled={Boolean(reason)}
+                    onClick={() => pick(choice.id)}
+                  >
+                    <strong>{index + 1}. {choice.label}</strong>
+                    {(choice.detail || reason) && <small>{reason ?? choice.detail}</small>}
+                  </button>
+                );
+              })}
+            </div>
           )}
         </article>
       </div>
