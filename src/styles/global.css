@@ -497,8 +497,18 @@ input[type="text"], select {
   gap: 8px;
 }
 
-.scroll {
-  max-height: min(78vh, 860px);
+.ending-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ending-actions .primary {
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .dock:has(.ending-actions) { padding-bottom: 76px; }
 }
 
 .ending-kicker {

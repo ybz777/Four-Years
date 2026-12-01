@@ -29,10 +29,12 @@ export function PlayScreen({
   state,
   onChange,
   onExit,
+  onNewLife,
 }: {
   state: GameState;
   onChange: (state: GameState) => void;
   onExit: () => void;
+  onNewLife: () => void;
 }) {
   const [journal, setJournal] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -147,13 +149,7 @@ export function PlayScreen({
   if ((state.phase === 'ending' || state.phase === 'dead') && state.ending) {
     return (
       <>
-        <EndingScreen
-          ending={state.ending}
-          onRestart={() => {
-            clearGame();
-            onExit();
-          }}
-        />
+        <EndingScreen ending={state.ending} onNewLife={onNewLife} />
         <AudioControls floating />
       </>
     );

@@ -38,6 +38,13 @@ export function App() {
     setScreen('play');
   }
 
+  function startNewLife() {
+    // The finished run stays saved so Continue still opens it. Start Life replaces that save.
+    unlockAudio();
+    setDraft(rollLife());
+    setScreen('create');
+  }
+
   return (
     <>
       {screen === 'title' && (
@@ -72,6 +79,7 @@ export function App() {
             setSave(null);
             setScreen('title');
           }}
+          onNewLife={startNewLife}
         />
       )}
     </>
