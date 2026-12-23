@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { BACKUP_KEY, loadGameResult, migrate, SAVE_KEY, saveGame } from '../src/game/save';
+import { BACKUP_KEY, loadGameResult, migrate, SAVE_KEY, SAVE_VERSION, saveGame } from '../src/game/save';
 import type { GameState } from '../src/game/types';
 import saveV1 from './fixtures/save-v1.json';
 import { MemoryStorage, playToEnd } from './helpers';
@@ -55,7 +55,10 @@ describe('Save migration v1 → v2', () => {
   it('initializes new fields with documented defaults', () => {
     const result = loadRaw(FIXTURE);
     if (result.status !== 'loaded') throw new Error('not loaded');
-    expect(result.state.version).toBe(2);
+    expect(result.state.version).toBe(SAVE_VERSION);
+    expect(result.state.pace).toBe('classic');
+    expect(result.state.week).toBeNull();
+    expect(result.state.life.lastPlan).toBeNull();
     expect(result.state.character.origin).toBe('custom');
     expect(result.state.flags.friendEndedBeat).toBeUndefined();
   });

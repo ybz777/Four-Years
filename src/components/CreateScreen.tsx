@@ -76,7 +76,7 @@ export function CreateScreen({
         <section className="form create-panel" aria-label="Character creation">
           <div className="create-body">
             <div className="segmented mode-switch" role="tablist" aria-label="Character creation mode">
-              <button role="tab" aria-selected={random} className={random ? 'on' : ''} onClick={() => !random && onChange(rollLife())}>
+              <button role="tab" aria-selected={random} className={random ? 'on' : ''} onClick={() => !random && onChange({ ...rollLife(), pace: draft.pace })}>
                 Randomize
               </button>
               <button role="tab" aria-selected={!random} className={!random ? 'on' : ''} onClick={() => random && onChange(toCustom(draft))}>
@@ -101,7 +101,7 @@ export function CreateScreen({
                       onKeyDown={(event) => event.key === 'Enter' && !problem && onBegin()}
                     />
                   </label>
-                  <button className="primary randomize" onClick={() => onChange(rollLife())}>Randomize again</button>
+                  <button className="primary randomize" onClick={() => onChange({ ...rollLife(), pace: draft.pace })}>Randomize again</button>
                 </div>
                 <div className="locked-grid">
                   <div><span className="section-label">Background</span>{background.name}{rare && ' (rare)'}</div>
@@ -176,6 +176,22 @@ export function CreateScreen({
                 </div>
               </>
             )}
+            <div className="field">
+              <span>Pace</span>
+              <div className="segmented">
+                <button className={draft.pace !== 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'weekly' })}>
+                  Full life · plan every week
+                </button>
+                <button className={draft.pace === 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'classic' })}>
+                  Quick life · story only
+                </button>
+              </div>
+              <p className="blurb">
+                {draft.pace === 'classic'
+                  ? 'The weeks pass on their own between story moments. About half an hour.'
+                  : 'Decide how every week goes: classes, work, friends, sleep. A few hours.'}
+              </p>
+            </div>
           </div>
 
           <footer className="create-footer">

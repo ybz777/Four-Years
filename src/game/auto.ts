@@ -235,7 +235,7 @@ export function featuresOf(state: GameState, choice: Choice, outcome: Outcome, c
 }
 
 /** Current needs raise the weight of whatever the character is short on. */
-function needsAdjusted(state: GameState, weights: Features): Features {
+export function needsAdjusted(state: GameState, weights: Features): Features {
   const w = { ...weights };
   if (state.money < 150) w.money *= 5;
   else if (state.money < 600) w.money *= 2;

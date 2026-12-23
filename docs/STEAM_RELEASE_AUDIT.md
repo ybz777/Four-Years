@@ -248,7 +248,52 @@ S ≈ under a day, M ≈ 1–3 days, L ≈ 3–6 days, XL ≈ 1–2+ weeks of fo
 - **Component tests** (happy-dom, already installed) for phone and planner interactions.
 - **Desktop smoke test:** launch packaged build with networking disabled; save, quit, relaunch.
 
-## 13. Branches
+## 13. Progress
+
+Owner decisions (2026-12-23): weekly slots; deliver steps 1–3 as a playable build first; art
+provenance is mixed/unsure (must be resolved before the Steam AI-content disclosure); keep the
+mature content, declare it, and add an optional content-warning setting.
+
+### Done: steps 1–3 (weekly life, planner, Auto weeks)
+
+- **Offline fonts.** Fraunces and Outfit are bundled through `@fontsource-variable/*`; the Google
+  Fonts links are gone, so the game renders identically without a network.
+- **Save v3** (`save.ts`). Adds `pace`, `simRng`, `week`, `life`. v1 and v2 saves migrate with
+  `pace = 'classic'` and keep playing exactly as before. `setSaveStorage()` lets a desktop shell
+  replace `localStorage` with a file-backed store.
+- **Pace.** `LifeDraft.pace`: `weekly` (new default from the menus) or `classic`. The engine
+  default stays `classic`, so every existing test, pinned RNG fixture and recorded baseline is
+  unchanged. Character creation offers "Full life · plan every week" / "Quick life · story only".
+- **Weekly layer** (`week.ts`). Each beat's weeks become turns (129 per run; summer is three
+  four-week turns, winter break one). Nine slots a week (weekday evenings, weekend day/night);
+  14 activities; job shifts lock slots by load; parties only on Thu/Fri/Sat night. Study sessions
+  move the term score with diminishing returns (one session a week holds steady). People have
+  deterministic busy slots with reasons; ended friends and weekend office hours are unavailable;
+  time together raises affection and trust with diminishing returns; friends and partners drift
+  after four weeks apart. Looking for work can land a job; six project sessions finish a
+  project; three club visits join a club; career prep sends applications in Years 3–4; parties
+  and exploring can queue existing story events (`party`, `meet-someone`). Mood settles toward a
+  baseline each week. The weekly layer has its own RNG stream (`simRng`).
+- **One code path.** `liveWeek(state, plan)` in `engine.ts` is the only way a week advances.
+  After the last turn, the beat's story event is drawn exactly as in classic pace.
+- **Auto weeks** (`weekAuto.ts`). Fills slots with the existing personality weights and needs
+  from `auto.ts`, with diminishing returns, an energy floor and projected stress/mood. The Auto
+  button plans weeks and decides events; "Plan for me" and "Auto until <beat>" are in the planner.
+- **Planner UI** (`WeekPlanner.tsx`): slot grid in the existing card style, last-week report,
+  plan preview, skip-classes and quit-job toggles.
+- **Fix found on the way:** negative money deltas rendered as "Money −−$87" everywhere.
+- **Tests:** 112 passing (95 existing + 17 in `tests/weekly.test.ts`); `scripts/simulate-weekly.ts`
+  prints a weekly-vs-classic balance report.
+
+### Known issues / next balance pass
+
+- Under Auto, weekly pace raises employment for Introverted (85% vs 57% classic) and Impulsive
+  (80% vs 57%) lives, mainly through higher skills and GPA. Disciplined and Ambitious are close to
+  classic. Tune before release; the shared career formula in `finale.ts` was not changed.
+- Auto rests generously, so energy often ends near 100 while stress stays high.
+- Not started yet from step 1: ESLint config and the content-warning setting.
+
+## 14. Branches
 
 - `main` was fast-forwarded to `final-project` (`b37bc7e`); both contain the latest game.
 - `final-project` is left untouched as the record of the class submission.

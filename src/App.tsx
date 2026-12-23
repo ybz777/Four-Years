@@ -11,6 +11,11 @@ import type { GameState, LifeDraft } from './game/types';
 
 type Screen = 'title' | 'create' | 'play';
 
+/** New lives from the menus default to the weekly pace. */
+function newDraft(): LifeDraft {
+  return { ...rollLife(), pace: 'weekly' };
+}
+
 function noticeFor(result: LoadResult): string | null {
   if (result.status === 'unreadable') {
     return `Your previous save could not be read (${result.reason}). A backup copy was kept in this browser.`;
@@ -41,7 +46,7 @@ export function App() {
   function startNewLife() {
     // The finished run stays saved so Continue still opens it. Start Life replaces that save.
     unlockAudio();
-    setDraft(rollLife());
+    setDraft(newDraft());
     setScreen('create');
   }
 
@@ -53,7 +58,7 @@ export function App() {
           notice={noticeFor(initial)}
           onNew={() => {
             unlockAudio();
-            setDraft(rollLife());
+            setDraft(newDraft());
             setScreen('create');
           }}
           onContinue={() => save && setScreen('play')}

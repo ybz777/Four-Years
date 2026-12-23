@@ -58,7 +58,7 @@ export function archetypeLabel(archetype: Archetype): string {
 export function describeDeltas(before: GameState, after: GameState): string[] {
   const lines: string[] = [];
   const money = Math.round(after.money - before.money);
-  if (Math.abs(money) >= 1) lines.push(money > 0 ? `Money +${dollars(money)}` : `Money −${dollars(money)}`);
+  if (Math.abs(money) >= 1) lines.push(money > 0 ? `Money +${dollars(money)}` : `Money −${dollars(-money)}`);
   const debt = Math.round(after.debt - before.debt);
   if (Math.abs(debt) >= 1) lines.push(debt > 0 ? `Debt +${dollars(debt)}` : `Debt −${dollars(-debt)}`);
   const pairs: [keyof GameState['stats'], string][] = [

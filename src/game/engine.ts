@@ -23,7 +23,13 @@ import { meetsPrerequisites } from './prereq';
 import { describeDeltas } from './presentation';
 import { clamp, makeRng, restoreRng, weightedPick, type Rng } from './rng';
 import { traitList } from './traits';
-import type { Archetype, Cast, CastRole, GameState, LifeDraft, Person, PortraitSpec } from './types';
+import type { Archetype, Cast, CastRole, GameState, LifeDraft, LocationId, Person, PortraitSpec, WeekPlan } from './types';
+import { currentTurn, emptyLife, runTurn, turnsFor } from './week';
+
+/** The weekly layer's random stream starts from the seed, apart from the story stream. */
+export function simSeed(seed: number): number {
+  return (seed ^ 0x5bd1e995) >>> 0 || 1;
+}
 
 const MAP = new Map<string, GameEvent>(EVENTS.map((event) => [event.id, event]));
 MAP.set(ceremonyEvent.id, ceremonyEvent);
@@ -93,9 +99,13 @@ function blankState(draft: LifeDraft, rng: Rng): GameState {
   );
   const portrait: PortraitSpec = draft.portrait;
   return {
-    version: 2,
+    version: 3,
     seed: draft.seed,
     rng: rng.state(),
+    pace: draft.pace ?? 'classic',
+    simRng: simSeed(draft.seed),
+    week: null,
+    life: emptyLife(),
     phase: 'play',
     finale: 'none',
     beatIndex: 0,
@@ -450,6 +460,7 @@ export function continueGame(state: GameState): GameState {
     return next;
   }
   next.time = toTime(beat);
+  const turns = next.pace === 'weekly' ? turnsFor(beat) : [];
   if (beat.year >= 2 && beat.term === 'fall' && beat.week === 1 && next.housing.kind === 'dorm') {
     // Moving Out (final project) records a plan for Year 2. 'dorm' keeps the dorm for
     // Year 2 only; 'shared'/'solo' keep the existing apartment assignment but set the rent.
@@ -460,8 +471,8 @@ export function continueGame(state: GameState): GameState {
       if (rent !== null) next.housing.rent = rent;
     }
   }
-  const note = applyWeeks(next, beat.span);
-  next.upkeepNote = note;
+  // Weekly pace lives these weeks one turn at a time in `liveWeek` instead.
+  next.upkeepNote = turns.length ? null : applyWeeks(next, beat.span);
   if (beat.term === 'fall' && beat.week === 1) {
     const bill = postAnnualBill(next);
     next.banner = carriedBanner ? `${carriedBanner} ${bill}` : bill;
@@ -484,10 +495,62 @@ export function continueGame(state: GameState): GameState {
       true,
     );
   }
+  next.outcome = null;
+  if (turns.length) {
+    next.week = { turns, index: 0 };
+    next.life.report = null;
+    enterWeek(next);
+    next.rng = rng.state();
+    return next;
+  }
   const event = pickEvent(next, rng);
   enterEvent(next, event, rng);
   next.phase = 'play';
-  next.outcome = null;
+  next.rng = rng.state();
+  return next;
+}
+
+function homeLocation(state: GameState): LocationId {
+  return state.housing.kind === 'apartment' ? 'apartment' : 'dorm';
+}
+
+/** Sets the scene for planning the current turn. */
+function enterWeek(state: GameState): void {
+  const turn = currentTurn(state);
+  if (!turn) return;
+  const sim = restoreRng(state.simRng);
+  state.phase = 'week';
+  state.currentEventId = 'week-planner';
+  state.sceneLocation = homeLocation(state);
+  state.sceneWeather = ambientWeather(seasonFor(turn.term, state.time.week), state.sceneLocation, sim);
+  state.simRng = sim.state();
+}
+
+/**
+ * Lives the current week with `plan` (manual or Auto alike). After the last week before the
+ * beat, the beat's story event is drawn exactly as in classic pace.
+ */
+export function liveWeek(state: GameState, plan: WeekPlan): GameState {
+  if (state.phase !== 'week' || !state.week) return state;
+  const turn = currentTurn(state);
+  if (!turn) return state;
+  const next = structuredClone(state);
+  const sim = restoreRng(next.simRng);
+  const result = runTurn(next, plan, turn, sim, next.time.focus);
+  next.simRng = sim.state();
+  // The bill or GPA banner was shown on the first planner of this stretch.
+  next.banner = null;
+  next.week!.index += 1;
+  if (next.week!.index < next.week!.turns.length) {
+    enterWeek(next);
+    return next;
+  }
+  next.week = null;
+  next.upkeepNote = result.report.lines.length ? `${result.report.label}: ${result.report.lines.join(' ')}` : null;
+  const rng = restoreRng(next.rng);
+  const event = pickEvent(next, rng);
+  enterEvent(next, event, rng);
+  next.phase = 'play';
   next.rng = rng.state();
   return next;
 }

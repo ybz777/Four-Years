@@ -4,7 +4,14 @@ export type Term = 'fall' | 'spring' | 'summer';
 
 export type Focus = 'arrival' | 'life' | 'midterm' | 'finals' | 'summer';
 
-export type Phase = 'play' | 'outcome' | 'ending' | 'dead';
+/** `week`: the player is planning a week (weekly pace only). */
+export type Phase = 'play' | 'outcome' | 'ending' | 'dead' | 'week';
+
+/**
+ * `weekly`: the weeks between story beats are planned slot by slot.
+ * `classic`: the original pacing; weeks pass in one jump between events.
+ */
+export type Pace = 'weekly' | 'classic';
 
 export type Stage = 'none' | 'talking' | 'dating' | 'serious' | 'ex';
 
@@ -261,10 +268,78 @@ export interface OutcomeView {
   deltas: string[];
 }
 
+export type SlotId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat-day' | 'sat-night' | 'sun-day' | 'sun-night';
+
+export type ActivityId =
+  | 'free'
+  | 'rest'
+  | 'study'
+  | 'exercise'
+  | 'hangout'
+  | 'party'
+  | 'club'
+  | 'shift'
+  | 'job-hunt'
+  | 'career'
+  | 'project'
+  | 'explore'
+  | 'hobby'
+  | 'call-home'
+  | 'work';
+
+export interface PlannedSlot {
+  activity: ActivityId;
+  /** The person for `hangout`. */
+  with?: CastRole;
+}
+
+export interface WeekPlan {
+  slots: Record<SlotId, PlannedSlot>;
+  skipClasses: boolean;
+  quitJob: boolean;
+}
+
+/** One playable turn: a school week, or a condensed stretch of break. */
+export interface WeekTurn {
+  label: string;
+  term: Term;
+  weeks: number;
+  inSession: boolean;
+}
+
+export interface WeekReport {
+  label: string;
+  lines: string[];
+  deltas: string[];
+}
+
+export interface WeekState {
+  turns: WeekTurn[];
+  index: number;
+}
+
+/** Counters for the weekly layer. Absent in classic-pace games' behavior, but always present in v3 saves. */
+export interface LifeState {
+  projectProgress: number;
+  clubVisits: number;
+  jobLeads: number;
+  /** `weeksLived` when the player last spent time with each person. */
+  lastSeen: Partial<Record<CastRole, number>>;
+  /** Slots spent on each activity over the whole run. */
+  totals: Partial<Record<ActivityId, number>>;
+  lastPlan: WeekPlan | null;
+  report: WeekReport | null;
+}
+
 export interface GameState {
-  version: 2;
+  version: 3;
   seed: number;
   rng: number;
+  pace: Pace;
+  /** A separate random stream for the weekly layer, so story-event draws are unaffected by it. */
+  simRng: number;
+  week: WeekState | null;
+  life: LifeState;
   phase: Phase;
   finale: 'none' | 'ceremony' | 'crossroads' | 'dismissed';
   beatIndex: number;
@@ -362,4 +437,6 @@ export interface LifeDraft {
   hasCar: boolean;
   luck: number;
   origin: CharacterOrigin;
+  /** Defaults to `classic` when absent, so existing callers keep the original pacing. */
+  pace?: Pace;
 }

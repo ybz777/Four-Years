@@ -1,5 +1,5 @@
 import { unlockAudio } from '../audio/cues';
-import { dateLine } from '../game/calendar';
+import { whenLine } from '../game/week';
 import type { GameState } from '../game/types';
 import { Painting } from './Painting';
 
@@ -31,7 +31,7 @@ export function TitleScreen({
           <button className="primary" onClick={onNew}>Begin a life</button>
           {save && (
             <button className="ghost continue-save" onClick={() => { unlockAudio(); onContinue(); }}>
-              Continue · {dateLine(save.time)}
+              Continue · {whenLine(save)}
             </button>
           )}
         </div>

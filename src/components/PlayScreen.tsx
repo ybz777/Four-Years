@@ -1,21 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { moodFor, playChoice, setMood, unlockAudio } from '../audio/cues';
-import { dateLine } from '../game/calendar';
 import { autoDecide, personalityOf } from '../game/auto';
-import { choose, continueGame, getEvent } from '../game/engine';
+import { choose, continueGame, getEvent, liveWeek } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
 import { conditionLine } from '../game/presentation';
 import { clearGame } from '../game/save';
 import { dollars, gpaText } from '../game/text';
 import { traitById } from '../game/traits';
-import type { GameState } from '../game/types';
+import type { GameState, WeekPlan } from '../game/types';
+import { whenLine } from '../game/week';
+import { autoPlanWeek } from '../game/weekAuto';
 import { AudioControls } from './AudioControls';
 import { EndingScreen } from './EndingScreen';
 import { Figures } from './Figures';
 import { Painting } from './Painting';
 import { PhonePanel } from './PhonePanel';
 import { Portrait, moodOf } from './Portrait';
+import { WeekPlanner } from './WeekPlanner';
+
+function currentLabel(state: GameState): string {
+  return state.week?.turns[state.week.index]?.label ?? 'the week';
+}
 
 function continueLabel(state: GameState): string {
   if (state.death) return 'Read the years';
@@ -43,6 +49,7 @@ export function PlayScreen({
   const [fast, setFast] = useState(false);
   const [autoNotice, setAutoNotice] = useState<string | null>(null);
   const [lastAuto, setLastAuto] = useState<{ title: string; label: string; reason: string } | null>(null);
+  const [autoWeek, setAutoWeek] = useState<string | null>(null);
   /** The last game state Auto Simulation acted on: it never acts twice on the same state. */
   const handled = useRef<GameState | null>(null);
   const personality = useMemo(() => personalityOf(state.character.traitIds).summary, [state.character.traitIds]);
@@ -85,6 +92,26 @@ export function PlayScreen({
     return true;
   }
 
+  function live(plan: WeekPlan, note: string | null = null) {
+    unlockAudio();
+    setAutoWeek(note);
+    onChange(liveWeek(state, plan));
+  }
+
+  /** Lives every remaining week before the next story event with Auto's plans. */
+  function autoAll() {
+    unlockAudio();
+    let next = state;
+    let weeks = 0;
+    while (next.phase === 'week') {
+      next = liveWeek(next, autoPlanWeek(next).plan);
+      weeks += 1;
+    }
+    setAutoWeek(null);
+    setLastAuto(null);
+    if (weeks) onChange(next);
+  }
+
   function toggleAuto() {
     unlockAudio();
     setAutoNotice(null);
@@ -101,11 +128,14 @@ export function PlayScreen({
       return undefined;
     }
     if (handled.current === state) return undefined;
-    const delay = state.phase === 'play' ? (fast ? 700 : 1800) : (fast ? 600 : 1500);
+    const delay = state.phase === 'play' || state.phase === 'week' ? (fast ? 700 : 1800) : (fast ? 600 : 1500);
     const timer = window.setTimeout(() => {
       if (handled.current === state) return;
       handled.current = state;
-      if (state.phase === 'play') {
+      if (state.phase === 'week') {
+        const decision = autoPlanWeek(state);
+        live(decision.plan, `Auto planned ${currentLabel(state)}: ${decision.summary}.`);
+      } else if (state.phase === 'play') {
         const decision = pending ?? autoDecide(state);
         if (!decision || !pick(decision.choiceId, true)) {
           setAuto(false);
@@ -165,7 +195,7 @@ export function PlayScreen({
   const choices = event?.choices(state) ?? [];
 
   return (
-    <div className={`stage${phone ? ' phone-open' : ''}`}>
+    <div className={`stage${phone ? ' phone-open' : ''}${state.phase === 'week' ? ' week-phase' : ''}`}>
       <Painting
         location={state.sceneLocation}
         season={seasonFor(state.time.term, state.time.week)}
@@ -182,7 +212,7 @@ export function PlayScreen({
           <Portrait spec={state.character.portrait} mood={moodOf(state)} size={64} label={state.character.name} />
           <div>
             <h1>Four Years</h1>
-            <p className="when">{dateLine(state.time)} · Age {state.time.age}</p>
+            <p className="when">{whenLine(state)} · Age {state.time.age}</p>
             <AudioControls />
           </div>
         </div>
@@ -219,6 +249,17 @@ export function PlayScreen({
             </div>
           )}
           {!auto && autoNotice && <p className="auto-banner notice" role="status">{autoNotice}</p>}
+          {state.phase === 'week' ? (
+            <WeekPlanner
+              key={`${state.beatIndex}-${state.week?.index ?? 0}`}
+              state={state}
+              auto={auto}
+              autoNote={autoWeek}
+              onLive={(plan) => live(plan)}
+              onAutoAll={autoAll}
+            />
+          ) : (
+          <>
           <div className="card-scroll">
             <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
             {state.phase === 'outcome' && state.outcome ? (
@@ -273,6 +314,8 @@ export function PlayScreen({
                 );
               })}
             </div>
+          )}
+          </>
           )}
         </article>
       </div>
