@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { dollars } from '../game/text';
 import type { ActivityId, CastRole, Effect, GameState, PlannedSlot, SlotId, WeekPlan } from '../game/types';
 import {
   ACTIVITIES,
@@ -15,6 +14,11 @@ import {
   type SlotDef,
 } from '../game/week';
 import { autoPlanWeek } from '../game/weekAuto';
+import type { UiKey, UiVars } from '../i18n';
+import { lower } from '../i18n/text';
+import { useI18n } from '../i18n/react';
+
+type Ui = (key: UiKey, vars?: UiVars) => string;
 
 function encode(planned: PlannedSlot): string {
   return planned.activity === 'hangout' && planned.with ? `hangout:${planned.with}` : planned.activity;
@@ -55,18 +59,18 @@ function signed(n: number, digits = 0): string {
   return `${rounded > 0 ? '+' : rounded < 0 ? '−' : '±'}${Math.abs(rounded)}`;
 }
 
-function previewChips(effect: Effect): string[] {
+function previewChips(effect: Effect, ui: Ui, formatMoney: (n: number) => string): string[] {
   const chips: string[] = [];
-  const stat: [keyof Effect, string][] = [['energy', 'Energy'], ['stress', 'Stress'], ['happiness', 'Mood'], ['health', 'Health'], ['social', 'Social']];
+  const stat: [keyof Effect, UiKey][] = [['energy', 'chip.energy'], ['stress', 'chip.stress'], ['happiness', 'chip.mood'], ['health', 'chip.health'], ['social', 'chip.social']];
   for (const [key, label] of stat) {
     const value = effect[key] ?? 0;
-    if (Math.abs(value) >= 0.5) chips.push(`${label} ${signed(value)}`);
+    if (Math.abs(value) >= 0.5) chips.push(ui(label, { value: signed(value) }));
   }
   const money = effect.money ?? 0;
-  if (Math.abs(money) >= 1) chips.push(`Money ${money > 0 ? '+' : '−'}${dollars(Math.abs(money))}`);
+  if (Math.abs(money) >= 1) chips.push(ui('chip.money', { value: `${money > 0 ? '+' : '−'}${formatMoney(Math.abs(money))}` }));
   const grades = effect.termScore ?? 0;
-  if (grades >= 0.3) chips.push('Grades up');
-  else if (grades <= -0.3) chips.push('Grades down');
+  if (grades >= 0.3) chips.push(ui('chip.gradesUp'));
+  else if (grades <= -0.3) chips.push(ui('chip.gradesDown'));
   return chips;
 }
 
@@ -83,6 +87,7 @@ export function WeekPlanner({
   onLive: (plan: WeekPlan) => void;
   onAutoAll: () => void;
 }) {
+  const { tr, ui, money } = useI18n();
   const turn = currentTurn(state);
   const [plan, setPlan] = useState<WeekPlan>(() =>
     state.life.lastPlan ? normalizePlan(state, state.life.lastPlan) : autoPlanWeek(state).plan,
@@ -99,43 +104,44 @@ export function WeekPlanner({
   return (
     <>
       <div className="card-scroll planner">
-        <p className="kicker">Week planner · {state.time.label} in {remaining} week{remaining === 1 ? '' : 's'}</p>
-        <h2>{turn.label}</h2>
+        <p className="kicker">{ui('planner.kicker', { label: tr(state.time.label), count: remaining })}</p>
+        <h2>{tr(turn.label)}</h2>
         <p className="planner-sub">
-          {turn.inSession ? 'Classes in session.' : 'No classes.'}
-          {turn.weeks > 1 ? ` This plan covers ${turn.weeks} weeks.` : ''} {termOutlook(state)} · Energy {Math.round(state.stats.energy)} · Stress {Math.round(state.stats.stress)} · Mood {Math.round(state.stats.happiness)}
+          {turn.inSession ? ui('planner.inSession') : ui('planner.noClasses')}
+          {turn.weeks > 1 ? ui('planner.covers', { count: turn.weeks }) : ''}{' '}
+          {ui('planner.status', { outlook: tr(termOutlook(state)), energy: Math.round(state.stats.energy), stress: Math.round(state.stats.stress), mood: Math.round(state.stats.happiness) })}
         </p>
-        {state.banner && <p className="banner">{state.banner}</p>}
+        {state.banner && <p className="banner">{tr(state.banner)}</p>}
         {autoNote && <p className="auto-chose">{autoNote}</p>}
         {report && (
           <div className="week-report">
-            <strong>Last: {report.label}</strong>
-            {report.lines.map((line) => <p key={line}>{line}</p>)}
+            <strong>{ui('planner.last', { label: tr(report.label) })}</strong>
+            {report.lines.map((line, i) => <p key={`${i}-${line}`}>{tr(line)}</p>)}
             {report.deltas.length > 0 && (
-              <div className="deltas">{report.deltas.map((delta) => <span className="delta" key={delta}>{delta}</span>)}</div>
+              <div className="deltas">{report.deltas.map((delta, i) => <span className="delta" key={`${i}-${delta}`}>{tr(delta)}</span>)}</div>
             )}
           </div>
         )}
-        <div className="planner-grid" role="group" aria-label="This week's plan">
+        <div className="planner-grid" role="group" aria-label={ui('planner.gridAria')}>
           {SLOTS.map((slot) => {
             const planned = plan.slots[slot.id];
             const working = planned.activity === 'work' && !slotProblem(state, slot, planned, plan);
             const problem = working ? null : slotProblem(state, slot, planned, plan);
             return (
               <label key={slot.id} className={`slot${working ? ' work' : ''}${problem ? ' problem' : ''}`}>
-                <span className="slot-when">{slot.day} · {slot.part}</span>
+                <span className="slot-when">{ui('planner.slot', { day: tr(slot.day), part: tr(slot.part) })}</span>
                 {working ? (
-                  <span className="slot-fixed">Shift · {state.job?.title}</span>
+                  <span className="slot-fixed">{ui('planner.shift', { job: tr(state.job?.title) })}</span>
                 ) : (
                   <select value={encode(planned)} disabled={auto} onChange={(event) => setSlot(slot.id, event.target.value)}>
                     {slotOptions(state, slot, plan).map((option) => (
                       <option key={option.value} value={option.value} disabled={Boolean(option.problem)}>
-                        {option.problem ? `${option.label} — ${option.problem}` : option.label}
+                        {option.problem ? ui('planner.optionProblem', { label: tr(option.label), problem: tr(option.problem) }) : tr(option.label)}
                       </option>
                     ))}
                   </select>
                 )}
-                {problem && <small>{problem}</small>}
+                {problem && <small>{tr(problem)}</small>}
               </label>
             );
           })}
@@ -144,24 +150,24 @@ export function WeekPlanner({
           {turn.inSession && (
             <label className="check">
               <input type="checkbox" checked={plan.skipClasses} disabled={auto} onChange={(event) => setPlan({ ...plan, skipClasses: event.target.checked })} />
-              Skip classes this week
+              {ui('planner.skip')}
             </label>
           )}
           {state.job && (
             <label className="check">
               <input type="checkbox" checked={plan.quitJob} disabled={auto} onChange={(event) => setPlan(normalizePlan(state, { ...plan, quitJob: event.target.checked }))} />
-              Quit {state.job.title.toLowerCase()}
+              {ui('planner.quit', { job: tr(lower(state.job.title)) })}
             </label>
           )}
         </div>
-        <div className="deltas" aria-label="Expected effect of this plan">
-          {previewChips(effect).map((chip) => <span className="delta" key={chip}>{chip}</span>)}
+        <div className="deltas" aria-label={ui('planner.previewAria')}>
+          {previewChips(effect, ui, money).map((chip) => <span className="delta" key={chip}>{chip}</span>)}
         </div>
       </div>
       <div className="planner-actions">
-        <button className="primary" disabled={auto} onClick={() => onLive(plan)}>Live this week</button>
-        <button className="ghost" disabled={auto} onClick={() => setPlan(autoPlanWeek(state).plan)}>Plan for me</button>
-        <button className="ghost" disabled={auto} onClick={onAutoAll}>Auto until {state.time.label}</button>
+        <button className="primary" disabled={auto} onClick={() => onLive(plan)}>{ui('planner.live')}</button>
+        <button className="ghost" disabled={auto} onClick={() => setPlan(autoPlanWeek(state).plan)}>{ui('planner.planForMe')}</button>
+        <button className="ghost" disabled={auto} onClick={onAutoAll}>{ui('planner.autoUntil', { label: tr(state.time.label) })}</button>
       </div>
     </>
   );

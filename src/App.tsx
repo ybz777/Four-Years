@@ -3,11 +3,13 @@ import { unlockAudio } from './audio/cues';
 import { AudioControls } from './components/AudioControls';
 import { CreateScreen } from './components/CreateScreen';
 import { PlayScreen } from './components/PlayScreen';
+import { SettingsPanel } from './components/SettingsPanel';
 import { TitleScreen } from './components/TitleScreen';
 import { draftProblem, rollLife } from './game/create';
 import { startGame } from './game/engine';
 import { clearGame, loadGameResult, saveGame, type LoadResult } from './game/save';
 import type { GameState, LifeDraft } from './game/types';
+import { useI18n, type I18n } from './i18n/react';
 
 type Screen = 'title' | 'create' | 'play';
 
@@ -16,21 +18,19 @@ function newDraft(): LifeDraft {
   return { ...rollLife(), pace: 'weekly' };
 }
 
-function noticeFor(result: LoadResult): string | null {
-  if (result.status === 'unreadable') {
-    return `Your previous save could not be read (${result.reason}). A backup copy was kept in this browser.`;
-  }
-  if (result.status === 'loaded' && result.migratedFrom !== null) {
-    return 'Your save from the earlier version of Four Years was upgraded. Your progress is intact.';
-  }
+function noticeFor(result: LoadResult, ui: I18n['ui']): string | null {
+  if (result.status === 'unreadable') return ui('notice.unreadable', { reason: result.reason });
+  if (result.status === 'loaded' && result.migratedFrom !== null) return ui('notice.upgraded');
   return null;
 }
 
 export function App() {
+  const { ui } = useI18n();
   const [initial] = useState(() => loadGameResult());
   const [save, setSave] = useState<GameState | null>(initial.state);
   const [screen, setScreen] = useState<Screen>('title');
   const [draft, setDraft] = useState<LifeDraft | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   function begin() {
     // Start Life: only a complete character starts a real game through the engine.
@@ -55,13 +55,14 @@ export function App() {
       {screen === 'title' && (
         <TitleScreen
           save={save}
-          notice={noticeFor(initial)}
+          notice={noticeFor(initial, ui)}
           onNew={() => {
             unlockAudio();
             setDraft(newDraft());
             setScreen('create');
           }}
           onContinue={() => save && setScreen('play')}
+          onSettings={() => setSettingsOpen(true)}
         />
       )}
       {screen === 'create' && draft && (
@@ -85,8 +86,10 @@ export function App() {
             setScreen('title');
           }}
           onNewLife={startNewLife}
+          onSettings={() => setSettingsOpen(true)}
         />
       )}
+      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Rng } from './rng';
 import type { Housing, HousingQuirk } from './types';
 
+import { t } from '../i18n/text';
 interface Company {
   name: string;
   slogan: string;
@@ -11,43 +12,43 @@ interface Company {
 
 export const COMPANIES: Company[] = [
   {
-    name: 'CampusPrime Residential',
-    slogan: 'Premium College Living',
+    name: t('CampusPrime Residential'),
+    slogan: t('Premium College Living'),
     quirk: 'elevator',
     rent: 1180,
-    buildings: ['The Marlowe', 'Quadline Flats'],
+    buildings: [t('The Marlowe'), t('Quadline Flats')],
   },
   {
-    name: 'Elevate Student Living',
-    slogan: 'Experience Elevated Student Living',
+    name: t('Elevate Student Living'),
+    slogan: t('Experience Elevated Student Living'),
     quirk: 'elevator',
     rent: 1260,
-    buildings: ['Elevate on Third', 'The Lookout'],
+    buildings: [t('Elevate on Third'), t('The Lookout')],
   },
   {
-    name: 'UrbanNest Communities',
-    slogan: 'Where Ambition Roosts',
+    name: t('UrbanNest Communities'),
+    slogan: t('Where Ambition Roosts'),
     quirk: 'fees',
     rent: 1095,
-    buildings: ['Nest House', 'UrbanNest West'],
+    buildings: [t('Nest House'), t('UrbanNest West')],
   },
   {
-    name: 'Luxury Student Housing Group',
-    slogan: 'Because You Deserve Quartz',
+    name: t('Luxury Student Housing Group'),
+    slogan: t('Because You Deserve Quartz'),
     quirk: 'pool',
     rent: 1410,
-    buildings: ['Quartz Commons', 'The Amenity'],
+    buildings: [t('Quartz Commons'), t('The Amenity')],
   },
   {
-    name: 'PrimeCampus Management',
-    slogan: 'A Higher Standard of Lease',
+    name: t('PrimeCampus Management'),
+    slogan: t('A Higher Standard of Lease'),
     quirk: 'deposit',
     rent: 1040,
-    buildings: ['PrimeCampus Court', 'Leasehold Hall'],
+    buildings: [t('PrimeCampus Court'), t('Leasehold Hall')],
   },
 ];
 
-const HALLS = ['Larkspur Hall', 'East Wren', 'The Lowers', 'Cinder House', 'North Lamp'];
+const HALLS = [t('Larkspur Hall'), t('East Wren'), t('The Lowers'), t('Cinder House'), t('North Lamp')];
 
 export function assignDorm(rng: Rng): Housing {
   return {

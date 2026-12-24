@@ -3,7 +3,7 @@ import { AUTO_NEVER, autoChoice, autoDecide, personalityOf } from '../src/game/a
 import { rollLife } from '../src/game/create';
 import { continueGame, currentChoices, getEvent, startGame } from '../src/game/engine';
 import type { BackgroundId, GameState, TraitId } from '../src/game/types';
-import { mustChoose, stateAt } from './helpers';
+import { plain, mustChoose, stateAt } from './helpers';
 import { referenceChoice } from './reference-policy';
 
 const PROFILES: Record<string, [TraitId, TraitId, TraitId]> = {
@@ -97,7 +97,7 @@ describe('Auto Simulation — personality-driven decisions', () => {
   });
 
   it('secondary traits change decisions; the core trait leads', () => {
-    expect(personalityOf(['disciplined', 'caretaker', 'bookish']).summary).toBe('Disciplined (core), Caretaker, Bookish');
+    expect(plain(personalityOf(['disciplined', 'caretaker', 'bookish']).summary)).toBe('Disciplined (core), Caretaker, Bookish');
     const crash = (traits: TraitId[]) => decide(traits, 'friend-crashout', 10, (s) => { s.cast.friend.affection = 30; });
     expect(crash(['disciplined', 'night-owl', 'blunt'])).toBe('avoid'); // protects the exam
     expect(crash(['disciplined', 'caretaker', 'bookish'])).toBe('support'); // caretaker shows up
@@ -116,10 +116,10 @@ describe('Auto Simulation — personality-driven decisions', () => {
 
   it('explains each decision in terms of the personality-weighted consequences', () => {
     const decision = autoDecide(at(PROFILES.disciplined!, 'party', 4))!;
-    expect(decision.label).toBe('Skip it and study');
-    expect(decision.reason).toMatch(/^favors /);
-    expect(decision.reason).toContain('grades');
-    expect(decision.personality).toBe('Disciplined (core), Night owl, Blunt');
+    expect(plain(decision.label)).toBe('Skip it and study');
+    expect(plain(decision.reason)).toMatch(/^favors /);
+    expect(plain(decision.reason)).toContain('grades');
+    expect(plain(decision.personality)).toBe('Disciplined (core), Night owl, Blunt');
   });
 
   it('when every option is dangerous, picks the one with the lowest chance of disaster', () => {
@@ -127,7 +127,7 @@ describe('Auto Simulation — personality-driven decisions', () => {
     for (const traits of Object.values(PROFILES)) {
       const decision = autoDecide(at(traits, 'public-incident', 9))!;
       expect(decision.choiceId).toBe('down');
-      expect(decision.reason).toContain('safety');
+      expect(plain(decision.reason)).toContain('safety');
     }
   });
 

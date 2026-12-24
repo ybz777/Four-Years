@@ -5,7 +5,7 @@ import { continueGame, getEvent } from '../src/game/engine';
 import { JOBS } from '../src/game/jobs';
 import { meetsPrerequisites } from '../src/game/prereq';
 import type { GameState } from '../src/game/types';
-import { candidateIds, mustChoose, stateAt } from './helpers';
+import { plain, candidateIds, mustChoose, stateAt } from './helpers';
 
 /**
  * Deterministic replay. Seed 1002 with the fixed choices below was run once against the real
@@ -39,7 +39,7 @@ describe('Test 2 — Moving Out', () => {
 
   it('replays the dining-job scenario and reaches exactly $2,572 by Year 1 spring February', () => {
     const begin = start();
-    expect(begin.time).toMatchObject({ year: 1, term: 'fall', label: 'September' });
+    expect(plain(begin.time)).toMatchObject({ year: 1, term: 'fall', label: 'September' });
     expect(begin.housing.kind).toBe('dorm');
     expect(meetsPrerequisites(getEvent('moving-out'), begin)).toBe(false);
 
@@ -51,7 +51,7 @@ describe('Test 2 — Moving Out', () => {
       const before = state.money;
       state = continueGame(state);
       expect(state.beatIndex).toBe(step.beat);
-      expect(state.time.label).toBe(step.label);
+      expect(plain(state.time.label)).toBe(step.label);
       expect(state.money - before).toBe(142 * step.span);
       expect(state.currentEventId).toBe(step.event);
       // Must not be offered during fall.
@@ -64,7 +64,7 @@ describe('Test 2 — Moving Out', () => {
     const before = state.money;
     state = continueGame(state);
     expect(state.beatIndex).toBe(4);
-    expect(state.time).toMatchObject({ year: 1, term: 'spring', label: 'February' });
+    expect(plain(state.time)).toMatchObject({ year: 1, term: 'spring', label: 'February' });
     expect(state.money - before).toBe(142 * 7);
     expect(state.money).toBe(EXPECTED_FINAL_BALANCE);
 

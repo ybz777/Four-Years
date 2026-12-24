@@ -6,7 +6,9 @@ import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
 import { conditionLine } from '../game/presentation';
 import { clearGame } from '../game/save';
-import { dollars, gpaText } from '../game/text';
+import { gpaText } from '../game/text';
+import { setPlayerPronoun, type UiKey } from '../i18n';
+import { useI18n } from '../i18n/react';
 import { traitById } from '../game/traits';
 import type { GameState, WeekPlan } from '../game/types';
 import { whenLine } from '../game/week';
@@ -19,16 +21,12 @@ import { PhonePanel } from './PhonePanel';
 import { Portrait, moodOf } from './Portrait';
 import { WeekPlanner } from './WeekPlanner';
 
-function currentLabel(state: GameState): string {
-  return state.week?.turns[state.week.index]?.label ?? 'the week';
-}
-
-function continueLabel(state: GameState): string {
-  if (state.death) return 'Read the years';
-  if (state.finale === 'dismissed') return 'See the story';
-  if (state.currentEventId === 'crossroads') return 'See the story';
-  if (state.currentEventId === 'ceremony') return 'Face what comes next';
-  return 'Continue';
+function continueKey(state: GameState): UiKey {
+  if (state.death) return 'play.readYears';
+  if (state.finale === 'dismissed') return 'play.seeStory';
+  if (state.currentEventId === 'crossroads') return 'play.seeStory';
+  if (state.currentEventId === 'ceremony') return 'play.faceNext';
+  return 'play.continue';
 }
 
 export function PlayScreen({
@@ -36,12 +34,20 @@ export function PlayScreen({
   onChange,
   onExit,
   onNewLife,
+  onSettings,
 }: {
   state: GameState;
   onChange: (state: GameState) => void;
   onExit: () => void;
   onNewLife: () => void;
+  onSettings: () => void;
 }) {
+  const { tr, ui, money, num, settings } = useI18n();
+  setPlayerPronoun(state.character.pronouns);
+  const currentLabel = (s: GameState) => {
+    const label = s.week?.turns[s.week.index]?.label;
+    return label ? tr(label) : ui('play.theWeek');
+  };
   const [journal, setJournal] = useState(false);
   const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
@@ -124,7 +130,7 @@ export function PlayScreen({
     if (!auto) return undefined;
     if (state.phase === 'ending' || state.phase === 'dead') {
       setAuto(false);
-      setAutoNotice('Auto Simulation finished: the four years are over.');
+      setAutoNotice(ui('play.autoFinished'));
       return undefined;
     }
     if (handled.current === state) return undefined;
@@ -134,12 +140,12 @@ export function PlayScreen({
       handled.current = state;
       if (state.phase === 'week') {
         const decision = autoPlanWeek(state);
-        live(decision.plan, `Auto planned ${currentLabel(state)}: ${decision.summary}.`);
+        live(decision.plan, ui('play.autoPlanned', { week: currentLabel(state), summary: tr(decision.summary) }));
       } else if (state.phase === 'play') {
         const decision = pending ?? autoDecide(state);
         if (!decision || !pick(decision.choiceId, true)) {
           setAuto(false);
-          setAutoNotice('Auto Simulation paused: this event needs your choice.');
+          setAutoNotice(ui('play.autoPaused'));
           return;
         }
         setLastAuto({ title: getEvent(state.currentEventId).title, label: decision.label, reason: decision.reason });
@@ -191,7 +197,7 @@ export function PlayScreen({
   const event = state.phase === 'play' ? sceneEvent : null;
   const figures = peoplePresent(state, sceneEvent);
   const speaker = event?.speaker?.(state) ?? null;
-  const paragraphs = (event?.narration(state) ?? '').split('\n\n');
+  const paragraphs = tr(event?.narration(state) ?? '').split('\n\n');
   const choices = event?.choices(state) ?? [];
 
   return (
@@ -211,40 +217,41 @@ export function PlayScreen({
         <div className="brand">
           <Portrait spec={state.character.portrait} mood={moodOf(state)} size={64} label={state.character.name} />
           <div>
-            <h1>Four Years</h1>
-            <p className="when">{whenLine(state)} · Age {state.time.age}</p>
+            <h1>{ui('app.title')}</h1>
+            <p className="when">{ui('play.when', { when: tr(whenLine(state)), age: state.time.age })}</p>
             <AudioControls />
           </div>
         </div>
         <div>
           <div className="stats">
-            <span className="chip">{dollars(state.money)}</span>
-            <span className="chip">GPA {gpaText(state.gpa)}</span>
-            {state.debt > 0 && <span className="chip">Debt {dollars(state.debt)}</span>}
+            <span className="chip">{money(state.money)}</span>
+            <span className="chip">{ui('play.gpa', { gpa: state.gpa === null ? gpaText(null) : num(state.gpa, 2) })}</span>
+            {state.debt > 0 && <span className="chip">{ui('play.debt', { amount: money(state.debt) })}</span>}
             <button className={`icon-btn${phone ? ' on' : ''}`} onClick={() => setPhone((open) => !open)} aria-pressed={phone}>
-              Phone
+              {ui('play.phone')}
             </button>
-            <button className="icon-btn" onClick={() => setJournal(true)}>Journal</button>
+            <button className="icon-btn" onClick={() => setJournal(true)}>{ui('play.journal')}</button>
+            <button className="icon-btn" onClick={onSettings}>{ui('play.settings')}</button>
             <button
               className={`icon-btn${auto ? ' on' : ''}`}
               aria-pressed={auto}
               onClick={toggleAuto}
-              title="Personality-driven Auto Simulation (A)"
+              title={ui('play.autoTitle')}
             >
-              {auto ? 'Auto: on' : 'Auto'}
+              {auto ? ui('play.autoOn') : ui('play.auto')}
             </button>
           </div>
-          <p className="condition">{conditionLine(state)}</p>
+          <p className="condition">{tr(conditionLine(state))}</p>
         </div>
       </header>
       <div className="dock">
         <article className="card">
           {auto && (
             <div className="auto-banner" role="status">
-              <span>Auto Simulation · {personality}</span>
+              <span>{ui('play.autoBanner', { personality: tr(personality) })}</span>
               <span className="auto-actions">
-                <button className="ghost" onClick={() => setFast((on) => !on)}>{fast ? 'Speed: fast' : 'Speed: normal'}</button>
-                <button className="ghost" onClick={() => setAuto(false)}>Take over</button>
+                <button className="ghost" onClick={() => setFast((on) => !on)}>{fast ? ui('play.speedFast') : ui('play.speedNormal')}</button>
+                <button className="ghost" onClick={() => setAuto(false)}>{ui('play.takeOver')}</button>
               </span>
             </div>
           )}
@@ -261,34 +268,34 @@ export function PlayScreen({
           ) : (
           <>
           <div className="card-scroll">
-            <p className="kicker">{LOCATION_NAMES[state.sceneLocation]}</p>
+            <p className="kicker">{tr(LOCATION_NAMES[state.sceneLocation])}</p>
             {state.phase === 'outcome' && state.outcome ? (
               <>
-                <h2>{state.outcome.title}</h2>
+                <h2>{tr(state.outcome.title)}</h2>
                 {lastAuto && lastAuto.title === state.outcome.title && (
-                  <p className="auto-chose">Auto chose “{lastAuto.label}” — {lastAuto.reason}.</p>
+                  <p className="auto-chose">{ui('play.autoChose', { label: tr(lastAuto.label), reason: tr(lastAuto.reason) })}</p>
                 )}
-                {state.outcome.text.split('\n\n').map((paragraph) => <p className="prose" key={paragraph}>{paragraph}</p>)}
+                {tr(state.outcome.text).split('\n\n').map((paragraph, i) => <p className="prose" key={`${i}-${paragraph}`}>{paragraph}</p>)}
                 {state.outcome.deltas.length > 0 && (
                   <div className="deltas">
-                    {state.outcome.deltas.map((delta) => <span className="delta" key={delta}>{delta}</span>)}
+                    {state.outcome.deltas.map((delta, i) => <span className="delta" key={`${i}-${delta}`}>{tr(delta)}</span>)}
                   </div>
                 )}
               </>
             ) : (
               <>
-                <h2>{event?.title}</h2>
-                {state.banner && <p className="banner">{state.banner}</p>}
-                {state.upkeepNote && <p className="upkeep">{state.upkeepNote}</p>}
+                <h2>{tr(event?.title)}</h2>
+                {state.banner && <p className="banner">{tr(state.banner)}</p>}
+                {state.upkeepNote && <p className="upkeep">{tr(state.upkeepNote)}</p>}
                 <div className="prose">
-                  {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {paragraphs.map((paragraph, i) => <p key={`${i}-${paragraph}`}>{paragraph}</p>)}
                 </div>
                 {speaker && (
                   <blockquote className="quote">
                     {speaker.portrait && <Portrait spec={speaker.portrait} size={56} label="" />}
                     <div>
-                      <cite>{speaker.name}</cite>
-                      <p>{speaker.line}</p>
+                      <cite>{tr(speaker.name)}</cite>
+                      <p>{tr(speaker.line)}</p>
                     </div>
                   </blockquote>
                 )}
@@ -296,7 +303,7 @@ export function PlayScreen({
             )}
           </div>
           {state.phase === 'outcome' && state.outcome ? (
-            <button className="primary card-action" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{continueLabel(state)}</button>
+            <button className="primary card-action" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{ui(continueKey(state))}</button>
           ) : (
             <div className="choices">
               {choices.map((choice, index) => {
@@ -308,8 +315,8 @@ export function PlayScreen({
                     disabled={Boolean(reason)}
                     onClick={() => pick(choice.id)}
                   >
-                    <strong>{index + 1}. {choice.label}</strong>
-                    {(choice.detail || reason) && <small>{reason ?? choice.detail}</small>}
+                    <strong>{index + 1}. {tr(choice.label)}</strong>
+                    {(choice.detail || reason) && <small>{tr(reason ?? choice.detail)}</small>}
                   </button>
                 );
               })}
@@ -324,23 +331,24 @@ export function PlayScreen({
         <div className="overlay" onClick={() => setJournal(false)}>
           <aside className="overlay-card" onClick={(event) => event.stopPropagation()}>
             <div className="tabs">
-              <h2 className="journal-title">Journal</h2>
-              <button className="ghost" onClick={() => setJournal(false)}>Close</button>
+              <h2 className="journal-title">{ui('play.journal')}</h2>
+              <button className="ghost" onClick={() => setJournal(false)}>{ui('play.close')}</button>
             </div>
             <p className="blurb">
-              {state.character.name} · {state.character.traitIds.map((id) => traitById(id).name).join(', ')}
-              {state.character.origin === 'random' ? ' · randomized (locked)' : ''}
+              {state.character.name} · {state.character.traitIds.map((id) => tr(traitById(id).name)).join(', ')}
+              {state.character.origin === 'random' ? ui('play.randomLocked') : ''}
             </p>
-            <p className="help">Your contacts are on the phone (press P).</p>
+            <p className="help">{ui('play.journalHelp')}</p>
             <div>
-              {state.memories.length === 0 && <p className="blurb">Nothing has insisted on being remembered yet.</p>}
+              {state.memories.length === 0 && <p className="blurb">{ui('play.noMemories')}</p>}
               {state.memories.map((memory, index) => (
-                <p key={`${memory.year}-${index}-${memory.text}`}><strong>{memory.yearLabel}.</strong> {memory.text}</p>
+                <p key={`${memory.year}-${index}-${memory.text}`}><strong>{tr(memory.yearLabel)}.</strong> {tr(memory.text)}</p>
               ))}
-              <p className="help">Life no. {state.seed}</p>
+              <p className="help">{ui('play.lifeNo', { seed: String(state.seed) })}</p>
             </div>
-            {abandon ? (
+            {abandon || !settings.confirmDestructive ? (
               <div className="row">
+                {settings.confirmDestructive && <p className="help">{ui('play.leaveConfirm')}</p>}
                 <button
                   className="danger"
                   onClick={() => {
@@ -348,12 +356,12 @@ export function PlayScreen({
                     onExit();
                   }}
                 >
-                  Abandon this life
+                  {ui('play.abandon')}
                 </button>
-                <button className="ghost" onClick={() => setAbandon(false)}>Keep going</button>
+                {settings.confirmDestructive && <button className="ghost" onClick={() => setAbandon(false)}>{ui('play.keepGoing')}</button>}
               </div>
             ) : (
-              <button className="ghost" onClick={() => setAbandon(true)}>Leave this life</button>
+              <button className="ghost" onClick={() => setAbandon(true)}>{ui('play.leave')}</button>
             )}
           </aside>
         </div>

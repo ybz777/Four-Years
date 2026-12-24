@@ -5,7 +5,7 @@ import { candidateEvents, continueGame, currentChoices, getEvent } from '../src/
 import { RECONCILE_DELAY_BEATS } from '../src/game/friendship';
 import { meetsPrerequisites } from '../src/game/prereq';
 import type { GameState } from '../src/game/types';
-import { candidateIds, firstSafeChoice, mustChoose, playToEnd, stateAt } from './helpers';
+import { plain, candidateIds, firstSafeChoice, mustChoose, playToEnd, stateAt } from './helpers';
 
 const SEED = 9001;
 const ACTIVE_ONLY = ['friend-crashout', 'friendship-conflict', 'friend-support', 'quad-light', 'rain-friend'];
@@ -23,7 +23,7 @@ function conflictAtSeptember(): GameState {
 describe('Test 3 — Friendship termination and reconciliation', () => {
   it('starts in Year 2 fall September at beat 9 with the conflict eligible', () => {
     const start = conflictAtSeptember();
-    expect(start.time).toMatchObject({ year: 2, term: 'fall', label: 'September' });
+    expect(plain(start.time)).toMatchObject({ year: 2, term: 'fall', label: 'September' });
     expect(meetsPrerequisites(getEvent('friendship-conflict'), start)).toBe(true);
   });
 
@@ -38,7 +38,7 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
     let state = continueGame(ended);
     const seenBeats: string[] = [];
     while (state.beatIndex < 12) {
-      seenBeats.push(`${state.beatIndex}:${state.time.label}`);
+      seenBeats.push(`${state.beatIndex}:${plain(state.time.label)}`);
       // Must not appear during the first two beats after termination.
       expect(meetsPrerequisites(reconcile, state)).toBe(false);
       expect(candidateIds(state)).not.toContain('friend-reconcile');
@@ -50,7 +50,7 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
 
     // Third beat: Year 2 spring February.
     expect(state.beatIndex).toBe(12);
-    expect(state.time).toMatchObject({ year: 2, term: 'spring', label: 'February' });
+    expect(plain(state.time)).toMatchObject({ year: 2, term: 'spring', label: 'February' });
     expect(state.cast.friend.affection).toBeGreaterThan(-30);
     expect(meetsPrerequisites(reconcile, state)).toBe(true);
     const atTwelve = structuredClone(state);
@@ -66,7 +66,7 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
     home.phase = 'play';
     home.currentEventId = 'getting-home';
     const friendChoice = currentChoices(home).find((choice) => choice.id === 'friend');
-    expect(friendChoice?.disabled?.(home)).toMatch(/not speaking/);
+    expect(plain(friendChoice?.disabled?.(home))).toMatch(/not speaking/);
   });
 
   it('Reconnect restores the friendship; nothing else can', () => {
@@ -129,9 +129,9 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
     // Reconciliation still waits three beats. Beat 28 is the last February, and only two beats remain.
     expect(RECONCILE_DELAY_BEATS).toBe(3);
     expect(CALENDAR).toHaveLength(31);
-    expect(CALENDAR[28]).toMatchObject({ year: 4, term: 'spring', label: 'February', focus: 'life' });
-    expect(CALENDAR[29]).toMatchObject({ year: 4, term: 'spring', label: 'March', focus: 'midterm' });
-    expect(CALENDAR[30]).toMatchObject({ year: 4, term: 'spring', label: 'May', focus: 'finals' });
+    expect(plain(CALENDAR[28])).toMatchObject({ year: 4, term: 'spring', label: 'February', focus: 'life' });
+    expect(plain(CALENDAR[29])).toMatchObject({ year: 4, term: 'spring', label: 'March', focus: 'midterm' });
+    expect(plain(CALENDAR[30])).toMatchObject({ year: 4, term: 'spring', label: 'May', focus: 'finals' });
 
     const start = stateAt(SEED, 28, (s) => {
       s.cast.friend.status = 'active';
@@ -140,7 +140,7 @@ describe('Test 3 — Friendship termination and reconciliation', () => {
       s.cast.friend.known = true;
       s.currentEventId = 'friendship-conflict';
     });
-    expect(start.time).toMatchObject({ year: 4, term: 'spring', label: 'February', age: 22 });
+    expect(plain(start.time)).toMatchObject({ year: 4, term: 'spring', label: 'February', age: 22 });
     expect(meetsPrerequisites(getEvent('friendship-conflict'), start)).toBe(true);
 
     const ended = mustChoose(start, 'cut-off');

@@ -7,7 +7,8 @@ import { rollLife } from '../src/game/create';
 import { startGame } from '../src/game/engine';
 import { loadGame, SAVE_KEY, saveGame } from '../src/game/save';
 import type { GameState } from '../src/game/types';
-import { MemoryStorage, playToEnd } from './helpers';
+import { MemoryStorage, plain, playToEnd } from './helpers';
+import { I18nProvider } from '../src/i18n/react';
 
 vi.mock('../src/audio/cues', () => ({
   unlockAudio: () => undefined,
@@ -45,7 +46,7 @@ describe('Ending screen Start a New Life button', () => {
     document.body.appendChild(container);
     root = createRoot(container);
     await act(async () => {
-      root?.render(createElement(App));
+      root?.render(createElement(I18nProvider, null, createElement(App)));
     });
 
     const continueButton = [...document.querySelectorAll('button')].find((button) =>
@@ -66,7 +67,7 @@ describe('Ending screen Start a New Life button', () => {
     expect(story).toBeTruthy();
     expect(story?.contains(start ?? null)).toBe(false);
     expect(start?.closest('.ending-actions')).toBeTruthy();
-    expect(document.body.textContent).toContain(finished.ending?.headline);
+    expect(document.body.textContent).toContain(plain(finished.ending!.headline));
     expect(document.body.textContent).toContain('GPA');
     expect(document.body.textContent).toContain('Major events');
 

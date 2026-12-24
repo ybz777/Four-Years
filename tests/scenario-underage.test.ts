@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { continueGame, getEvent } from '../src/game/engine';
 import { underagePartyIncident } from '../src/game/events/social';
 import { meetsPrerequisites } from '../src/game/prereq';
-import { mustChoose, stateAt } from './helpers';
+import { plain, mustChoose, stateAt } from './helpers';
 
 const INCIDENT = 'underage-party-incident';
 const SEED = 4242;
 
 describe('Test 1 — Underage Party Incident', () => {
   it('uses the real calendar: beat 4 is Year 1 spring February (age 19), beat 12 is age 20, beat 20 is age 21', () => {
-    expect(stateAt(SEED, 4).time).toMatchObject({ year: 1, term: 'spring', label: 'February', age: 19 });
-    expect(stateAt(SEED, 12).time).toMatchObject({ year: 2, term: 'spring', label: 'February', age: 20 });
-    expect(stateAt(SEED, 20).time).toMatchObject({ year: 3, term: 'spring', label: 'February', age: 21 });
+    expect(plain(stateAt(SEED, 4).time)).toMatchObject({ year: 1, term: 'spring', label: 'February', age: 19 });
+    expect(plain(stateAt(SEED, 12).time)).toMatchObject({ year: 2, term: 'spring', label: 'February', age: 20 });
+    expect(plain(stateAt(SEED, 20).time)).toMatchObject({ year: 3, term: 'spring', label: 'February', age: 21 });
   });
 
   it("checks the event's own prerequisite at ages 19, 20, and 21", () => {

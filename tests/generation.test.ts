@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { plain } from './helpers';
 import {
   draftProblem,
   ORDINARY_BACKGROUNDS,
@@ -121,10 +122,10 @@ describe('Start Life validation', () => {
 
   it('reports incomplete drafts instead of starting', () => {
     const draft = toCustom(rollLife(44));
-    expect(draftProblem({ ...draft, name: '   ' })).toBe('Enter a name to start.');
-    expect(draftProblem({ ...draft, backgroundId: 'wealthy' })).toBe('Choose an economic background.');
-    expect(draftProblem({ ...draft, traitIds: ['night-owl', 'blunt', 'optimistic'] })).toBe('Choose one core personality trait.');
-    expect(draftProblem({ ...draft, traitIds: ['ambitious', 'ambitious', 'blunt'] })).toBe('The character needs three different traits.');
+    expect(plain(draftProblem({ ...draft, name: '   ' }))).toBe('Enter a name to start.');
+    expect(plain(draftProblem({ ...draft, backgroundId: 'wealthy' }))).toBe('Choose an economic background.');
+    expect(plain(draftProblem({ ...draft, traitIds: ['night-owl', 'blunt', 'optimistic'] }))).toBe('Choose one core personality trait.');
+    expect(plain(draftProblem({ ...draft, traitIds: ['ambitious', 'ambitious', 'blunt'] }))).toBe('The character needs three different traits.');
     // A randomized wealthy draft is valid: wealthy is only blocked for custom characters.
     expect(draftProblem({ ...rollLife(45), backgroundId: 'wealthy' })).toBeNull();
   });

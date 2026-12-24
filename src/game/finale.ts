@@ -9,22 +9,23 @@ import { ev, say, who } from './events/helpers';
 import type { Choice, GameEvent } from './events/types';
 import type { Ending, EndingKind, EndingPayload, GameState, GradAdmit, Offer, Outlook } from './types';
 
+import { t } from '../i18n/text';
 const EMPLOYERS = [
-  'Northline Systems',
-  'Brass & Harbor',
-  'Fieldnote Analytics',
-  'Little Lantern Studio',
-  'Kindred Health',
-  'Vellum & Co.',
-  'Brightparcel',
-  'Second Shift Labs',
-  'Halcyon Foods',
-  'Paperroute Media',
-  'Municipal Credit Union',
-  'Helioform',
+  t('Northline Systems'),
+  t('Brass & Harbor'),
+  t('Fieldnote Analytics'),
+  t('Little Lantern Studio'),
+  t('Kindred Health'),
+  t('Vellum & Co.'),
+  t('Brightparcel'),
+  t('Second Shift Labs'),
+  t('Halcyon Foods'),
+  t('Paperroute Media'),
+  t('Municipal Credit Union'),
+  t('Helioform'),
 ];
 
-const SCHOOLS = ['Hale University', 'St. Ivo', 'Marrow Institute', 'Calder University', 'the state graduate school'];
+const SCHOOLS = [t('Hale University'), t('St. Ivo'), t('Marrow Institute'), t('Calder University'), t('the state graduate school')];
 
 export function relationshipCount(state: GameState): number {
   let count = state.ties;
@@ -115,7 +116,7 @@ function pickLines(state: GameState, year: number): string[] {
   const keep = new Set(ranked.slice(0, 3));
   const lines = all.filter((memory) => keep.has(memory)).map((memory) => memory.text);
   if (lines.length) return lines;
-  return [`${yearName(year)} passed through you. Not all of it left a sentence.`];
+  return [t`${yearName(year)} passed through you. Not all of it left a sentence.`];
 }
 
 export function chaptersFor(state: GameState): { year: string; lines: string[] }[] {
@@ -130,37 +131,37 @@ export function chaptersFor(state: GameState): { year: string; lines: string[] }
 function messageFor(kind: EndingKind, rng: Rng, state: GameState): string {
   const lines: Record<EndingKind, string[]> = {
     employed: [
-      'You spent four years trying to figure out what you were doing.\n\nApparently, that was enough.',
-      'The offer was not a coronation. It was a door. You walked through it owing money and carrying people.',
-      'Nobody handed you a life. You assembled one from shifts, grades, favors, and a few hours that were actually beautiful.',
+      t('You spent four years trying to figure out what you were doing.\n\nApparently, that was enough.'),
+      t('The offer was not a coronation. It was a door. You walked through it owing money and carrying people.'),
+      t('Nobody handed you a life. You assembled one from shifts, grades, favors, and a few hours that were actually beautiful.'),
     ],
     gradschool: [
-      'You did not escape the question of what to do with your life. You enrolled in a longer version of it.',
-      'More school is not a prize and not a failure. It is a room you chose with your eyes at least partly open.',
-      'You stayed in the building after the building changed its name. The questions got narrower. You did not.',
+      t('You did not escape the question of what to do with your life. You enrolled in a longer version of it.'),
+      t('More school is not a prize and not a failure. It is a room you chose with your eyes at least partly open.'),
+      t('You stayed in the building after the building changed its name. The questions got narrower. You did not.'),
     ],
     unemployed: [
-      'The applications went somewhere. You were not invited to know where.',
-      'You graduated into a market that had learned to say no in an automated font. The no is not a verdict on the years.',
-      'Everyone says these are the best years of your life. You have the degree, the debt, and a portal that is still thinking about it.',
+      t('The applications went somewhere. You were not invited to know where.'),
+      t('You graduated into a market that had learned to say no in an automated font. The no is not a verdict on the years.'),
+      t('Everyone says these are the best years of your life. You have the degree, the debt, and a portal that is still thinking about it.'),
     ],
     uncertain: [
-      'Not every life resolves on a lawn. Yours walked off still becoming.',
-      'You did not get the ending the brochure sold. You got a direction, a Monday, and the people who picked up.',
-      'There is a path here. It does not have a job title yet. That is allowed to be terrifying and still be a path.',
+      t('Not every life resolves on a lawn. Yours walked off still becoming.'),
+      t('You did not get the ending the brochure sold. You got a direction, a Monday, and the people who picked up.'),
+      t('There is a path here. It does not have a job title yet. That is allowed to be terrifying and still be a path.'),
     ],
     dismissed: [
-      'The university wished you well in language copied from a brochure.',
-      'Calder closed the file. You are still a person in a week. That part did not require their permission.',
+      t('The university wished you well in language copied from a brochure.'),
+      t('Calder closed the file. You are still a person in a week. That part did not require their permission.'),
     ],
     death: [
-      'You entered at eighteen. The story kept only some of its hours.',
-      'These were not all the years. They were the ones you got.',
+      t('You entered at eighteen. The story kept only some of its hours.'),
+      t('These were not all the years. They were the ones you got.'),
     ],
   };
   const choice = rng.pick(lines[kind]);
   if (state.child && kind !== 'death') {
-    return `${choice}\n\nA smaller life had already started rearranging the plan.`;
+    return t`${choice}\n\nA smaller life had already started rearranging the plan.`;
   }
   return choice;
 }
@@ -179,48 +180,48 @@ export function buildEnding(state: GameState, rng: Rng, payload: EndingPayload):
     employer = employer ?? state.outlook?.offer?.employer ?? rng.pick(EMPLOYERS);
     outcome = `${role} at ${employer}`;
     detail = detail ?? (state.outlook?.offer?.shaky
-      ? 'The offer is real and not luxurious. It is a job.'
-      : 'You have a start. The loans did not clap.');
+      ? t('The offer is real and not luxurious. It is a job.')
+      : t('You have a start. The loans did not clap.'));
   } else if (kind === 'gradschool') {
     const admit = state.outlook?.grad;
-    program = program ?? (admit ? `${admit.degree} in ${admit.program}, ${admit.school}` : `${major.programs[0]?.degree ?? "Master's"} in ${major.name}`);
+    program = program ?? (admit ? t`${admit.degree} in ${admit.program}, ${admit.school}` : `${major.programs[0]?.degree ?? t("Master's")} in ${major.name}`);
     outcome = program;
     detail = detail ?? (admit?.funded
-      ? 'The offer is funded, which is a kind of mercy.'
-      : 'The acceptance is real. So is the bill that comes with it.');
+      ? t('The offer is funded, which is a kind of mercy.')
+      : t('The acceptance is real. So is the bill that comes with it.'));
   } else if (kind === 'unemployed') {
-    outcome = 'Still applying';
-    detail = detail ?? `${state.applications} applications. ${state.ghosts} silences you bothered to count.`;
+    outcome = t('Still applying');
+    detail = detail ?? t`${state.applications} applications. ${state.ghosts} silences you bothered to count.`;
   } else if (kind === 'uncertain') {
-    outcome = payload.role ?? 'An unnamed path';
-    detail = detail ?? 'Not a failure. Not a finish line.';
+    outcome = payload.role ?? t('An unnamed path');
+    detail = detail ?? t('Not a failure. Not a finish line.');
   } else if (kind === 'dismissed') {
-    outcome = 'Left before graduation';
-    detail = detail ?? `${UNI.name} ended the enrollment. The week after still arrived.`;
+    outcome = t('Left before graduation');
+    detail = detail ?? t`${UNI.name} ended the enrollment. The week after still arrived.`;
   } else {
-    outcome = state.death?.reason ?? 'The years stopped';
+    outcome = state.death?.reason ?? t('The years stopped');
     detail = state.death?.text;
   }
 
   const headlines: Record<EndingKind, string> = {
-    employed: 'Walked away with a job.',
-    gradschool: 'Entered graduate school.',
-    unemployed: 'No offer came.',
-    uncertain: 'An uncertain path.',
-    dismissed: 'Asked to leave.',
-    death: 'The years stopped.',
+    employed: t('Walked away with a job.'),
+    gradschool: t('Entered graduate school.'),
+    unemployed: t('No offer came.'),
+    uncertain: t('An uncertain path.'),
+    dismissed: t('Asked to leave.'),
+    death: t('The years stopped.'),
   };
 
   let postscript: string | undefined;
   if (state.flags.pregnancyPath === 'adoption') {
-    postscript = 'You carried a pregnancy and chose adoption. It stayed with you as a fact, not a twist.';
+    postscript = t('You carried a pregnancy and chose adoption. It stayed with you as a fact, not a twist.');
   } else if (state.flags.pregnancyPath === 'end') {
-    postscript = 'You made a private medical decision and did not owe the campus a performance of it.';
+    postscript = t('You made a private medical decision and did not owe the campus a performance of it.');
   } else if (state.child) {
-    postscript = 'Parenthood showed up before the five-year plan did. The plan moved.';
+    postscript = t('Parenthood showed up before the five-year plan did. The plan moved.');
   }
   if (state.record) {
-    postscript = `${postscript ? `${postscript} ` : ''}A charge from a reckless night still sits in the background of forms.`;
+    postscript = t`${postscript ? `${postscript} ` : ''}A charge from a reckless night still sits in the background of forms.`;
   }
 
   const ageEnd = kind === 'death' ? state.time.age : kind === 'dismissed' ? state.time.age : 22;
@@ -260,12 +261,12 @@ export function buildDeathEnding(state: GameState, rng: Rng): Ending {
 }
 
 export function dismissalLetter(): string {
-  return `${UNI.name} writes to say you are no longer enrolled. The paragraph wishes you a vibrant future and attaches a link about returning "when the time is right."\n\nThe shifts, the rent, and the exam you walked into already tired are not mentioned. The four years stop short of four.`;
+  return t`${UNI.name} writes to say you are no longer enrolled. The paragraph wishes you a vibrant future and attaches a link about returning "when the time is right."\n\nThe shifts, the rent, and the exam you walked into already tired are not mentioned. The four years stop short of four.`;
 }
 
 export const ceremonyEvent: GameEvent = ev({
   id: 'ceremony',
-  title: 'Commencement',
+  title: t('Commencement'),
   weight: 0,
   categories: ['warm'],
   when: () => false,
@@ -274,52 +275,52 @@ export const ceremonyEvent: GameEvent = ev({
   narration: (s) => {
     const p = pronouns(s.character.pronouns);
     if (!s.outlook?.graduated) {
-      return `The list goes up, on a lawn and in a portal. Your name is not on the walk.\n\nCalder sends a paragraph about journeys. ${p.cap} are ${s.time.age}, holding a life that did not fit the ceremony. The quad is still beautiful, which feels rude and also true.`;
+      return t`The list goes up, on a lawn and in a portal. Your name is not on the walk.\n\nCalder sends a paragraph about journeys. ${p.cap} are ${s.time.age}, holding a life that did not fit the ceremony. The quad is still beautiful, which feels rude and also true.`;
     }
     const gpa = gpaText(s.gpa);
-    return `You entered ${UNI.name} at 18. The lawn is full of gowns and people pretending not to cry about money.\n\nYou are 22. Your GPA is ${gpa}. The debt is ${dollars(s.debt)}. Someone in the crowd is looking for you like you matter, because you do.`;
+    return t`You entered ${UNI.name} at 18. The lawn is full of gowns and people pretending not to cry about money.\n\nYou are 22. Your GPA is ${gpa}. The debt is ${dollars(s.debt)}. Someone in the crowd is looking for you like you matter, because you do.`;
   },
   choices: (s) => {
     const friend = who(s, 'friend');
     if (!s.outlook?.graduated) {
       return [
-        say('stay', 'Stand at the edge anyway', 'You watch other people become graduates. It hurts in a clean way. When it is over, the grass is trampled and you are still in your life.', {
+        say('stay', t('Stand at the edge anyway'), t('You watch other people become graduates. It hurts in a clean way. When it is over, the grass is trampled and you are still in your life.'), {
           effects: { happiness: -2, stress: 2 },
-          memory: 'You stood at the edge of a graduation that was not yours.',
+          memory: t('You stood at the edge of a graduation that was not yours.'),
           tone: 'serious',
           highlight: true,
         }, { serious: true }),
-        say('call', `Call ${friend.name}`, `${friend.name} does not give you a speech. They ask where you are. That is the whole rescue.`, {
+        say('call', t`Call ${friend.name}`, t`${friend.name} does not give you a speech. They ask where you are. That is the whole rescue.`, {
           effects: { happiness: 3, stress: -2 },
-          rel: [{ who: 'friend', affection: 6, memory: 'They answered when the ceremony did not include you.' }],
-          memory: `${friend.name} picked up when graduation did not.`,
+          rel: [{ who: 'friend', affection: 6, memory: t('They answered when the ceremony did not include you.') }],
+          memory: t`${friend.name} picked up when graduation did not.`,
           tone: 'warm',
           highlight: true,
         }, { disabled: friendUnavailable }),
-        say('leave', 'Leave campus', 'You walk out past the banners. Find your forever, they say, to someone else. You find the bus.', {
+        say('leave', t('Leave campus'), t('You walk out past the banners. Find your forever, they say, to someone else. You find the bus.'), {
           effects: { stress: -1, happiness: -1 },
-          memory: 'You left campus without a ceremony.',
+          memory: t('You left campus without a ceremony.'),
           tone: 'serious',
         }),
       ];
     }
     return [
-      say('walk', 'Walk', 'Your name is said. It sounds smaller than the years and exactly the right size. You cross the stage owing money and carrying a life.', {
+      say('walk', t('Walk'), t('Your name is said. It sounds smaller than the years and exactly the right size. You cross the stage owing money and carrying a life.'), {
         effects: { happiness: 6, stress: -4 },
-        memory: 'You walked at commencement.',
+        memory: t('You walked at commencement.'),
         tone: 'warm',
         highlight: true,
       }),
-      say('find', `Find ${friend.name} in the crowd`, `The hats all look the same until they don't. ${friend.name} is crying in a way that makes you laugh. For a minute the future is just a person who stayed.`, {
+      say('find', t`Find ${friend.name} in the crowd`, t`The hats all look the same until they don't. ${friend.name} is crying in a way that makes you laugh. For a minute the future is just a person who stayed.`, {
         effects: { happiness: 8, stress: -5, social: 2 },
-        rel: [{ who: 'friend', affection: 6, memory: 'They found you at graduation.' }],
-        memory: 'At graduation, someone found you in the crowd.',
+        rel: [{ who: 'friend', affection: 6, memory: t('They found you at graduation.') }],
+        memory: t('At graduation, someone found you in the crowd.'),
         tone: 'warm',
         highlight: true,
       }, { disabled: friendUnavailable }),
-      say('library', 'Skip it and sit in the library', 'The ceremony booms somewhere behind the stacks. You sit where you actually lived. It is a private graduation, witnessed by a chair.', {
+      say('library', t('Skip it and sit in the library'), t('The ceremony booms somewhere behind the stacks. You sit where you actually lived. It is a private graduation, witnessed by a chair.'), {
         effects: { happiness: 4, stress: -3 },
-        memory: 'You skipped the pomp and sat in the library one last time.',
+        memory: t('You skipped the pomp and sat in the library one last time.'),
         tone: 'warm',
         highlight: true,
       }, { wild: true }),
@@ -329,7 +330,7 @@ export const ceremonyEvent: GameEvent = ev({
 
 export const crossroadsEvent: GameEvent = ev({
   id: 'crossroads',
-  title: 'What now',
+  title: t('What now'),
   weight: 0,
   categories: ['career'],
   when: () => false,
@@ -338,25 +339,25 @@ export const crossroadsEvent: GameEvent = ev({
   narration: (s) => {
     const outlook = s.outlook;
     if (!outlook?.graduated) {
-      return `The ceremony is over for other people. You have a degree-shaped absence, a balance of ${dollars(s.debt)}, and a week that still expects you to eat.\n\nThe market is ${outlook?.market ?? 'ordinary'}. The next move is not a brand. It is a choice.`;
+      return t`The ceremony is over for other people. You have a degree-shaped absence, a balance of ${dollars(s.debt)}, and a week that still expects you to eat.\n\nThe market is ${outlook?.market ?? 'ordinary'}. The next move is not a brand. It is a choice.`;
     }
     const bits = [];
     if (outlook.offer) {
-      bits.push(`${outlook.offer.employer} is offering you a seat as a ${outlook.offer.role}${outlook.offer.shaky ? ', real and not fancy' : ''}.`);
+      bits.push(t`${outlook.offer.employer} is offering you a seat as a ${outlook.offer.role}${outlook.offer.shaky ? t(', real and not fancy') : ''}.`);
     }
     if (outlook.grad) {
-      bits.push(`${outlook.grad.school} has a ${outlook.grad.funded ? 'funded ' : ''}${outlook.grad.degree} in ${outlook.grad.program}.`);
+      bits.push(t`${outlook.grad.school} has a ${outlook.grad.funded ? 'funded ' : ''}${outlook.grad.degree} in ${outlook.grad.program}.`);
     }
     if (!bits.length) {
-      bits.push(`No offer is sitting on the table. ${s.applications} applications know your name, or at least your email.`);
+      bits.push(t`No offer is sitting on the table. ${s.applications} applications know your name, or at least your email.`);
     }
     const market =
       outlook.market === 'bleak'
-        ? 'The market is tight and pretending it is a meritocracy.'
+        ? t('The market is tight and pretending it is a meritocracy.')
         : outlook.market === 'open'
-          ? 'The market is, suspiciously, a little open.'
-          : 'The market is ordinary, which means crowded.';
-    return `You are 22. The gown is off. ${market}\n\n${bits.join(' ')}`;
+          ? t('The market is, suspiciously, a little open.')
+          : t('The market is ordinary, which means crowded.');
+    return t`You are 22. The gown is off. ${market}\n\n${bits.join(' ')}`;
   },
   choices: (s) => {
     const outlook = s.outlook;
@@ -365,25 +366,25 @@ export const crossroadsEvent: GameEvent = ev({
     const choices: Choice[] = [];
     if (outlook?.offer && outlook.graduated) {
       choices.push(
-        say('job', `Take the job at ${outlook.offer.employer}`, `You say yes. The title is ${outlook.offer.role}. It will not love you back. It will pay you, and you will learn what the work actually is.`, {
+        say('job', t`Take the job at ${outlook.offer.employer}`, t`You say yes. The title is ${outlook.offer.role}. It will not love you back. It will pay you, and you will learn what the work actually is.`, {
           ending: { kind: 'employed' },
-          memory: `You accepted a job at ${outlook.offer.employer}.`,
+          memory: t`You accepted a job at ${outlook.offer.employer}.`,
           tone: 'warm',
           highlight: true,
         }),
       );
     }
     if (outlook?.grad && outlook.graduated) {
-      const cost = outlook.grad.funded ? 'The funding makes it possible.' : background.unpaidEase > 0.5
-        ? 'It is not funded. Your family can help, and the debt will still have your name on it.'
-        : 'It is not funded. Saying yes means borrowing against a future that has not agreed to anything.';
+      const cost = outlook.grad.funded ? t('The funding makes it possible.') : background.unpaidEase > 0.5
+        ? t('It is not funded. Your family can help, and the debt will still have your name on it.')
+        : t('It is not funded. Saying yes means borrowing against a future that has not agreed to anything.');
       choices.push(
-        say('grad', `Enter ${outlook.grad.degree} study`, `${cost} You choose the longer room. Graduate school is not a trophy. It is a direction.`, {
+        say('grad', t`Enter ${outlook.grad.degree} study`, t`${cost} You choose the longer room. Graduate school is not a trophy. It is a direction.`, {
           ending: {
             kind: 'gradschool',
             detail: cost,
           },
-          memory: `You entered a ${outlook.grad.degree} program in ${outlook.grad.program}.`,
+          memory: t`You entered a ${outlook.grad.degree} program in ${outlook.grad.program}.`,
           tone: 'serious',
           highlight: true,
         }),
@@ -391,25 +392,25 @@ export const crossroadsEvent: GameEvent = ev({
     }
     if (outlook?.graduated && outlook.offer && !outlook.grad) {
       choices.push(
-        say('decline', 'Turn the job down', 'You decline. The courage and the fear are the same size. What follows is not a montage. It is applications, again, and a life that is yours on purpose.', {
-          ending: { kind: 'uncertain', role: 'Between things, on purpose', detail: 'You had an offer and set it down.' },
-          memory: 'You turned down a job and kept looking.',
+        say('decline', t('Turn the job down'), t('You decline. The courage and the fear are the same size. What follows is not a montage. It is applications, again, and a life that is yours on purpose.'), {
+          ending: { kind: 'uncertain', role: t('Between things, on purpose'), detail: t('You had an offer and set it down.') },
+          memory: t('You turned down a job and kept looking.'),
           tone: 'serious',
         }),
       );
     }
     if (outlook?.graduated && !outlook.offer) {
       choices.push(
-        say('keep', 'Keep applying', 'You keep the spreadsheet. Coffee, portals, a careful letter once a day. The ending of college is not the ending of the search.', {
-          ending: { kind: 'unemployed', detail: `${s.applications} applications behind you, and the habit of sending another.` },
-          memory: 'Graduation turned into more applications.',
+        say('keep', t('Keep applying'), t('You keep the spreadsheet. Coffee, portals, a careful letter once a day. The ending of college is not the ending of the search.'), {
+          ending: { kind: 'unemployed', detail: t`${s.applications} applications behind you, and the habit of sending another.` },
+          memory: t('Graduation turned into more applications.'),
           tone: 'serious',
           highlight: true,
         }),
       );
       choices.push({
         id: 'last',
-        label: 'Send one more cold email',
+        label: t('Send one more cold email'),
         wild: true,
         resolve: ({ rng }) => {
           const close = (outlook?.score ?? 0) >= 90 || s.internships.length > 0;
@@ -417,17 +418,17 @@ export const crossroadsEvent: GameEvent = ev({
             const employer = rng.pick(EMPLOYERS);
             const role = rng.pick(major.roles);
             return {
-              text: `${employer} writes back. Not a dream. A ${role} seat, slightly embarrassed to exist. You read it twice to make sure it is not a newsletter.`,
-              ending: { kind: 'employed', employer, role, detail: 'A last email opened a door the portal would not.' },
-              memory: `A last-minute note from ${employer} turned into a job.`,
+              text: t`${employer} writes back. Not a dream. A ${role} seat, slightly embarrassed to exist. You read it twice to make sure it is not a newsletter.`,
+              ending: { kind: 'employed', employer, role, detail: t('A last email opened a door the portal would not.') },
+              memory: t`A last-minute note from ${employer} turned into a job.`,
               tone: 'warm',
               highlight: true,
             };
           }
           return {
-            text: 'The email joins the others. A person may read it in a quarter. You close the laptop and make dinner. The search continues without a soundtrack.',
-            ending: { kind: 'unemployed', detail: 'Even the last email needed time you do not control.' },
-            memory: 'The last cold email did not save the month.',
+            text: t('The email joins the others. A person may read it in a quarter. You close the laptop and make dinner. The search continues without a soundtrack.'),
+            ending: { kind: 'unemployed', detail: t('Even the last email needed time you do not control.') },
+            memory: t('The last cold email did not save the month.'),
             tone: 'serious',
           };
         },
@@ -435,41 +436,41 @@ export const crossroadsEvent: GameEvent = ev({
     }
     if (!outlook?.graduated) {
       choices.push(
-        say('search', 'Look for work without the diploma', 'You apply to the jobs that will talk to you. Some will not. A few only need you to show up and learn. It is narrower, and it is not nothing.', {
-          ending: { kind: 'uncertain', role: 'Working without the diploma', detail: 'The degree stopped. The need for a wage did not.' },
-          memory: 'You started looking for work without a diploma in hand.',
+        say('search', t('Look for work without the diploma'), t('You apply to the jobs that will talk to you. Some will not. A few only need you to show up and learn. It is narrower, and it is not nothing.'), {
+          ending: { kind: 'uncertain', role: t('Working without the diploma'), detail: t('The degree stopped. The need for a wage did not.') },
+          memory: t('You started looking for work without a diploma in hand.'),
           tone: 'serious',
           highlight: true,
         }),
       );
     }
     choices.push(
-      say('home', 'Go home and regroup', 'Home is not a failure state. It is a roof, a kitchen, and a place to hear yourself think. You will leave again, or you will build there. Tonight you are fed.', {
-        ending: { kind: 'uncertain', role: 'Home, for now', detail: 'You went back to regroup. The story calls this uncertain. You call it a week you can survive.' },
-        memory: 'You went home after college to figure out the next true thing.',
+      say('home', t('Go home and regroup'), t('Home is not a failure state. It is a roof, a kitchen, and a place to hear yourself think. You will leave again, or you will build there. Tonight you are fed.'), {
+        ending: { kind: 'uncertain', role: t('Home, for now'), detail: t('You went back to regroup. The story calls this uncertain. You call it a week you can survive.') },
+        memory: t('You went home after college to figure out the next true thing.'),
         tone: 'warm',
         highlight: true,
       }),
     );
     if (background.id === 'wealthy' || background.id === 'upper-middle') {
       choices.push(
-        say('family', 'Take the family offer', 'There is a desk with your last name near it. The work is real enough to be boring, which is how you know it is work. It is also a net. You walk in with your eyes open about whose it is.', {
+        say('family', t('Take the family offer'), t('There is a desk with your last name near it. The work is real enough to be boring, which is how you know it is work. It is also a net. You walk in with your eyes open about whose it is.'), {
           ending: {
             kind: 'employed',
-            employer: 'the family office',
-            role: 'Coordinator',
-            detail: 'A family offer is still a job, and still not the same as a self made of nothing.',
+            employer: t('the family office'),
+            role: t('Coordinator'),
+            detail: t('A family offer is still a job, and still not the same as a self made of nothing.'),
           },
-          memory: 'You took the family offer and did not pretend it was only merit.',
+          memory: t('You took the family offer and did not pretend it was only merit.'),
           tone: 'serious',
           highlight: true,
         }),
       );
     }
     choices.push(
-      say('studio', 'Invent a path with no title yet', 'You give it a name so the fear has somewhere to sit. Freelance, a studio, a year of making. The IRS will have questions. So will you. You start anyway.', {
-        ending: { kind: 'uncertain', role: 'A path without a title', detail: 'You stepped off the recruiter path and into something you have to explain at dinner.' },
-        memory: 'You left commencement toward a path that did not have a title yet.',
+      say('studio', t('Invent a path with no title yet'), t('You give it a name so the fear has somewhere to sit. Freelance, a studio, a year of making. The IRS will have questions. So will you. You start anyway.'), {
+        ending: { kind: 'uncertain', role: t('A path without a title'), detail: t('You stepped off the recruiter path and into something you have to explain at dinner.') },
+        memory: t('You left commencement toward a path that did not have a title yet.'),
         tone: 'absurd',
         highlight: true,
       }, { wild: true }),

@@ -1,9 +1,10 @@
 import type { Job } from './types';
 
+import { t } from '../i18n/text';
 export const JOBS: Record<string, Job> = {
   dining: {
     id: 'dining',
-    title: 'Dining hall worker',
+    title: t('Dining hall worker'),
     weekly: 220,
     stress: 4,
     skill: 1.2,
@@ -11,7 +12,7 @@ export const JOBS: Record<string, Job> = {
   },
   campus: {
     id: 'campus',
-    title: 'Campus office assistant',
+    title: t('Campus office assistant'),
     weekly: 185,
     stress: 2,
     skill: 1.6,
@@ -19,7 +20,7 @@ export const JOBS: Record<string, Job> = {
   },
   tutor: {
     id: 'tutor',
-    title: 'Tutor',
+    title: t('Tutor'),
     weekly: 170,
     stress: 2,
     skill: 2.4,
@@ -27,7 +28,7 @@ export const JOBS: Record<string, Job> = {
   },
   retail: {
     id: 'retail',
-    title: 'Retail clerk',
+    title: t('Retail clerk'),
     weekly: 205,
     stress: 4,
     skill: 1.1,
@@ -35,7 +36,7 @@ export const JOBS: Record<string, Job> = {
   },
   research: {
     id: 'research',
-    title: 'Research assistant',
+    title: t('Research assistant'),
     weekly: 175,
     stress: 2.4,
     skill: 2.8,
@@ -44,7 +45,7 @@ export const JOBS: Record<string, Job> = {
   },
   it: {
     id: 'it',
-    title: 'IT help desk',
+    title: t('IT help desk'),
     weekly: 210,
     stress: 3,
     skill: 2.2,
@@ -52,7 +53,7 @@ export const JOBS: Record<string, Job> = {
   },
   delivery: {
     id: 'delivery',
-    title: 'Delivery driver',
+    title: t('Delivery driver'),
     weekly: 255,
     stress: 4.5,
     skill: 1,
@@ -60,7 +61,7 @@ export const JOBS: Record<string, Job> = {
   },
   freelance: {
     id: 'freelance',
-    title: 'Freelance gigs',
+    title: t('Freelance gigs'),
     weekly: 140,
     stress: 3,
     skill: 1.8,

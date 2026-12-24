@@ -1,5 +1,6 @@
 import type { PronounId } from './types';
 
+import { t } from '../i18n/text';
 export function dollars(n: number): string {
   const rounded = Math.round(Math.abs(n));
   const body = `$${rounded.toLocaleString('en-US')}`;
@@ -25,12 +26,12 @@ export function pronouns(id: PronounId): PronounSet {
 }
 
 export function yearName(year: number): string {
-  return ['', 'Freshman', 'Sophomore', 'Junior', 'Senior'][year] ?? 'College';
+  return ['', t('Freshman'), t('Sophomore'), t('Junior'), t('Senior')][year] ?? t('College');
 }
 
 export function termLabel(term: string): string {
-  if (term === 'fall') return 'Fall';
-  if (term === 'spring') return 'Spring';
-  if (term === 'summer') return 'Summer';
-  return 'Winter';
+  if (term === 'fall') return t('Fall');
+  if (term === 'spring') return t('Spring');
+  if (term === 'summer') return t('Summer');
+  return t('Winter');
 }

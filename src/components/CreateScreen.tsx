@@ -14,22 +14,20 @@ import {
 import { MAJORS } from '../game/majors';
 import { CORE_TRAITS, coreTraitOf, isCoreTrait, traitById } from '../game/traits';
 import type { LifeDraft, MajorId, PronounId } from '../game/types';
+import { useI18n } from '../i18n/react';
 import { AudioControls } from './AudioControls';
 import { Painting } from './Painting';
 import { Portrait } from './Portrait';
 
-function pronounLabel(id: PronounId): string {
-  return id === 'they' ? 'they/them' : id === 'she' ? 'she/her' : 'he/him';
-}
-
 function TraitList({ draft }: { draft: LifeDraft }) {
+  const { tr, ui } = useI18n();
   return (
     <ul className="trait-list">
       {draft.traitIds.map((id) => (
         <li key={id}>
-          <strong>{traitById(id).name}</strong>
-          {isCoreTrait(id) && <em className="tag">core</em>}
-          <div className="trait-desc">{traitById(id).blurb}</div>
+          <strong>{tr(traitById(id).name)}</strong>
+          {isCoreTrait(id) && <em className="tag">{ui('create.coreTag')}</em>}
+          <div className="trait-desc">{tr(traitById(id).blurb)}</div>
         </li>
       ))}
     </ul>
@@ -53,6 +51,8 @@ export function CreateScreen({
   const rare = draft.backgroundId === 'wealthy';
   const problem = draftProblem(draft);
   const core = coreTraitOf(draft.traitIds);
+  const { tr, ui } = useI18n();
+  const pronounLabel = (id: PronounId) => ui(`pronoun.${id}`);
   return (
     <div className="stage">
       <Painting location="quad" season="fall" weather="clear" year={1} />
@@ -60,40 +60,37 @@ export function CreateScreen({
       <div className="vignette" />
       <div className="dossier create">
         <aside className="identity">
-          <Portrait spec={draft.portrait} size={150} label={`${draft.name}'s portrait`} />
-          <h2>{draft.name.trim() || 'Unnamed'}</h2>
-          <p className="blurb">{background.name}. {major.name}.</p>
-          {rare && <p className="rare-badge">Rare background · about 1 in 25 rolls</p>}
-          <p className="blurb">{draft.hasCar ? 'There is a car with your name near it.' : 'You will be walking, or begging rides.'}</p>
-          {random && <p className="lock-note">Randomized · traits and background locked for this run</p>}
-          <p className="help">Life no. {draft.seed}</p>
+          <Portrait spec={draft.portrait} size={150} label={ui('create.portraitOf', { name: draft.name })} />
+          <h2>{draft.name.trim() || ui('create.unnamed')}</h2>
+          <p className="blurb">{tr(background.name)}. {tr(major.name)}.</p>
+          {rare && <p className="rare-badge">{ui('create.rareBadge')}</p>}
+          <p className="blurb">{draft.hasCar ? ui('create.car') : ui('create.noCar')}</p>
+          {random && <p className="lock-note">{ui('create.lockNote')}</p>}
+          <p className="help">{ui('create.lifeNo', { seed: String(draft.seed) })}</p>
           <div className="identity-actions">
-            <button className="ghost" onClick={onBack}>Back</button>
+            <button className="ghost" onClick={onBack}>{ui('create.back')}</button>
             <AudioControls />
           </div>
         </aside>
 
-        <section className="form create-panel" aria-label="Character creation">
+        <section className="form create-panel" aria-label={ui('create.aria')}>
           <div className="create-body">
-            <div className="segmented mode-switch" role="tablist" aria-label="Character creation mode">
+            <div className="segmented mode-switch" role="tablist" aria-label={ui('create.modeAria')}>
               <button role="tab" aria-selected={random} className={random ? 'on' : ''} onClick={() => !random && onChange({ ...rollLife(), pace: draft.pace })}>
-                Randomize
+                {ui('create.randomize')}
               </button>
               <button role="tab" aria-selected={!random} className={!random ? 'on' : ''} onClick={() => random && onChange(toCustom(draft))}>
-                Custom character
+                {ui('create.custom')}
               </button>
             </div>
 
             {random ? (
               <>
-                <h2>Roll a life</h2>
-                <p className="blurb">
-                  One core personality trait, two other traits, a major, and a family background, fixed for the whole run.
-                  The wealthy-family background appears only here, in about 4% of rolls.
-                </p>
+                <h2>{ui('create.rollTitle')}</h2>
+                <p className="blurb">{ui('create.rollBlurb')}</p>
                 <div className="name-row">
                   <label className="field">
-                    <span>Name</span>
+                    <span>{ui('create.name')}</span>
                     <input
                       type="text"
                       value={draft.name}
@@ -101,25 +98,25 @@ export function CreateScreen({
                       onKeyDown={(event) => event.key === 'Enter' && !problem && onBegin()}
                     />
                   </label>
-                  <button className="primary randomize" onClick={() => onChange({ ...rollLife(), pace: draft.pace })}>Randomize again</button>
+                  <button className="primary randomize" onClick={() => onChange({ ...rollLife(), pace: draft.pace })}>{ui('create.randomizeAgain')}</button>
                 </div>
                 <div className="locked-grid">
-                  <div><span className="section-label">Background</span>{background.name}{rare && ' (rare)'}</div>
-                  <div><span className="section-label">Major</span>{major.name}</div>
-                  <div><span className="section-label">Pronouns</span>{pronounLabel(draft.pronouns)}</div>
+                  <div><span className="section-label">{ui('create.background')}</span>{tr(background.name)}{rare && ui('create.rare')}</div>
+                  <div><span className="section-label">{ui('create.major')}</span>{tr(major.name)}</div>
+                  <div><span className="section-label">{ui('create.pronouns')}</span>{pronounLabel(draft.pronouns)}</div>
                 </div>
-                <p className="blurb">{background.blurb}</p>
+                <p className="blurb">{tr(background.blurb)}</p>
                 <div className="field">
-                  <span>Traits (locked)</span>
+                  <span>{ui('create.traitsLocked')}</span>
                   <TraitList draft={draft} />
                 </div>
               </>
             ) : (
               <>
-                <h2>Who is walking in?</h2>
-                <p className="blurb">Build your own character. The wealthy-family background is only available through Randomize.</p>
+                <h2>{ui('create.customTitle')}</h2>
+                <p className="blurb">{ui('create.customBlurb')}</p>
                 <label className="field">
-                  <span>Name</span>
+                  <span>{ui('create.name')}</span>
                   <input
                     type="text"
                     value={draft.name}
@@ -128,7 +125,7 @@ export function CreateScreen({
                   />
                 </label>
                 <div className="field">
-                  <span>Pronouns</span>
+                  <span>{ui('create.pronouns')}</span>
                   <div className="segmented">
                     {(['they', 'she', 'he'] as PronounId[]).map((id) => (
                       <button key={id} className={draft.pronouns === id ? 'on' : ''} onClick={() => onChange(withPronouns(draft, id))}>
@@ -138,68 +135,68 @@ export function CreateScreen({
                   </div>
                 </div>
                 <div className="field">
-                  <span>Economic background</span>
+                  <span>{ui('create.economic')}</span>
                   <div className="pills">
                     {BACKGROUNDS.filter((item) => ORDINARY_BACKGROUNDS.includes(item.id)).map((item) => (
                       <button key={item.id} className={draft.backgroundId === item.id ? 'on' : ''} onClick={() => onChange(withBackground(draft, item.id))}>
-                        {item.name}
+                        {tr(item.name)}
                       </button>
                     ))}
                   </div>
-                  <p className="blurb">{background.blurb}</p>
+                  <p className="blurb">{tr(background.blurb)}</p>
                 </div>
                 <div className="field">
-                  <span>Major</span>
+                  <span>{ui('create.major')}</span>
                   <div className="majors">
                     {MAJORS.map((item) => (
                       <button key={item.id} className={draft.majorId === item.id ? 'on' : ''} onClick={() => onChange(withMajor(draft, item.id as MajorId))}>
-                        {item.name}
+                        {tr(item.name)}
                       </button>
                     ))}
                   </div>
-                  <p className="blurb">{major.blurb}</p>
+                  <p className="blurb">{tr(major.blurb)}</p>
                 </div>
                 <div className="field">
-                  <span>Core personality</span>
+                  <span>{ui('create.core')}</span>
                   <div className="pills">
                     {CORE_TRAITS.map((id) => (
                       <button key={id} className={draft.traitIds[0] === id ? 'on' : ''} onClick={() => onChange(withCoreTrait(draft, id))}>
-                        {traitById(id).name}
+                        {tr(traitById(id).name)}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div className="field">
-                  <span>Traits</span>
+                  <span>{ui('create.traits')}</span>
                   <TraitList draft={draft} />
-                  <button className="ghost" onClick={() => onChange(shuffleTraits(draft))}>Shuffle a secondary trait</button>
+                  <button className="ghost" onClick={() => onChange(shuffleTraits(draft))}>{ui('create.shuffle')}</button>
                 </div>
               </>
             )}
             <div className="field">
-              <span>Pace</span>
+              <span>{ui('create.pace')}</span>
               <div className="segmented">
                 <button className={draft.pace !== 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'weekly' })}>
-                  Full life · plan every week
+                  {ui('create.paceWeekly')}
                 </button>
                 <button className={draft.pace === 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'classic' })}>
-                  Quick life · story only
+                  {ui('create.paceClassic')}
                 </button>
               </div>
               <p className="blurb">
                 {draft.pace === 'classic'
-                  ? 'The weeks pass on their own between story moments. About half an hour.'
-                  : 'Decide how every week goes: classes, work, friends, sleep. A few hours.'}
+                  ? ui('create.paceClassicBlurb')
+                  : ui('create.paceWeeklyBlurb')}
               </p>
             </div>
           </div>
 
           <footer className="create-footer">
             <p className={`create-status${problem ? ' problem' : ''}`} role="status">
-              {problem ?? `${draft.name.trim()} · ${background.name} · ${major.name} · ${core ? traitById(core).name : ''}`}
+              {problem ? tr(problem) : `${draft.name.trim()} · ${tr(background.name)} · ${tr(major.name)} · ${core ? tr(traitById(core).name) : ''}`}
             </p>
             <button className="primary start-life" disabled={Boolean(problem)} onClick={onBegin}>
-              Start Life
+              {ui('create.start')}
             </button>
           </footer>
         </section>

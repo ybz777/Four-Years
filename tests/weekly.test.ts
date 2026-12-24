@@ -18,7 +18,7 @@ import {
   WORK_SLOTS,
 } from '../src/game/week';
 import { autoPlanWeek } from '../src/game/weekAuto';
-import { FATAL_CHOICES, MemoryStorage, mustChoose } from './helpers';
+import { plain, FATAL_CHOICES, MemoryStorage, mustChoose } from './helpers';
 
 function weeklyDraft(seed: number, core?: CoreTraitId): LifeDraft {
   const draft: LifeDraft = { ...rollLife(seed), pace: 'weekly' };
@@ -73,8 +73,8 @@ describe('Weekly calendar', () => {
     const summer = turnsFor(CALENDAR.find((beat) => beat.term === 'summer')!);
     expect(summer.map((turn) => turn.weeks)).toEqual([4, 4, 4]);
     expect(summer.every((turn) => !turn.inSession)).toBe(true);
-    const february = turnsFor(CALENDAR.find((beat) => beat.label === 'February')!);
-    expect(february[0]).toMatchObject({ label: 'Winter break', weeks: 3, inSession: false });
+    const february = turnsFor(CALENDAR.find((beat) => plain(beat.label) === 'February')!);
+    expect(plain(february[0])).toMatchObject({ label: 'Winter break', weeks: 3, inSession: false });
     expect(february.slice(1).every((turn) => turn.inSession && turn.weeks === 1)).toBe(true);
   });
 });
@@ -84,7 +84,7 @@ describe('Weekly pace engine', () => {
     expect(startGame(rollLife(7)).pace).toBe('classic');
     const state = firstWeek(7);
     expect(state.pace).toBe('weekly');
-    expect(currentTurn(state)?.label).toBe('Fall · Week 2');
+    expect(plain(currentTurn(state)?.label)).toBe('Fall · Week 2');
   });
 
   it('lives the weeks before a beat, then presents that beat’s story event', () => {
@@ -148,12 +148,12 @@ describe('Weekly pace engine', () => {
   it('people with their own plans cannot be booked, and an ended friend is never available', () => {
     const state = firstWeek(61);
     state.cast.friend.status = 'ended';
-    for (const slot of SLOTS) expect(unavailable(state, 'friend', slot)).toContain('not speaking');
+    for (const slot of SLOTS) expect(plain(unavailable(state, 'friend', slot))).toContain('not speaking');
     const plan = planOf(state, 'free');
     plan.slots.mon = { activity: 'hangout', with: 'friend' };
     expect(normalizePlan(state, plan).slots.mon.activity).toBe('free');
     const mentorWeekend = SLOTS.find((slot) => slot.weekend)!;
-    expect(unavailable(state, 'mentor', mentorWeekend)).toContain('weekdays');
+    expect(plain(unavailable(state, 'mentor', mentorWeekend))).toContain('weekdays');
   });
 
   it('spending time with someone raises affection; neglect lets a friendship fade', () => {

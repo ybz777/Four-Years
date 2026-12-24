@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BACKUP_KEY, loadGameResult, migrate, SAVE_KEY, SAVE_VERSION, saveGame } from '../src/game/save';
 import type { GameState } from '../src/game/types';
 import saveV1 from './fixtures/save-v1.json';
-import { MemoryStorage, playToEnd } from './helpers';
+import { MemoryStorage, plain, playToEnd } from './helpers';
 
 /** A genuine save written by the starting commit (four-years-project-start), mid-Year 2. */
 const ORIGINAL = structuredClone(saveV1) as Record<string, any>;
@@ -41,13 +41,14 @@ describe('Save migration v1 → v2', () => {
       'terms', 'probation', 'housing', 'job', 'jobsHeld', 'stage', 'seen', 'recent', 'queue', 'currentEventId',
       'memories', 'internships', 'projects', 'applications', 'interviews', 'stats', 'clubs', 'ties',
     ]) {
-      expect((state as unknown as Record<string, unknown>)[key], key).toEqual(ORIGINAL[key]);
+      // Known English text may come back as a language-neutral reference; it renders identically.
+      expect(plain((state as unknown as Record<string, unknown>)[key]), key).toEqual(ORIGINAL[key]);
     }
     expect(state.flags).toEqual(ORIGINAL.flags);
     expect(state.character).toEqual({ ...ORIGINAL.character, origin: 'custom' });
     for (const role of ['roommate', 'friend', 'network', 'interest', 'mentor'] as const) {
       const { status, ...rest } = state.cast[role];
-      expect(rest, role).toEqual(ORIGINAL.cast[role]);
+      expect(plain(rest), role).toEqual(ORIGINAL.cast[role]);
       expect(status, role).toBe('active');
     }
   });

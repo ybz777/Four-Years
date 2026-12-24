@@ -15,12 +15,16 @@ import type { Category } from '../game/types';
 export interface AudioSettings {
   volume: number;
   muted: boolean;
+  /** Music and effects levels relative to the master volume. */
+  music: number;
+  sfx: number;
 }
 
 export type Mood = 'calm' | 'bright' | 'tense' | 'quiet';
 
 const SETTINGS_KEY = 'four-years-audio';
-const DEFAULTS: AudioSettings = { volume: 0.5, muted: false };
+const DEFAULTS: AudioSettings = { volume: 0.5, muted: false, music: 1, sfx: 1 };
+const unit = (value: unknown, fallback: number) => (typeof value === 'number' ? Math.min(1, Math.max(0, value)) : fallback);
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -40,8 +44,12 @@ function readSettings(): AudioSettings {
     const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULTS };
     const parsed = JSON.parse(raw) as Partial<AudioSettings>;
-    const volume = typeof parsed.volume === 'number' ? Math.min(1, Math.max(0, parsed.volume)) : DEFAULTS.volume;
-    return { volume, muted: Boolean(parsed.muted) };
+    return {
+      volume: unit(parsed.volume, DEFAULTS.volume),
+      muted: Boolean(parsed.muted),
+      music: unit(parsed.music, DEFAULTS.music),
+      sfx: unit(parsed.sfx, DEFAULTS.sfx),
+    };
   } catch {
     return { ...DEFAULTS };
   }
@@ -52,7 +60,13 @@ export function getAudioSettings(): AudioSettings {
 }
 
 export function setAudioSettings(next: Partial<AudioSettings>): void {
-  settings = { ...settings, ...next, volume: Math.min(1, Math.max(0, next.volume ?? settings.volume)) };
+  settings = {
+    ...settings,
+    ...next,
+    volume: unit(next.volume, settings.volume),
+    music: unit(next.music, settings.music),
+    sfx: unit(next.sfx, settings.sfx),
+  };
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
@@ -74,6 +88,8 @@ function effectiveVolume(): number {
 function applyVolume(): void {
   if (!ctx || !master) return;
   master.gain.setTargetAtTime(effectiveVolume(), ctx.currentTime, 0.08);
+  sfxBus?.gain.setTargetAtTime(0.55 * settings.sfx, ctx.currentTime, 0.08);
+  if (playing && musicBus) musicBus.gain.setTargetAtTime(MOODS[mood].level * settings.music, ctx.currentTime, 0.3);
 }
 
 function audio(): AudioContext {
@@ -90,7 +106,7 @@ function audio(): AudioContext {
     musicBus.gain.value = 0;
     musicBus.connect(musicFilter).connect(master);
     sfxBus = ctx.createGain();
-    sfxBus.gain.value = 0.55;
+    sfxBus.gain.value = 0.55 * settings.sfx;
     sfxBus.connect(master);
   }
   if (ctx.state === 'suspended') void ctx.resume();
@@ -181,7 +197,7 @@ export function startSoundtrack(): void {
   beat = 0;
   nextBeatTime = ac.currentTime + 0.1;
   musicBus!.gain.cancelScheduledValues(ac.currentTime);
-  musicBus!.gain.setTargetAtTime(MOODS[mood].level, ac.currentTime, 1.2);
+  musicBus!.gain.setTargetAtTime(MOODS[mood].level * settings.music, ac.currentTime, 1.2);
   scheduler();
   schedulerTimer = window.setInterval(scheduler, 250);
 }
@@ -202,7 +218,7 @@ export function setMood(next: Mood): void {
   mood = next;
   if (!ctx || !musicFilter || !musicBus) return;
   musicFilter.frequency.setTargetAtTime(MOODS[next].cutoff, ctx.currentTime, 1.5);
-  if (playing) musicBus.gain.setTargetAtTime(MOODS[next].level, ctx.currentTime, 1.5);
+  if (playing) musicBus.gain.setTargetAtTime(MOODS[next].level * settings.music, ctx.currentTime, 1.5);
 }
 
 /** Maps an event to a soundtrack mood. Replaces the old per-category sound loops. */

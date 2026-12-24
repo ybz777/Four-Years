@@ -22,6 +22,7 @@ import type {
   WeekTurn,
 } from './types';
 
+import { lower, t } from '../i18n/text';
 /**
  * The weekly life layer (weekly pace). Between story beats the player plans each week in nine
  * free-time slots; classes fill the weekday daytime. `runTurn` is the only code that advances a
@@ -37,15 +38,15 @@ export interface SlotDef {
 }
 
 export const SLOTS: SlotDef[] = [
-  { id: 'mon', day: 'Mon', part: 'Evening', weekend: false, night: true },
-  { id: 'tue', day: 'Tue', part: 'Evening', weekend: false, night: true },
-  { id: 'wed', day: 'Wed', part: 'Evening', weekend: false, night: true },
-  { id: 'thu', day: 'Thu', part: 'Evening', weekend: false, night: true },
-  { id: 'fri', day: 'Fri', part: 'Evening', weekend: false, night: true },
-  { id: 'sat-day', day: 'Sat', part: 'Day', weekend: true, night: false },
-  { id: 'sat-night', day: 'Sat', part: 'Night', weekend: true, night: true },
-  { id: 'sun-day', day: 'Sun', part: 'Day', weekend: true, night: false },
-  { id: 'sun-night', day: 'Sun', part: 'Night', weekend: true, night: true },
+  { id: 'mon', day: t('Mon'), part: t('Evening'), weekend: false, night: true },
+  { id: 'tue', day: t('Tue'), part: t('Evening'), weekend: false, night: true },
+  { id: 'wed', day: t('Wed'), part: t('Evening'), weekend: false, night: true },
+  { id: 'thu', day: t('Thu'), part: t('Evening'), weekend: false, night: true },
+  { id: 'fri', day: t('Fri'), part: t('Evening'), weekend: false, night: true },
+  { id: 'sat-day', day: t('Sat'), part: t('Day'), weekend: true, night: false },
+  { id: 'sat-night', day: t('Sat'), part: t('Night'), weekend: true, night: true },
+  { id: 'sun-day', day: t('Sun'), part: t('Day'), weekend: true, night: false },
+  { id: 'sun-night', day: t('Sun'), part: t('Night'), weekend: true, night: true },
 ];
 
 export const SLOT_IDS = SLOTS.map((slot) => slot.id);
@@ -74,95 +75,95 @@ const inSession = (state: GameState) => currentTurn(state)?.inSession ?? state.t
 export const ACTIVITIES: Record<ActivityId, ActivityDef> = {
   free: {
     id: 'free',
-    label: 'Free time',
-    blurb: 'Nothing planned. Scrolling, snacks, a nap that was not on purpose.',
+    label: t('Free time'),
+    blurb: t('Nothing planned. Scrolling, snacks, a nap that was not on purpose.'),
     effect: { energy: 2, stress: -0.3 },
   },
   rest: {
     id: 'rest',
-    label: 'Rest',
-    blurb: 'Sleep, a shower that lasts too long, no obligations.',
+    label: t('Rest'),
+    blurb: t('Sleep, a shower that lasts too long, no obligations.'),
     effect: { energy: 6, stress: -1.2, health: 0.5, happiness: 0.2 },
   },
   study: {
     id: 'study',
-    label: 'Study',
-    blurb: 'Readings, problem sets, the library at the hour it gets quiet.',
+    label: t('Study'),
+    blurb: t('Readings, problem sets, the library at the hour it gets quiet.'),
     effect: { energy: -2, stress: 1 },
   },
   exercise: {
     id: 'exercise',
-    label: 'Work out',
-    blurb: 'The rec center, a run, a pickup game.',
+    label: t('Work out'),
+    blurb: t('The rec center, a run, a pickup game.'),
     effect: { energy: -2, health: 1.2, stress: -1.2, happiness: 0.6, social: 0.1 },
   },
   hangout: {
     id: 'hangout',
-    label: 'Hang out',
-    blurb: 'Time with someone, on purpose.',
+    label: t('Hang out'),
+    blurb: t('Time with someone, on purpose.'),
     effect: {},
   },
   party: {
     id: 'party',
-    label: 'Go out',
-    blurb: 'A party, a bar, somebody’s apartment with a speaker. Costs money and tomorrow.',
+    label: t('Go out'),
+    blurb: t('A party, a bar, somebody’s apartment with a speaker. Costs money and tomorrow.'),
     effect: { happiness: 2, social: 1.5, reputation: 0.3, energy: -5, stress: -1, money: -20, health: -0.5 },
-    blocked: (_state, slot) => (PARTY_SLOTS.has(slot.id) ? null : 'Nothing is happening tonight.'),
+    blocked: (_state, slot) => (PARTY_SLOTS.has(slot.id) ? null : t('Nothing is happening tonight.')),
   },
   club: {
     id: 'club',
-    label: 'Club',
-    blurb: 'Meetings, practice, the group chat that becomes your group.',
+    label: t('Club'),
+    blurb: t('Meetings, practice, the group chat that becomes your group.'),
     effect: { social: 1, happiness: 1, network: 0.12, reputation: 0.2, energy: -2, stress: -0.5 },
   },
   shift: {
     id: 'shift',
-    label: 'Extra shift',
-    blurb: 'More hours at work. More money, less of you.',
+    label: t('Extra shift'),
+    blurb: t('More hours at work. More money, less of you.'),
     effect: { energy: -4, stress: 1.5 },
-    blocked: (state) => (state.job ? null : 'You do not have a job.'),
+    blocked: (state) => (state.job ? null : t('You do not have a job.')),
   },
   'job-hunt': {
     id: 'job-hunt',
-    label: 'Look for work',
-    blurb: 'Job boards, a résumé, asking around. Might turn into a job.',
+    label: t('Look for work'),
+    blurb: t('Job boards, a résumé, asking around. Might turn into a job.'),
     effect: { energy: -2, stress: 1 },
-    blocked: (state) => (state.job ? 'You already have a job.' : null),
+    blocked: (state) => (state.job ? t('You already have a job.') : null),
   },
   career: {
     id: 'career',
-    label: 'Career prep',
-    blurb: 'Applications, cover letters, the career center’s strong coffee.',
+    label: t('Career prep'),
+    blurb: t('Applications, cover letters, the career center’s strong coffee.'),
     effect: { energy: -2, stress: 1.2, network: 0.15, skills: 0.08 },
   },
   project: {
     id: 'project',
-    label: 'Side project',
-    blurb: 'Something of your own. Six sessions finish one.',
+    label: t('Side project'),
+    blurb: t('Something of your own. Six sessions finish one.'),
     effect: { energy: -3, stress: 1, skills: 0.2, happiness: 0.3 },
   },
   explore: {
     id: 'explore',
-    label: 'Explore',
-    blurb: 'Campus corners, the city, a café you have not tried.',
+    label: t('Explore'),
+    blurb: t('Campus corners, the city, a café you have not tried.'),
     effect: { happiness: 1, stress: -0.6, energy: -1, money: -6, network: 0.05 },
   },
   hobby: {
     id: 'hobby',
-    label: 'Hobby',
-    blurb: 'Music, drawing, games, whatever is yours.',
+    label: t('Hobby'),
+    blurb: t('Music, drawing, games, whatever is yours.'),
     effect: { happiness: 1.2, stress: -1.5, energy: -0.5, money: -3 },
   },
   'call-home': {
     id: 'call-home',
-    label: 'Call home',
-    blurb: 'Someone asks if you are eating. You lie a little.',
+    label: t('Call home'),
+    blurb: t('Someone asks if you are eating. You lie a little.'),
     effect: { happiness: 0.6, stress: -1 },
   },
   work: {
     id: 'work',
-    label: 'Work shift',
-    blurb: 'Your scheduled shift.',
+    label: t('Work shift'),
+    blurb: t('Your scheduled shift.'),
     effect: {},
   },
 };
@@ -195,7 +196,7 @@ export const MOOD_BASELINE = 55;
 /** Applications sent per week of career prep, at most. */
 export const MAX_APPLICATIONS_PER_WEEK = 2;
 
-const CLUB_NAMES = ['Intramural volleyball', 'Film society', 'Climbing club', 'Student radio', 'Debate team', 'Cooking club'];
+const CLUB_NAMES = [t('Intramural volleyball'), t('Film society'), t('Climbing club'), t('Student radio'), t('Debate team'), t('Cooking club')];
 
 // ---- Calendar ---------------------------------------------------------------------------
 
@@ -208,16 +209,16 @@ export function turnsFor(beat: Beat): WeekTurn[] {
   if (beat.focus === 'arrival') return [];
   if (beat.term === 'summer') {
     const each = beat.span / 3;
-    return ['Early summer', 'Midsummer', 'Late summer'].map((label) => ({ label, term: 'summer', weeks: each, inSession: false }));
+    return [t('Early summer'), t('Midsummer'), t('Late summer')].map((label) => ({ label, term: 'summer', weeks: each, inSession: false }));
   }
   const turns: WeekTurn[] = [];
   const first = beat.week - beat.span + 1;
   const breakWeeks = Math.max(0, 1 - first);
   if (breakWeeks > 0) {
-    turns.push({ label: beat.term === 'spring' ? 'Winter break' : 'Break', term: beat.term, weeks: breakWeeks, inSession: false });
+    turns.push({ label: beat.term === 'spring' ? t('Winter break') : t('Break'), term: beat.term, weeks: breakWeeks, inSession: false });
   }
   for (let week = Math.max(1, first); week <= beat.week; week += 1) {
-    turns.push({ label: `${termLabel(beat.term)} · Week ${week}`, term: beat.term, weeks: 1, inSession: true });
+    turns.push({ label: t`${termLabel(beat.term)} · Week ${week}`, term: beat.term, weeks: 1, inSession: true });
   }
   return turns;
 }
@@ -242,11 +243,11 @@ const HANGOUT_ORDER: CastRole[] = ['friend', 'roommate', 'interest', 'network', 
 
 /** How often each person is busy in a given slot, and what they are doing instead. */
 const BUSY: Record<CastRole, { chance: number; reasons: string[] }> = {
-  friend: { chance: 0.25, reasons: ['has a lab until late', 'is at practice', 'is out with other friends', 'is buried in a problem set'] },
-  roommate: { chance: 0.2, reasons: ['is at work', 'went home for the night', 'has people over', 'is asleep at a confusing hour'] },
-  interest: { chance: 0.3, reasons: ['is busy tonight', 'has plans with friends', 'did not text back in time'] },
-  network: { chance: 0.45, reasons: ['is at a networking mixer', 'is in back-to-back meetings', 'is “slammed this week”'] },
-  mentor: { chance: 0.3, reasons: ['cancelled office hours', 'is at a conference', 'has a grant deadline'] },
+  friend: { chance: 0.25, reasons: [t('has a lab until late'), t('is at practice'), t('is out with other friends'), t('is buried in a problem set')] },
+  roommate: { chance: 0.2, reasons: [t('is at work'), t('went home for the night'), t('has people over'), t('is asleep at a confusing hour')] },
+  interest: { chance: 0.3, reasons: [t('is busy tonight'), t('has plans with friends'), t('did not text back in time')] },
+  network: { chance: 0.45, reasons: [t('is at a networking mixer'), t('is in back-to-back meetings'), t('is “slammed this week”')] },
+  mentor: { chance: 0.3, reasons: [t('cancelled office hours'), t('is at a conference'), t('has a grant deadline')] },
 };
 
 function hash(...parts: (number | string)[]): number {
@@ -268,11 +269,11 @@ export function hangoutPeople(state: GameState): CastRole[] {
 export function unavailable(state: GameState, role: CastRole, slot: SlotDef): string | null {
   const person = state.cast[role];
   const name = firstName(person.name);
-  if (!person.known) return `You do not know ${name} yet.`;
-  if (role === 'friend' && !friendActive(state)) return `You and ${name} are not speaking.`;
-  if (role === 'interest' && state.stage === 'ex') return `${name} is your ex now.`;
-  if (role === 'mentor' && (slot.weekend || !inSession(state))) return `${name} only holds office hours on weekdays during the term.`;
-  if (role === 'roommate' && !inSession(state) && state.housing.kind !== 'apartment') return `${name} is home for the break.`;
+  if (!person.known) return t`You do not know ${name} yet.`;
+  if (role === 'friend' && !friendActive(state)) return t`You and ${name} are not speaking.`;
+  if (role === 'interest' && state.stage === 'ex') return t`${name} is your ex now.`;
+  if (role === 'mentor' && (slot.weekend || !inSession(state))) return t`${name} only holds office hours on weekdays during the term.`;
+  if (role === 'roommate' && !inSession(state) && state.housing.kind !== 'apartment') return t`${name} is home for the break.`;
   const busy = BUSY[role];
   const roll = hash(state.seed, state.weeksLived, role, slot.id) / 4294967296;
   if (roll < busy.chance) return `${name} ${busy.reasons[hash(state.seed, state.weeksLived, role, slot.id, 'why') % busy.reasons.length]}.`;
@@ -299,10 +300,10 @@ export function hangoutEffect(state: GameState, role: CastRole): { effect: Effec
 
 export function hangoutLabel(state: GameState, role: CastRole): string {
   const name = firstName(state.cast[role].name);
-  if (role === 'mentor') return `Office hours with ${name}`;
-  if (role === 'network') return `Coffee with ${name}`;
-  if (role === 'interest' && (state.stage === 'dating' || state.stage === 'serious')) return `Date with ${name}`;
-  return `Hang out with ${name}`;
+  if (role === 'mentor') return t`Office hours with ${name}`;
+  if (role === 'network') return t`Coffee with ${name}`;
+  if (role === 'interest' && (state.stage === 'dating' || state.stage === 'serious')) return t`Date with ${name}`;
+  return t`Hang out with ${name}`;
 }
 
 // ---- Plans ------------------------------------------------------------------------------
@@ -314,15 +315,15 @@ export function workSlotsFor(state: GameState): SlotId[] {
 /** Why a planned slot cannot happen as written, or null. */
 export function slotProblem(state: GameState, slot: SlotDef, planned: PlannedSlot, plan?: WeekPlan): string | null {
   const working = state.job && !plan?.quitJob && workSlotsFor(state).includes(slot.id);
-  if (working) return planned.activity === 'work' ? null : 'This is a work shift.';
-  if (planned.activity === 'work') return 'No shift is scheduled here.';
+  if (working) return planned.activity === 'work' ? null : t('This is a work shift.');
+  if (planned.activity === 'work') return t('No shift is scheduled here.');
   const def = ACTIVITIES[planned.activity];
-  if (!def) return 'Unknown activity.';
-  if (planned.activity === 'shift' && plan?.quitJob) return 'You are quitting your job.';
+  if (!def) return t('Unknown activity.');
+  if (planned.activity === 'shift' && plan?.quitJob) return t('You are quitting your job.');
   const blocked = def.blocked?.(state, slot) ?? null;
   if (blocked) return blocked;
   if (planned.activity === 'hangout') {
-    if (!planned.with) return 'Choose someone.';
+    if (!planned.with) return t('Choose someone.');
     return unavailable(state, planned.with, slot);
   }
   return null;
@@ -422,7 +423,7 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
   const plan = normalizePlan(state, input);
 
   if (plan.quitJob && state.job) {
-    lines.push(`You quit your job as ${state.job.title.toLowerCase()}.`);
+    lines.push(t`You quit your job as ${lower(state.job.title)}.`);
     state.job = null;
   }
 
@@ -458,25 +459,25 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
     }]);
     life.lastSeen[role] = state.weeksLived;
     const name = firstName(state.cast[role].name);
-    lines.push(times === 1 ? `Saw ${name}.` : `Saw ${name} ${times} times.`);
+    lines.push(times === 1 ? t`Saw ${name}.` : t`Saw ${name} ${times} times.`);
   }
 
-  if (counts.shift && state.job) lines.push(`Picked up ${counts.shift} extra shift${counts.shift > 1 ? 's' : ''} (+${dollars(state.job.weekly * 0.3 * counts.shift * scale)}).`);
+  if (counts.shift && state.job) lines.push(t`Picked up ${counts.shift} extra shift${counts.shift > 1 ? 's' : ''} (+${dollars(state.job.weekly * 0.3 * counts.shift * scale)}).`);
 
   if (counts.study) {
-    lines.push(turn.inSession ? `Studied ${counts.study} time${counts.study > 1 ? 's' : ''}.` : `Studied ahead ${counts.study} time${counts.study > 1 ? 's' : ''}.`);
+    lines.push(turn.inSession ? t`Studied ${counts.study} time${counts.study > 1 ? 's' : ''}.` : t`Studied ahead ${counts.study} time${counts.study > 1 ? 's' : ''}.`);
   } else if (turn.inSession) {
-    lines.push('You did not open a book. It shows.');
+    lines.push(t('You did not open a book. It shows.'));
   }
-  if (plan.skipClasses && turn.inSession) lines.push('You skipped class this week.');
+  if (plan.skipClasses && turn.inSession) lines.push(t('You skipped class this week.'));
 
   if (counts.project) {
     life.projectProgress += counts.project * scale;
     while (life.projectProgress >= PROJECT_SESSIONS) {
       life.projectProgress -= PROJECT_SESSIONS;
       state.projects += 1;
-      lines.push('You finished a side project. It goes on the résumé.');
-      addMemory(state, 'You finished a side project nobody assigned.', 'warm');
+      lines.push(t('You finished a side project. It goes on the résumé.'));
+      addMemory(state, t('You finished a side project nobody assigned.'), 'warm');
     }
   }
 
@@ -486,10 +487,10 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
       if (life.clubVisits >= CLUB_JOIN_VISITS) {
         const club = rng.pick(CLUB_NAMES);
         state.clubs.push(club);
-        lines.push(`You are officially in ${club}.`);
-        addMemory(state, `You joined ${club} and started showing up.`, 'warm');
+        lines.push(t`You are officially in ${club}.`);
+        addMemory(state, t`You joined ${club} and started showing up.`, 'warm');
       } else {
-        lines.push('You tried out a club.');
+        lines.push(t('You tried out a club.'));
       }
     } else {
       lines.push(`${state.clubs[0]} ×${counts.club}.`);
@@ -500,9 +501,9 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
     if (state.time.year >= 3) {
       const sent = Math.min(counts.career, MAX_APPLICATIONS_PER_WEEK);
       state.applications += sent;
-      lines.push(`Sent ${sent} application${sent > 1 ? 's' : ''}.`);
+      lines.push(t`Sent ${sent} application${sent > 1 ? 's' : ''}.`);
     } else {
-      lines.push('Polished the résumé and met a recruiter.');
+      lines.push(t('Polished the résumé and met a recruiter.'));
     }
   }
 
@@ -514,10 +515,10 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
         state.job = { ...job };
         if (!state.jobsHeld.includes(job.title)) state.jobsHeld.push(job.title);
         life.jobLeads = 0;
-        lines.push(`You got hired: ${job.title} (${dollars(job.weekly)}/week). Shifts start next week.`);
+        lines.push(t`You got hired: ${job.title} (${dollars(job.weekly)}/week). Shifts start next week.`);
       }
     }
-    if (!state.job) lines.push('You looked for work. Nothing yet.');
+    if (!state.job) lines.push(t('You looked for work. Nothing yet.'));
   }
 
   if (counts['call-home'] && state.money < 150) {
@@ -525,7 +526,7 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
     if (rng.chance(0.15 + bg.parentShare * 0.6)) {
       const sent = Math.round(60 + bg.parentShare * 160);
       state.money += sent;
-      lines.push(`Home sent ${dollars(sent)} without being asked twice.`);
+      lines.push(t`Home sent ${dollars(sent)} without being asked twice.`);
     }
   }
 
@@ -547,13 +548,13 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
     const apart = state.weeksLived - last;
     if (apart > DRIFT_AFTER_WEEKS && person.affection > 15) {
       applyRelations(state, [{ who: role, affection: -0.6 * turn.weeks }]);
-      if (apart === DRIFT_AFTER_WEEKS + 1) lines.push(`You have not seen ${firstName(person.name)} in a while.`);
+      if (apart === DRIFT_AFTER_WEEKS + 1) lines.push(t`You have not seen ${firstName(person.name)} in a while.`);
     }
   }
 
   if (state.stats.energy <= 10) {
     applyEffect(state, { stress: 3, health: -2, happiness: -1 });
-    lines.push('You ran the week on fumes.');
+    lines.push(t('You ran the week on fumes.'));
   }
 
   for (const id of queued) if (!state.queue.includes(id)) state.queue.push(id);
@@ -567,9 +568,9 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
 /** A short line for the bottom of the week report: how the term is going. */
 export function termOutlook(state: GameState): string {
   const score = clamp(state.termScore, 0, 100);
-  if (score >= 86) return 'Grades: excellent';
-  if (score >= 76) return 'Grades: solid';
-  if (score >= 64) return 'Grades: okay';
-  if (score >= 52) return 'Grades: slipping';
-  return 'Grades: in danger';
+  if (score >= 86) return t('Grades: excellent');
+  if (score >= 76) return t('Grades: solid');
+  if (score >= 64) return t('Grades: okay');
+  if (score >= 52) return t('Grades: slipping');
+  return t('Grades: in danger');
 }

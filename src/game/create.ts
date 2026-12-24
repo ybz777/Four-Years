@@ -5,6 +5,7 @@ import { makeRng, type Rng } from './rng';
 import { CORE_TRAITS, isCoreTrait, SECONDARY_TRAITS, type CoreTraitId } from './traits';
 import type { BackgroundId, LifeDraft, MajorId, PortraitSpec, PronounId, TraitId } from './types';
 
+import { t } from '../i18n/text';
 /** The four ordinary backgrounds, which custom characters may choose. */
 export const ORDINARY_BACKGROUNDS: BackgroundId[] = ['low', 'lower-middle', 'middle', 'upper-middle'];
 
@@ -67,11 +68,11 @@ export function rollLife(seed = newSeed()): LifeDraft {
  * Why a draft cannot start a game yet, or null when it is complete. Checked before Start Life.
  */
 export function draftProblem(draft: LifeDraft): string | null {
-  if (!draft.name.trim()) return 'Enter a name to start.';
-  if (!MAJORS.some((major) => major.id === draft.majorId)) return 'Choose a major.';
-  if (draft.traitIds.length !== 3 || new Set(draft.traitIds).size !== 3) return 'The character needs three different traits.';
-  if (draft.traitIds.filter((id) => isCoreTrait(id)).length !== 1) return 'Choose one core personality trait.';
-  if (draft.origin === 'custom' && !ORDINARY_BACKGROUNDS.includes(draft.backgroundId)) return 'Choose an economic background.';
+  if (!draft.name.trim()) return t('Enter a name to start.');
+  if (!MAJORS.some((major) => major.id === draft.majorId)) return t('Choose a major.');
+  if (draft.traitIds.length !== 3 || new Set(draft.traitIds).size !== 3) return t('The character needs three different traits.');
+  if (draft.traitIds.filter((id) => isCoreTrait(id)).length !== 1) return t('Choose one core personality trait.');
+  if (draft.origin === 'custom' && !ORDINARY_BACKGROUNDS.includes(draft.backgroundId)) return t('Choose an economic background.');
   return null;
 }
 

@@ -3,6 +3,7 @@ import { clamp } from './rng';
 import { dollars } from './text';
 import type { GameState } from './types';
 
+import { t } from '../i18n/text';
 const TUITION = 27600;
 const FEES = 2140;
 const DORM = 9600;
@@ -28,8 +29,8 @@ export function postAnnualBill(state: GameState): string {
     state.debt += due;
   }
   const owed = due - pocket;
-  return `The fall ledger posts ${dollars(gross)}. Aid covers ${dollars(aid)}. Family covers ${dollars(parent)}. ${
-    owed > 0 ? `${dollars(owed)} learns your name as debt.` : 'You pay the remainder before it can introduce itself.'
+  return t`The fall ledger posts ${dollars(gross)}. Aid covers ${dollars(aid)}. Family covers ${dollars(parent)}. ${
+    owed > 0 ? t`${dollars(owed)} learns your name as debt.` : t('You pay the remainder before it can introduce itself.')
   }`;
 }
 
@@ -62,7 +63,7 @@ export function applyWeeks(state: GameState, weeks: number): string | null {
     state.debt += moved + 35;
     state.money = 0;
     state.stats.stress = clamp(state.stats.stress + 7, 0, 100);
-    note = 'A card declines. The balance moves somewhere that charges interest for the privilege.';
+    note = t('A card declines. The balance moves somewhere that charges interest for the privilege.');
   }
   const pressure = state.money < 120 ? 0.55 : state.money > 4000 ? -0.12 : -0.05;
   state.stats.stress = clamp(state.stats.stress + pressure * weeks, 0, 100);

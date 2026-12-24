@@ -1,6 +1,7 @@
 import { firstName } from './names';
 import type { GameState } from './types';
 
+import { t } from '../i18n/text';
 /** Affection at or below which an active friendship ends automatically. */
 export const AUTO_END_AFFECTION = -40;
 
@@ -36,5 +37,5 @@ export function restoreFriendship(state: GameState): void {
 /** A `disabled` reason for choices that need the friend; null when the friend is available. */
 export function friendUnavailable(state: GameState): string | null {
   if (friendActive(state)) return null;
-  return `You and ${firstName(state.cast.friend.name)} are not speaking anymore.`;
+  return t`You and ${firstName(state.cast.friend.name)} are not speaking anymore.`;
 }

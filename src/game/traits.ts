@@ -1,5 +1,6 @@
 import type { GameState, TraitId } from './types';
 
+import { t } from '../i18n/text';
 export interface TraitDef {
   id: TraitId;
   name: string;
@@ -16,8 +17,8 @@ export interface TraitDef {
 export const TRAITS: TraitDef[] = [
   {
     id: 'night-owl',
-    name: 'Night owl',
-    blurb: 'Your best ideas arrive after the library should have closed.',
+    name: t('Night owl'),
+    blurb: t('Your best ideas arrive after the library should have closed.'),
     stressMul: 1,
     study: 1,
     socialMul: 1,
@@ -28,8 +29,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'people-pleaser',
-    name: 'People pleaser',
-    blurb: 'You say yes, then meet yourself later, tired.',
+    name: t('People pleaser'),
+    blurb: t('You say yes, then meet yourself later, tired.'),
     stressMul: 1.12,
     study: -1,
     socialMul: 1.15,
@@ -40,8 +41,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'ambitious',
-    name: 'Ambitious',
-    blurb: 'You want a life that looks like a plan. Plans keep moving.',
+    name: t('Ambitious'),
+    blurb: t('You want a life that looks like a plan. Plans keep moving.'),
     stressMul: 1.08,
     study: 2,
     socialMul: 1,
@@ -52,8 +53,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'anxious',
-    name: 'Anxious',
-    blurb: 'You prepare for disasters. Some of them happen. Some you invented.',
+    name: t('Anxious'),
+    blurb: t('You prepare for disasters. Some of them happen. Some you invented.'),
     stressMul: 1.28,
     study: 2,
     socialMul: 0.9,
@@ -64,8 +65,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'charming',
-    name: 'Charming',
-    blurb: 'People remember you. You are still not sure for what.',
+    name: t('Charming'),
+    blurb: t('People remember you. You are still not sure for what.'),
     stressMul: 0.95,
     study: 0,
     socialMul: 1.25,
@@ -76,8 +77,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'blunt',
-    name: 'Blunt',
-    blurb: 'You tell the truth a half-second before the room is ready.',
+    name: t('Blunt'),
+    blurb: t('You tell the truth a half-second before the room is ready.'),
     stressMul: 0.92,
     study: 0,
     socialMul: 0.88,
@@ -88,8 +89,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'frugal',
-    name: 'Frugal',
-    blurb: 'You can smell a fee. You still sometimes pay it.',
+    name: t('Frugal'),
+    blurb: t('You can smell a fee. You still sometimes pay it.'),
     stressMul: 1,
     study: 0,
     socialMul: 0.95,
@@ -100,8 +101,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'impulsive',
-    name: 'Impulsive',
-    blurb: 'Some of your best stories start with a terrible idea.',
+    name: t('Impulsive'),
+    blurb: t('Some of your best stories start with a terrible idea.'),
     stressMul: 1,
     study: -1,
     socialMul: 1.05,
@@ -112,8 +113,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'bookish',
-    name: 'Bookish',
-    blurb: 'The library is not an escape. It is a habitat.',
+    name: t('Bookish'),
+    blurb: t('The library is not an escape. It is a habitat.'),
     stressMul: 0.96,
     study: 3,
     socialMul: 0.9,
@@ -124,8 +125,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'resilient',
-    name: 'Resilient',
-    blurb: 'You bend further than people expect, and you notice when you do.',
+    name: t('Resilient'),
+    blurb: t('You bend further than people expect, and you notice when you do.'),
     stressMul: 0.78,
     study: 1,
     socialMul: 1,
@@ -136,8 +137,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'competitive',
-    name: 'Competitive',
-    blurb: 'A curve is a story, and you would like a better part.',
+    name: t('Competitive'),
+    blurb: t('A curve is a story, and you would like a better part.'),
     stressMul: 1.1,
     study: 2,
     socialMul: 0.92,
@@ -148,8 +149,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'lonely',
-    name: 'Easily lonely',
-    blurb: 'A full room can still leave you looking for one person.',
+    name: t('Easily lonely'),
+    blurb: t('A full room can still leave you looking for one person.'),
     stressMul: 1.08,
     study: 0,
     socialMul: 1.05,
@@ -160,8 +161,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'optimistic',
-    name: 'Optimistic',
-    blurb: 'You keep a little daylight even when the week is counterfeit.',
+    name: t('Optimistic'),
+    blurb: t('You keep a little daylight even when the week is counterfeit.'),
     stressMul: 0.9,
     study: 0,
     socialMul: 1.08,
@@ -172,8 +173,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'cynical',
-    name: 'Cynical',
-    blurb: 'You see the brochure and the invoice at the same time.',
+    name: t('Cynical'),
+    blurb: t('You see the brochure and the invoice at the same time.'),
     stressMul: 0.94,
     study: 1,
     socialMul: 0.86,
@@ -184,8 +185,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'caretaker',
-    name: 'Caretaker',
-    blurb: 'You notice who is not okay. It costs you, and it matters.',
+    name: t('Caretaker'),
+    blurb: t('You notice who is not okay. It costs you, and it matters.'),
     stressMul: 1.1,
     study: -1,
     socialMul: 1.12,
@@ -197,8 +198,8 @@ export const TRAITS: TraitDef[] = [
   // Final project: two new core personality traits.
   {
     id: 'introverted',
-    name: 'Introverted',
-    blurb: 'You recharge alone. A loud room costs you more than it costs most people.',
+    name: t('Introverted'),
+    blurb: t('You recharge alone. A loud room costs you more than it costs most people.'),
     stressMul: 1,
     study: 1,
     socialMul: 0.9,
@@ -209,8 +210,8 @@ export const TRAITS: TraitDef[] = [
   },
   {
     id: 'disciplined',
-    name: 'Disciplined',
-    blurb: 'You keep the routine when motivation leaves the building.',
+    name: t('Disciplined'),
+    blurb: t('You keep the routine when motivation leaves the building.'),
     stressMul: 0.95,
     study: 2,
     socialMul: 1,

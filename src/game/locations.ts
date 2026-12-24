@@ -1,22 +1,23 @@
 import type { LocationId, Season, Term, Weather } from './types';
 import type { Rng } from './rng';
 
+import { t } from '../i18n/text';
 export const LOCATION_NAMES: Record<LocationId, string> = {
-  quad: 'The Quad',
-  dorm: 'Dorm room',
-  library: 'Library',
-  lecture: 'Lecture hall',
-  dining: 'Dining hall',
-  store: 'Campus store',
-  apartment: 'Apartment',
-  career: 'Career fair',
-  party: 'A house near campus',
-  street: 'College street',
-  cafe: 'Corner cafe',
-  graduation: 'Graduation lawn',
-  clinic: 'Campus clinic',
-  office: 'Office hours',
-  bus: 'The bus stop',
+  quad: t('The Quad'),
+  dorm: t('Dorm room'),
+  library: t('Library'),
+  lecture: t('Lecture hall'),
+  dining: t('Dining hall'),
+  store: t('Campus store'),
+  apartment: t('Apartment'),
+  career: t('Career fair'),
+  party: t('A house near campus'),
+  street: t('College street'),
+  cafe: t('Corner cafe'),
+  graduation: t('Graduation lawn'),
+  clinic: t('Campus clinic'),
+  office: t('Office hours'),
+  bus: t('The bus stop'),
 };
 
 export function seasonFor(term: Term, week: number): Season {

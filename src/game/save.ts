@@ -2,6 +2,7 @@ import { hasEvent, simSeed } from './engine';
 import { AUTO_END_AFFECTION } from './friendship';
 import type { CastRole, GameState } from './types';
 import { emptyLife } from './week';
+import { remark } from '../i18n/text';
 
 /** The storage key is unchanged from the starting commit so existing saves are found. */
 export const SAVE_KEY = 'four-years-save-v1';
@@ -103,6 +104,7 @@ export function migrate(raw: unknown): { state: GameState; migratedFrom: number 
     state.week = null;
     state.life = emptyLife();
   }
+  remarkLegacyText(state);
   if (state.phase === 'week' && !state.week) {
     return { error: 'week in progress without a schedule' };
   }
@@ -115,6 +117,39 @@ export function migrate(raw: unknown): { state: GameState; migratedFrom: number 
     state.outcome = null;
   }
   return { state, migratedFrom };
+}
+
+/**
+ * Saves written before localization hold plain English. Text that exactly matches a known
+ * argument-free pattern becomes a language-neutral reference: job and club names then compare
+ * equal to newly generated ones, and that text renders in the player's language. Anything else
+ * (sentences with names or numbers in them) stays English. Idempotent.
+ */
+function remarkLegacyText(state: GameState): void {
+  const fix = (text: string | null | undefined) => (typeof text === 'string' ? remark(text) : text);
+  if (state.job) state.job.title = remark(state.job.title);
+  state.jobsHeld = state.jobsHeld.map(remark);
+  state.clubs = state.clubs.map(remark);
+  for (const internship of state.internships) {
+    internship.title = remark(internship.title);
+    internship.org = remark(internship.org);
+  }
+  state.time.label = remark(state.time.label);
+  for (const memory of state.memories) {
+    memory.text = remark(memory.text);
+    memory.yearLabel = remark(memory.yearLabel);
+  }
+  for (const role of ROLES) state.cast[role].memories = state.cast[role].memories.map(remark);
+  state.housing.building = remark(state.housing.building);
+  state.housing.company = fix(state.housing.company) ?? null;
+  state.housing.slogan = fix(state.housing.slogan) ?? null;
+  state.banner = fix(state.banner) ?? null;
+  state.upkeepNote = fix(state.upkeepNote) ?? null;
+  if (state.outcome) {
+    state.outcome.title = remark(state.outcome.title);
+    state.outcome.text = remark(state.outcome.text);
+    state.outcome.deltas = state.outcome.deltas.map(remark);
+  }
 }
 
 function storage(): SaveStorage | null {

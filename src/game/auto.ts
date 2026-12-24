@@ -6,6 +6,7 @@ import type { Rng } from './rng';
 import { isCoreTrait, traitById } from './traits';
 import type { GameState, TraitId } from './types';
 
+import { t } from '../i18n/text';
 /**
  * Auto Simulation: a deterministic, personality-driven decision system (not machine learning,
  * not random). For every available choice it:
@@ -46,10 +47,10 @@ export type Features = Record<Feature, number>;
 type Weights = Partial<Record<Feature, number>>;
 
 const LABELS: Record<Feature, string> = {
-  grades: 'grades', money: 'money', debt: 'avoiding debt', stress: 'lower stress', happiness: 'enjoyment',
-  energy: 'energy', health: 'health', social: 'social life', reputation: 'reputation', skills: 'skills',
-  network: 'networking', career: 'career prospects', relationships: 'relationships', risk: 'safety', thrill: 'excitement',
-  crowd: 'a lively crowd',
+  grades: 'grades', money: 'money', debt: t('avoiding debt'), stress: t('lower stress'), happiness: 'enjoyment',
+  energy: 'energy', health: 'health', social: t('social life'), reputation: 'reputation', skills: 'skills',
+  network: 'networking', career: t('career prospects'), relationships: 'relationships', risk: 'safety', thrill: 'excitement',
+  crowd: t('a lively crowd'),
 };
 
 /** What every student cares about a little. Money and debt are per dollar. */
@@ -287,7 +288,7 @@ function explain(chosen: ScoredChoice, others: ScoredChoice[], weights: Features
     .sort((a, b) => b.value - a.value)
     .slice(0, 2)
     .map((entry) => LABELS[entry.key]);
-  return top.length ? `favors ${top.join(' and ')}` : 'the most balanced option';
+  return top.length ? `favors ${top.join(' and ')}` : t('the most balanced option');
 }
 
 /**

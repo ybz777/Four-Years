@@ -7,7 +7,8 @@ import { startGame } from '../src/game/engine';
 import { clearGame, loadGame, saveGame } from '../src/game/save';
 import { gpaText } from '../src/game/text';
 import type { GameState } from '../src/game/types';
-import { MemoryStorage, playToEnd } from './helpers';
+import { MemoryStorage, plain, playToEnd } from './helpers';
+import { I18nProvider } from '../src/i18n/react';
 
 const FINISHED_SEED = 42;
 const NEW_SEED = 4242;
@@ -30,10 +31,10 @@ describe('Start a New Life after the ending', () => {
     saveGame(finished);
 
     const html = renderToStaticMarkup(
-      createElement(EndingScreen, {
+      createElement(I18nProvider, null, createElement(EndingScreen, {
         ending: finished.ending!,
         onNewLife: () => undefined,
-      }),
+      })),
     );
 
     expect(html).toContain('Start a New Life');
@@ -42,9 +43,9 @@ describe('Start a New Life after the ending', () => {
     const story = html.slice(html.indexOf('card-scroll'), html.indexOf('ending-actions'));
     expect(story).not.toContain('Start a New Life');
     expect(html.indexOf('ending-actions')).toBeLessThan(html.indexOf('Start a New Life'));
-    expect(html).toContain(finished.ending!.headline);
+    expect(html).toContain(plain(finished.ending!.headline));
     expect(html).toContain(`GPA</dt><dd>${gpaText(finished.ending!.gpa)}</dd>`);
-    expect(html).toContain(finished.ending!.major);
+    expect(html).toContain(plain(finished.ending!.major));
 
     const saved = loadGame();
     expect(saved?.seed).toBe(finished.seed);

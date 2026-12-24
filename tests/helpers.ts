@@ -3,6 +3,15 @@ import { rollLife } from '../src/game/create';
 import { candidateEvents, choose, continueGame, currentChoices, startGame } from '../src/game/engine';
 import type { Rng } from '../src/game/rng';
 import type { GameState, TraitId } from '../src/game/types';
+import { en } from '../src/i18n/text';
+
+/** Deep copy with every engine string rendered in English, for comparing against English expectations. */
+export function plain<T>(value: T): T {
+  if (typeof value === 'string') return en(value) as T;
+  if (Array.isArray(value)) return value.map(plain) as T;
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)])) as T;
+  return value;
+}
 
 /** Traits with no core-trait modifiers (and not `bookish`), so scenario numbers stay exact. */
 export const NEUTRAL_TRAITS: TraitId[] = ['night-owl', 'blunt', 'optimistic'];

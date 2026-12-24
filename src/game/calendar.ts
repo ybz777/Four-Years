@@ -1,6 +1,7 @@
 import type { Focus, GameTime, Term } from './types';
 import { yearName } from './text';
 
+import { t } from '../i18n/text';
 export interface BeatTemplate {
   term: Term;
   week: number;
@@ -10,14 +11,14 @@ export interface BeatTemplate {
 }
 
 export const YEAR_TEMPLATE: BeatTemplate[] = [
-  { term: 'fall', week: 1, label: 'Move-in week', focus: 'arrival', span: 1 },
-  { term: 'fall', week: 6, label: 'September', focus: 'life', span: 5 },
-  { term: 'fall', week: 10, label: 'Midterms', focus: 'midterm', span: 4 },
-  { term: 'fall', week: 15, label: 'Finals', focus: 'finals', span: 5 },
-  { term: 'spring', week: 4, label: 'February', focus: 'life', span: 7 },
-  { term: 'spring', week: 9, label: 'March', focus: 'midterm', span: 5 },
-  { term: 'spring', week: 15, label: 'May', focus: 'finals', span: 6 },
-  { term: 'summer', week: 7, label: 'Summer', focus: 'summer', span: 12 },
+  { term: 'fall', week: 1, label: t('Move-in week'), focus: 'arrival', span: 1 },
+  { term: 'fall', week: 6, label: t('September'), focus: 'life', span: 5 },
+  { term: 'fall', week: 10, label: t('Midterms'), focus: 'midterm', span: 4 },
+  { term: 'fall', week: 15, label: t('Finals'), focus: 'finals', span: 5 },
+  { term: 'spring', week: 4, label: t('February'), focus: 'life', span: 7 },
+  { term: 'spring', week: 9, label: t('March'), focus: 'midterm', span: 5 },
+  { term: 'spring', week: 15, label: t('May'), focus: 'finals', span: 6 },
+  { term: 'summer', week: 7, label: t('Summer'), focus: 'summer', span: 12 },
 ];
 
 export interface Beat extends BeatTemplate {
@@ -57,5 +58,5 @@ export function toTime(beat: Beat): GameTime {
 }
 
 export function dateLine(time: GameTime): string {
-  return `${yearName(time.year)} · ${time.label} · Week ${time.week}`;
+  return t`${yearName(time.year)} · ${time.label} · Week ${time.week}`;
 }

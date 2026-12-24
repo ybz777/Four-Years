@@ -4,7 +4,7 @@ import { choose, continueGame, currentChoices, getEvent, startGame } from '../sr
 import type { Outcome } from '../src/game/events/types';
 import { migrate } from '../src/game/save';
 import baselineOutcomes from './fixtures/baseline-outcomes.json';
-import { FATAL_CHOICES, neutralRng, playToEnd } from './helpers';
+import { plain, FATAL_CHOICES, neutralRng, playToEnd } from './helpers';
 
 interface BaselineRecord {
   eventId: string;
@@ -46,7 +46,7 @@ describe('Existing gameplay is preserved', () => {
         if (record.eventId === 'party' && id === 'drink' && state.time.age <= 20 && !state.seen.includes('underage-party-incident')) {
           (expected.queue as string[]).push('underage-party-incident');
         }
-        expect(outcome, `${record.eventId}/${id}`).toEqual(JSON.parse(JSON.stringify(expected)));
+        expect(plain(outcome), `${record.eventId}/${id}`).toEqual(JSON.parse(JSON.stringify(expected)));
         compared += 1;
       }
     }

@@ -15,7 +15,7 @@ import { JOBS } from '../src/game/jobs';
 import { meetsPrerequisites } from '../src/game/prereq';
 import { makeRng } from '../src/game/rng';
 import type { GameState, TraitId } from '../src/game/types';
-import { fixedRng, mustChoose, stateAt } from './helpers';
+import { plain, fixedRng, mustChoose, stateAt } from './helpers';
 
 const SEED = 2024;
 const withTraits = (traits: TraitId[], edit?: (s: GameState) => void) =>
@@ -69,7 +69,7 @@ describe('Planned probability formulas', () => {
       s.currentEventId = 'scholarship';
     });
     const skip = event.choices(state).find((choice) => choice.id === 'skip')!;
-    expect(skip.label).toBe('Do not apply');
+    expect(plain(skip.label)).toBe('Do not apply');
     const text = skip.resolve({ state, rng: makeRng(1) }).text;
     expect(text).not.toMatch(/again|next year|this year/i);
     const after = mustChoose(state, 'skip');

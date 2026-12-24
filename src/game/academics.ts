@@ -5,6 +5,7 @@ import { gpaText, termLabel, yearName } from './text';
 import { hasTrait, traitList } from './traits';
 import type { GameState } from './types';
 
+import { t } from '../i18n/text';
 export function scoreToGpa(score: number): number {
   const g = (clamp(score, 0, 100) / 100) * 4.15 - 0.15;
   return clamp(Math.round(g * 100) / 100, 0, 4);
@@ -40,11 +41,11 @@ export function resolveTerm(state: GameState, rng: Rng): TermStatus {
   state.gpa = Math.round((state.qualityPoints / state.credits) * 100) / 100;
   const label = `${yearName(state.time.year)} ${termLabel(state.time.term)}`;
   state.terms.push({ label, gpa });
-  state.banner = `${label} GPA ${gpaText(gpa)} · Cumulative ${gpaText(state.gpa)}`;
+  state.banner = t`${label} GPA ${gpaText(gpa)} · Cumulative ${gpaText(state.gpa)}`;
   if (gpa >= 3.7) {
-    addMemory(state, `${label} ended at a ${gpaText(gpa)}. You did not announce it. You did sleep.`, 'warm', true);
+    addMemory(state, t`${label} ended at a ${gpaText(gpa)}. You did not announce it. You did sleep.`, 'warm', true);
   } else if (gpa < 2) {
-    addMemory(state, `${label} landed at a ${gpaText(gpa)}. The number sat in the portal like a weather report.`, 'brutal', true);
+    addMemory(state, t`${label} landed at a ${gpaText(gpa)}. The number sat in the portal like a weather report.`, 'brutal', true);
   }
 
   let status: TermStatus = 'ok';

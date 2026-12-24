@@ -16,6 +16,7 @@ import {
   studyEffort,
 } from './week';
 
+import { t } from '../i18n/text';
 /**
  * Auto Simulation for the weekly layer. It fills each free slot in order with the option the
  * character's personality values most, given what the week already holds: study sessions have
@@ -129,7 +130,7 @@ export interface WeekDecision {
 export function autoPlanWeek(state: GameState): WeekDecision {
   const turn = currentTurn(state);
   const plan = blankPlan(state);
-  if (!turn) return { plan, summary: 'Nothing to plan.' };
+  if (!turn) return { plan, summary: t('Nothing to plan.') };
   const personality = personalityOf(state.character.traitIds);
   const base = needsAdjusted(state, personality.weights);
 
@@ -159,7 +160,7 @@ export function autoPlanWeek(state: GameState): WeekDecision {
       const value = score(features, base, projection, option.planned.activity === 'free' ? 0 : repeats);
       if (!best || value > best.value + 1e-9) best = { option, value };
     }
-    const chosen = best?.option ?? { planned: { activity: 'free' as ActivityId }, key: 'free', label: 'Free time' };
+    const chosen = best?.option ?? { planned: { activity: 'free' as ActivityId }, key: 'free', label: t('Free time') };
     plan.slots[slot.id] = chosen.planned;
     const fx = featuresFor(state, chosen, turn, projection);
     projection.energy += fx.energy;
@@ -179,7 +180,7 @@ function summarize(picked: string[], plan: WeekPlan): string {
   const tally = new Map<string, number>();
   for (const label of picked) tally.set(label, (tally.get(label) ?? 0) + 1);
   const parts = [...tally.entries()].sort((a, b) => b[1] - a[1]).map(([label, n]) => (n > 1 ? `${label} ×${n}` : label));
-  if (plan.skipClasses) parts.unshift('skipped class');
-  if (plan.quitJob) parts.unshift('quit the job');
+  if (plan.skipClasses) parts.unshift(t('skipped class'));
+  if (plan.quitJob) parts.unshift(t('quit the job'));
   return parts.join(', ');
 }

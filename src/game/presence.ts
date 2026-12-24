@@ -1,6 +1,7 @@
 import type { GameEvent } from './events/types';
 import type { GameState, PortraitSpec } from './types';
 
+import { t } from '../i18n/text';
 export interface SceneFigure {
   name: string;
   portrait: PortraitSpec;
@@ -45,7 +46,7 @@ export function peoplePresent(state: GameState, event: GameEvent | null): SceneF
   const other: SceneFigure | null = lead
     ? { name: lead.name, portrait: lead.portrait }
     : UNNAMED.has(event.id)
-      ? { name: 'Someone nearby', portrait: strangerPortrait(state.seed, event.id) }
+      ? { name: t('Someone nearby'), portrait: strangerPortrait(state.seed, event.id) }
       : speaker?.portrait
         ? { name: speaker.name, portrait: speaker.portrait }
         : null;

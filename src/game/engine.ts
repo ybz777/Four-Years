@@ -26,6 +26,7 @@ import { traitList } from './traits';
 import type { Archetype, Cast, CastRole, GameState, LifeDraft, LocationId, Person, PortraitSpec, WeekPlan } from './types';
 import { currentTurn, emptyLife, runTurn, turnsFor } from './week';
 
+import { t } from '../i18n/text';
 /** The weekly layer's random stream starts from the seed, apart from the story stream. */
 export function simSeed(seed: number): number {
   return (seed ^ 0x5bd1e995) >>> 0 || 1;
@@ -421,7 +422,7 @@ export function continueGame(state: GameState): GameState {
       next.finale = 'dismissed';
       next.ending = buildEnding(next, rng, { kind: 'dismissed' });
       next.outcome = {
-        title: 'A letter from the registrar',
+        title: t('A letter from the registrar'),
         text: dismissalLetter(),
         deltas: [],
       };
@@ -490,7 +491,7 @@ export function continueGame(state: GameState): GameState {
     next.flags.forcedMajor = true;
     addMemory(
       next,
-      `The registrar assigned you ${picked.name} through a portal you do not remember opening.`,
+      t`The registrar assigned you ${picked.name} through a portal you do not remember opening.`,
       'absurd',
       true,
     );

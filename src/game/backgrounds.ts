@@ -1,5 +1,6 @@
 import type { BackgroundId } from './types';
 
+import { t } from '../i18n/text';
 export interface BackgroundDef {
   id: BackgroundId;
   name: string;
@@ -21,8 +22,8 @@ export interface BackgroundDef {
 export const BACKGROUNDS: BackgroundDef[] = [
   {
     id: 'low',
-    name: 'Low income',
-    blurb: 'Aid helps. It does not introduce itself to your landlord. You will work, and that work will teach you things a classroom will take credit for.',
+    name: t('Low income'),
+    blurb: t('Aid helps. It does not introduce itself to your landlord. You will work, and that work will teach you things a classroom will take credit for.'),
     aid: 0.78,
     parentShare: 0,
     rentHelp: 0,
@@ -38,8 +39,8 @@ export const BACKGROUNDS: BackgroundDef[] = [
   },
   {
     id: 'lower-middle',
-    name: 'Lower middle class',
-    blurb: 'Your family helps when they can, which is a different calendar from the one the bursar uses.',
+    name: t('Lower middle class'),
+    blurb: t('Your family helps when they can, which is a different calendar from the one the bursar uses.'),
     aid: 0.5,
     parentShare: 0.08,
     rentHelp: 0.05,
@@ -55,8 +56,8 @@ export const BACKGROUNDS: BackgroundDef[] = [
   },
   {
     id: 'middle',
-    name: 'Middle class',
-    blurb: 'Enough of a net to feel it catch you, and holes wide enough to fall through while explaining that you are fine.',
+    name: t('Middle class'),
+    blurb: t('Enough of a net to feel it catch you, and holes wide enough to fall through while explaining that you are fine.'),
     aid: 0.36,
     parentShare: 0.3,
     rentHelp: 0.15,
@@ -72,8 +73,8 @@ export const BACKGROUNDS: BackgroundDef[] = [
   },
   {
     id: 'upper-middle',
-    name: 'Upper middle class',
-    blurb: 'Comfort with a ceiling. Unpaid summers get easier. So does the story that you did it all yourself.',
+    name: t('Upper middle class'),
+    blurb: t('Comfort with a ceiling. Unpaid summers get easier. So does the story that you did it all yourself.'),
     aid: 0.1,
     parentShare: 0.55,
     rentHelp: 0.45,
@@ -89,8 +90,8 @@ export const BACKGROUNDS: BackgroundDef[] = [
   },
   {
     id: 'wealthy',
-    name: 'Wealthy',
-    blurb: 'Emergencies have a phone number. Purpose does not. Money will not attend class, sit the interview, or make anyone actually like you.',
+    name: t('Wealthy'),
+    blurb: t('Emergencies have a phone number. Purpose does not. Money will not attend class, sit the interview, or make anyone actually like you.'),
     aid: 0,
     parentShare: 0.9,
     rentHelp: 0.85,
