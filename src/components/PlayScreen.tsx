@@ -228,7 +228,7 @@ export function PlayScreen({
             <span className="chip">{ui('play.gpa', { gpa: state.gpa === null ? gpaText(null) : num(state.gpa, 2) })}</span>
             {state.debt > 0 && <span className="chip">{ui('play.debt', { amount: money(state.debt) })}</span>}
             <button className={`icon-btn${phone ? ' on' : ''}`} onClick={() => setPhone((open) => !open)} aria-pressed={phone}>
-              {ui('play.phone')}
+              {ui('play.phone')}{state.phone.threads.some((th) => th.unread) || state.phone.ringing ? ' •' : ''}
             </button>
             <button className="icon-btn" onClick={() => setJournal(true)}>{ui('play.journal')}</button>
             <button className="icon-btn" onClick={onSettings}>{ui('play.settings')}</button>
@@ -326,7 +326,7 @@ export function PlayScreen({
           )}
         </article>
       </div>
-      {phone && <PhonePanel state={state} onClose={() => setPhone(false)} />}
+      {phone && <PhonePanel state={state} onChange={onChange} onClose={() => setPhone(false)} />}
       {journal && (
         <div className="overlay" onClick={() => setJournal(false)}>
           <aside className="overlay-card" onClick={(event) => event.stopPropagation()}>

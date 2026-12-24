@@ -1,15 +1,18 @@
-import { hasEvent, simSeed } from './engine';
+import { hasEvent, simSeed, worldSeed } from './engine';
 import { AUTO_END_AFFECTION } from './friendship';
 import type { CastRole, GameState } from './types';
 import { emptyLife } from './week';
 import { remark } from '../i18n/text';
+import { emptyPhone } from './npc/phone';
+import { createWorld, syncCast } from './npc/world';
+import { restoreRng } from './rng';
 
 /** The storage key is unchanged from the starting commit so existing saves are found. */
 export const SAVE_KEY = 'four-years-save-v1';
 /** Malformed or unreadable saves are copied here instead of being deleted. */
 export const BACKUP_KEY = 'four-years-save-backup';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 /**
  * Where saves live. The browser build uses `localStorage`; a desktop shell can install a
@@ -78,10 +81,11 @@ function shapeProblem(data: Record<string, unknown>): string | null {
 export function migrate(raw: unknown): { state: GameState; migratedFrom: number | null } | { error: string } {
   if (!isObject(raw)) return { error: 'not an object' };
   const version = raw.version;
-  if (version !== 1 && version !== 2 && version !== SAVE_VERSION) return { error: `unsupported version ${String(version)}` };
+  if (version !== 1 && version !== 2 && version !== 3 && version !== SAVE_VERSION) return { error: `unsupported version ${String(version)}` };
   const problem = shapeProblem(raw);
   if (problem) return { error: problem };
-  if (version === SAVE_VERSION && (!isObject(raw.life) || typeof raw.pace !== 'string')) return { error: 'missing weekly life' };
+  if ((version === 3 || version === SAVE_VERSION) && (!isObject(raw.life) || typeof raw.pace !== 'string')) return { error: 'missing weekly life' };
+  if (version === SAVE_VERSION && (!isObject(raw.world) || !isObject(raw.phone))) return { error: 'missing social world' };
   const state = structuredClone(raw) as unknown as GameState;
   let migratedFrom: number | null = null;
 
@@ -96,13 +100,21 @@ export function migrate(raw: unknown): { state: GameState; migratedFrom: number 
   }
 
   // v1/v2 → v3: earlier lives keep the classic pacing they were started with.
-  if (version !== SAVE_VERSION) {
+  if (version === 1 || version === 2) {
     migratedFrom = migratedFrom ?? (version as number);
-    state.version = SAVE_VERSION;
+    state.version = 3;
     state.pace = 'classic';
     state.simRng = simSeed(state.seed);
     state.week = null;
     state.life = emptyLife();
+  }
+  // → v4: the social world is created from the people already in the save.
+  if (state.version !== SAVE_VERSION || !state.world || !state.phone) {
+    migratedFrom = migratedFrom ?? (version as number);
+    state.version = SAVE_VERSION;
+    createWorld(state, restoreRng(worldSeed(state.seed)));
+    state.phone = emptyPhone();
+    syncCast(state);
   }
   remarkLegacyText(state);
   if (state.phase === 'week' && !state.week) {

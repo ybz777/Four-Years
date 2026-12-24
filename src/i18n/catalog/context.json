@@ -259,6 +259,14 @@
    "picked.name"
   ]
  },
+ "You met {0}. Their number is in your phone.": {
+  "files": [
+   "src/game/engine.ts"
+  ],
+  "args": [
+   "met.name"
+  ]
+ },
  "The lecture continues": {
   "files": [
    "src/game/events/academic.ts"
@@ -9093,6 +9101,1137 @@
   ],
   "args": []
  },
+ "music": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "video games": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "sports": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "films": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "books": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "cooking": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "climbing": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "art": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "debate": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "volunteering": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "startups": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "anime": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "running": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "photography": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "top grades": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "not being broke": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "a real job after graduation": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "knowing everyone": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "finding someone": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "making things": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "grad school": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "a good time": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "in class": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "in the dorm": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "at a club": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "at a party": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "at work": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "through a friend": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "at a career event": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "around campus": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "early on": {
+  "files": [
+   "src/game/npc/generate.ts",
+   "src/game/npc/world.ts"
+  ],
+  "args": []
+ },
+ "a small town upstate": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "the other side of the country": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "a suburb two hours away": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "Harborbend itself": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "another country": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "a city by the coast": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "is on academic probation": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "is quietly homesick": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "works two jobs": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "is thinking about dropping out": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "has a partner back home": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "comes from a lot more money than they let on": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "has a job": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "does not work": {
+  "files": [
+   "src/game/npc/generate.ts"
+  ],
+  "args": []
+ },
+ "heyyy are you free later??": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok so. plans. you in?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "guess who just aced nothing. me. anyway hi": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "you alive": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "status check": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "the library has betrayed me. how are you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hey, just checking in. how’s the week treating you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "thinking about you. hope you’re eating real food.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hi! no agenda, just saying hello.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hey sorry if this is random but are you ok?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hi!! sorry, is now a bad time": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "did I do something? you seem busy. sorry": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Hello. I hope the term is going well.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Good afternoon. Do you have a moment this week?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Hi. A quick question when you have time.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "you free or not": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "need a second opinion": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "are we hanging out this week": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "EMERGENCY. not really. but also yes": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "rate my life choices 1-10": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "i have made a spreadsheet of snacks. thoughts": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "love that. talk soon!": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok yes. see you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "haha fair": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "noted": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "that tracks": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "that means a lot. thank you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "glad you said that.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "anytime, really.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok good. I was worried": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "thank you for answering!!": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sorry again. ok.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Understood. Thank you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Appreciated.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Very well.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "cool": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "works": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "incredible. historic.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I will allow it": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "lol ok boss": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ugh can’t, swamped. rain check??": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "so slammed. miss you tho": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "can’t. buried.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "not this week.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I wish I could. This week is a lot. Soon, ok?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Can’t tonight, I’m sorry.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I can’t, sorry, I really can’t this week": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sorry sorry I’m behind on everything": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Unfortunately I am unavailable this week.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I cannot make that time.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "no": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "can’t": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "my calendar is a crime scene. later!": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "cannot. the chaos demands me": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "coffee sometime this week?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "want to grab coffee?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "study together? I cannot face this alone": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "library later?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "there’s a thing friday. come": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "party tonight, you should come": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "dinner? I’m sick of dining hall food": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "late night food run?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "walk around campus? I need air": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "want to get out for a bit?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Hey, how are you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Want to hang out this week?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Sorry I went quiet.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Saw your post. Nice.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Can’t talk now, later?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "{0} picks up on the first ring and talks for twenty minutes about nothing and everything.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} answers, says little, and somehow that helps.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} asks how you really are, and waits for the answer.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} sounds relieved you called.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is brief and kind, and asks about your plans.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} gets to the point, then asks if you need anything.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} answers mid-laugh and puts you on speaker with someone who is also laughing.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You did not pick up when {0} called.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "Can’t talk, text me?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "You agreed to see {0}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "You turned down {0}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "no worries! another time": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Missed call from {0}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} called and you missed it.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "You left {0} on read.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "yes! I’ll text you a time": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "{0} replied.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} never answered you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} is calling.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} messaged you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} invited you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "You never answered {0}’s invitation.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "You showed up for {0}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} posted about {1}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name",
+   "interestWord(interest)"
+  ]
+ },
+ "{0} is at the library and unhappy about it.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} shared a photo of the quad in bad weather.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} seems to be having a good week.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} posted something vague and a little tired.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} posted a photo with {1}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name",
+   "npcFirst(other)"
+  ]
+ },
+ "{0} complained about a closing shift.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is pretending exams are not real.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "a song on repeat": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a game that ate the evening": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a game they watched": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a movie": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a book": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "something they cooked": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "the climbing gym": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "something they made": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "an argument they won": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a volunteer shift": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a startup idea": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a show": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a run": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a photo": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "their week": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Group chat": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "{0}: {1}": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)",
+   "voiced(npc, OPENERS, rng)"
+  ]
+ },
+ "New message in the group chat.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "You met {0} {1}.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(npc)",
+   "placeText(npc.metAt)"
+  ]
+ },
+ "{0} graduated.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} and {1} have become close.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
+ "{0} and {1} are seeing each other.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
+ "{0} and {1} broke up.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
+ "{0} and {1} are not on speaking terms.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
+ "{0} and {1} made up.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
+ "{0} and {1} got back together.": {
+  "files": [
+   "src/game/npc/world.ts"
+  ],
+  "args": [
+   "npcFirst(a)",
+   "npcFirst(b)"
+  ]
+ },
  "Someone nearby": {
   "files": [
    "src/game/presence.ts"
@@ -10181,6 +11320,20 @@
   ],
   "args": []
  },
+ "They are not around.": {
+  "files": [
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "{0} is busy.": {
+  "files": [
+   "src/game/week.ts"
+  ],
+  "args": [
+   "npc.name.split(' ')[0]"
+  ]
+ },
  "Choose someone.": {
   "files": [
    "src/game/week.ts"
@@ -10200,7 +11353,7 @@
    "src/game/week.ts"
   ],
   "args": [
-   "name"
+   "first | name"
   ]
  },
  "Saw {0} {1} times.": {
@@ -10208,7 +11361,7 @@
    "src/game/week.ts"
   ],
   "args": [
-   "name",
+   "first | name",
    "times"
   ]
  },

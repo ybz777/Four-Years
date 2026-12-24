@@ -1,32 +1,36 @@
-import { CALENDAR } from '../game/calendar';
-import { archetypeLabel, bondWord } from '../game/presentation';
+import { useMemo, useState } from 'react';
+import { majorById } from '../game/majors';
+import { GOAL_LABEL, INTEREST_LABEL } from '../game/npc/generate';
+import {
+  answerCall,
+  callNpc,
+  likePost,
+  markThreadRead,
+  PLAYER_LINES,
+  respondInvite,
+  sendMessage,
+  syncPhoneContacts,
+  unreadCount,
+  type Thread,
+} from '../game/npc/phone';
+import type { Fact, Npc } from '../game/npc/types';
+import { contacts, knownFacts, tiesOf } from '../game/npc/world';
+import { restoreRng } from '../game/rng';
 import { yearName } from '../game/text';
-import type { CastRole, GameState, Person } from '../game/types';
-import type { UiKey } from '../i18n';
+import type { GameState } from '../game/types';
 import { useI18n } from '../i18n/react';
 import { Portrait } from './Portrait';
 
-function roleKey(person: Person, state: GameState): UiKey | null {
-  switch (person.role) {
-    case 'roommate':
-      return 'role.roommate';
-    case 'friend':
-      return 'role.friend';
-    case 'network':
-      return 'role.network';
-    case 'mentor':
-      return 'role.mentor';
-    case 'interest':
-      if (state.stage === 'dating') return 'role.dating';
-      if (state.stage === 'serious') return 'role.partner';
-      if (state.stage === 'ex') return 'role.ex';
-      return 'role.interest';
-    default:
-      return null;
-  }
+type Tab = 'home' | 'messages' | 'contacts' | 'calls' | 'social' | 'calendar' | 'notifications';
+
+function factText(fact: Fact, tr: (s: string) => string): string {
+  if (fact.kind === 'major') return tr(majorById(fact.value as Npc['majorId']).name);
+  if (fact.kind === 'interest') return tr(INTEREST_LABEL[fact.value as keyof typeof INTEREST_LABEL] ?? fact.value);
+  if (fact.kind === 'goal') return tr(GOAL_LABEL[fact.value as keyof typeof GOAL_LABEL] ?? fact.value);
+  if (fact.kind === 'year') return fact.value;
+  return tr(fact.value);
 }
 
-/** Affection from −100 to 100 as a centered bar. */
 function Meter({ value, label }: { value: number; label: string }) {
   const pct = Math.max(-100, Math.min(100, value)) / 2;
   return (
@@ -37,48 +41,232 @@ function Meter({ value, label }: { value: number; label: string }) {
   );
 }
 
-const ORDER: CastRole[] = ['friend', 'roommate', 'interest', 'mentor', 'network'];
-
-export function PhonePanel({ state, onClose }: { state: GameState; onClose: () => void }) {
+export function PhonePanel({ state, onChange, onClose }: { state: GameState; onChange: (state: GameState) => void; onClose: () => void }) {
   const { tr, ui } = useI18n();
-  const contacts = ORDER.map((role) => state.cast[role]).filter((person) => person.known);
-  const beat = typeof state.flags.friendEndedBeat === 'number' ? CALENDAR[state.flags.friendEndedBeat] : undefined;
-  const ended = beat ? ui('phone.yearLabel', { year: tr(yearName(beat.year)), label: tr(beat.label) }) : null;
+  const [tab, setTab] = useState<Tab>(state.phone.ringing ? 'calls' : 'home');
+  const [threadId, setThreadId] = useState<string | null>(null);
+  const [contactId, setContactId] = useState<string | null>(null);
+  const people = useMemo(() => contacts(state), [state]);
+  const unread = unreadCount(state);
+  const notices = state.phone.notices.filter((n) => !n.read).length;
+  const pendingInvites = state.phone.invites.filter((i) => i.status === 'pending').length;
+
+  function act(fn: (next: GameState, rng: ReturnType<typeof restoreRng>) => void) {
+    const next = structuredClone(state);
+    syncPhoneContacts(next);
+    const rng = restoreRng(next.world.rng ?? next.seed);
+    fn(next, rng);
+    next.world.rng = rng.state();
+    onChange(next);
+  }
+
+  const thread = threadId ? state.phone.threads.find((th) => th.id === threadId) : null;
+  const contact = contactId ? state.world.npcs[contactId] : null;
+
+  const apps: { id: Tab; label: string; badge: number }[] = [
+    { id: 'messages', label: ui('phone.messages'), badge: unread },
+    { id: 'contacts', label: ui('phone.contacts'), badge: 0 },
+    { id: 'calls', label: ui('phone.calls'), badge: state.phone.ringing ? 1 : 0 },
+    { id: 'social', label: ui('phone.social'), badge: 0 },
+    { id: 'calendar', label: ui('phone.calendar'), badge: pendingInvites },
+    { id: 'notifications', label: ui('phone.notifications'), badge: notices },
+  ];
+
   return (
     <aside className="phone" aria-label={ui('phone.aria')}>
       <div className="phone-notch" />
       <header className="phone-head">
         <div>
           <p className="phone-time">{ui('phone.yearLabel', { year: tr(yearName(state.time.year)), label: tr(state.time.label) })}</p>
-          <h2>{ui('phone.contacts')}</h2>
+          <h2>{tab === 'home' ? ui('phone.brand') : apps.find((a) => a.id === tab)?.label}</h2>
         </div>
         <button className="phone-close" onClick={onClose} aria-label={ui('phone.close')}>×</button>
       </header>
-      {contacts.length === 0 && <p className="blurb">{ui('phone.noContacts')}</p>}
-      <ul className="contacts">
-        {contacts.map((person) => {
-          const isEnded = person.status === 'ended';
-          const last = person.memories[person.memories.length - 1];
-          const key = roleKey(person, state);
-          return (
-            <li key={person.role} className={`contact${isEnded ? ' ended' : ''}`}>
-              <Portrait spec={person.portrait} size={46} label="" />
-              <div className="contact-body">
-                <div className="contact-top">
-                  <strong>{person.name}</strong>
-                  <span className={`status-pill ${isEnded ? 'ended' : 'active'}`}>{isEnded ? ui('phone.ended') : ui('phone.active')}</span>
-                </div>
-                <p className="contact-role">{key ? ui(key) : tr(archetypeLabel(person.archetype))} · {isEnded ? ui('phone.notSpeaking') : tr(bondWord(person.affection))}</p>
-                <Meter value={person.affection} label={ui('phone.affectionAria', { name: person.name })} />
-                <p className="contact-stats">{ui('phone.affection', { value: Math.round(person.affection) })} · {ui('phone.trust', { value: Math.round(person.trust) })}</p>
-                {isEnded && person.role === 'friend' && ended && <p className="contact-note">{ui('phone.endedWhen', { when: ended })}</p>}
-                {last && <p className="contact-note">“{tr(last)}”</p>}
-              </div>
+
+      {state.phone.ringing && state.world.npcs[state.phone.ringing] && (
+        <div className="phone-ring" role="alert">
+          <strong>{ui('phone.incoming')}</strong>
+          <p>{state.world.npcs[state.phone.ringing]!.name}</p>
+          <div className="row">
+            <button className="primary" onClick={() => act((next, rng) => answerCall(next, rng, 'answer'))}>{ui('phone.answer')}</button>
+            <button className="ghost" onClick={() => act((next, rng) => answerCall(next, rng, 'busy'))}>{ui('phone.busy')}</button>
+            <button className="ghost" onClick={() => act((next, rng) => answerCall(next, rng, 'decline'))}>{ui('phone.decline')}</button>
+          </div>
+        </div>
+      )}
+
+      {tab !== 'home' && !thread && !contact && (
+        <button className="ghost phone-back" onClick={() => setTab('home')}>{ui('phone.home')}</button>
+      )}
+      {(thread || contact) && (
+        <button className="ghost phone-back" onClick={() => { setThreadId(null); setContactId(null); }}>{ui('phone.back')}</button>
+      )}
+
+      {tab === 'home' && !thread && !contact && (
+        <div className="phone-apps">
+          {apps.map((app) => (
+            <button key={app.id} className="phone-app" onClick={() => setTab(app.id)}>
+              <span>{app.label}</span>
+              {app.badge > 0 && <em>{app.badge}</em>}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === 'messages' && !thread && (
+        <ul className="phone-list">
+          {state.phone.threads.length === 0 && <li className="blurb">{ui('phone.noMessages')}</li>}
+          {state.phone.threads.map((th) => (
+            <li key={th.id}>
+              <button className="phone-row" onClick={() => { setThreadId(th.id); act((next) => markThreadRead(next, th.id)); }}>
+                <strong>{threadTitle(state, th)}</strong>
+                <span>{tr(th.messages[th.messages.length - 1]?.text ?? '')}</span>
+                {th.unread > 0 && <em>{th.unread}</em>}
+              </button>
             </li>
-          );
-        })}
-      </ul>
-      <p className="phone-foot">{ui('phone.foot')}</p>
+          ))}
+        </ul>
+      )}
+
+      {thread && (
+        <div className="phone-thread">
+          <div className="phone-log">
+            {thread.messages.map((msg) => (
+              <p key={msg.id} className={`bubble ${msg.from}`}>{tr(msg.text)}</p>
+            ))}
+          </div>
+          {thread.members.length === 1 && (
+            <div className="phone-replies">
+              <p className="help">{ui('phone.typeReply')}</p>
+              {PLAYER_LINES.map((line) => (
+                <button key={line.id} className="ghost" onClick={() => act((next, rng) => sendMessage(next, thread.members[0]!, line.id, rng))}>
+                  {tr(line.text)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {tab === 'contacts' && !contact && (
+        <ul className="contacts">
+          {people.length === 0 && <li className="blurb">{ui('phone.noContacts')}</li>}
+          {people.map((person) => (
+            <li key={person.id}>
+              <button className="phone-row" onClick={() => setContactId(person.id)}>
+                <Portrait spec={person.portrait} size={40} label="" />
+                <span>
+                  <strong>{person.name}</strong>
+                  <small>{ui('phone.affection', { value: Math.round(person.bond.affection) })}</small>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {contact && (
+        <div className="phone-contact">
+          <Portrait spec={contact.portrait} size={72} label="" />
+          <h3>{contact.name}</h3>
+          <p className="blurb">{ui('phone.age', { age: contact.age })}{contact.year ? ` · ${ui('phone.year', { year: contact.year })}` : ''}</p>
+          <Meter value={contact.bond.affection} label={ui('phone.affectionAria', { name: contact.name })} />
+          <p className="contact-stats">{ui('phone.affection', { value: Math.round(contact.bond.affection) })} · {ui('phone.trust', { value: Math.round(contact.bond.trust) })}</p>
+          <p className="section-label">{ui('phone.knownFacts')}</p>
+          {knownFacts(contact).length === 0 && <p className="blurb">{ui('phone.unknown')}</p>}
+          <ul className="fact-list">
+            {knownFacts(contact).map((fact) => <li key={fact.kind}>{factText(fact, tr)}</li>)}
+          </ul>
+          <p className="section-label">{ui('phone.memories')}</p>
+          {contact.memories.length === 0 && <p className="blurb">{ui('phone.unknown')}</p>}
+          {contact.memories.slice(-4).map((memory, i) => <p key={i} className="contact-note">{tr(memory.text)}</p>)}
+          <RelationLine state={state} npc={contact} />
+          <div className="row">
+            <button className="ghost" onClick={() => { const th = state.phone.threads.find((item) => item.members.length === 1 && item.members[0] === contact.id); setTab('messages'); setContactId(null); if (th) setThreadId(th.id); }}>{ui('phone.message')}</button>
+            <button className="primary" onClick={() => act((next, rng) => { callNpc(next, contact.id, rng); })}>{ui('phone.call')}</button>
+          </div>
+          <p className="help">{ui('phone.callCost')}</p>
+        </div>
+      )}
+
+      {tab === 'calls' && (
+        <ul className="phone-list">
+          {state.phone.calls.length === 0 && <li className="blurb">{ui('phone.noCalls')}</li>}
+          {state.phone.calls.map((call) => (
+            <li key={call.id} className="phone-row static">
+              <strong>{state.world.npcs[call.npc]?.name ?? call.npc}</strong>
+              <span>{ui(call.outcome === 'answered' ? (call.outgoing ? 'phone.outgoing' : 'phone.received') : call.outcome === 'missed' ? 'phone.missed' : call.outcome === 'busy' ? 'phone.busy' : call.outcome === 'declined' ? 'phone.decline' : 'phone.noAnswer')}</span>
+              {call.text && <small>{tr(call.text)}</small>}
+              {!call.outgoing && call.outcome !== 'answered' && (
+                <button className="ghost" onClick={() => act((next, rng) => { callNpc(next, call.npc, rng); })}>{ui('phone.callback')}</button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {tab === 'social' && (
+        <ul className="phone-list">
+          {state.phone.feed.length === 0 && <li className="blurb">{ui('phone.noPosts')}</li>}
+          {state.phone.feed.map((post) => (
+            <li key={post.id} className="phone-post">
+              <strong>{state.world.npcs[post.author]?.name ?? ''}</strong>
+              <p>{tr(post.text)}</p>
+              <button className="ghost" disabled={post.liked} onClick={() => act((next) => likePost(next, post.id))}>
+                {ui('phone.like')} · {ui('phone.likes', { count: post.likes })}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {tab === 'calendar' && (
+        <ul className="phone-list">
+          {state.phone.invites.length === 0 && <li className="blurb">{ui('phone.noEvents')}</li>}
+          {state.phone.invites.map((invite) => (
+            <li key={invite.id} className="phone-invite">
+              <strong>{state.world.npcs[invite.npc]?.name}</strong>
+              <p>{tr(invite.what)}</p>
+              <small>{invite.slot}</small>
+              {invite.status === 'pending' ? (
+                <div className="row">
+                  <button className="primary" onClick={() => act((next) => respondInvite(next, invite.id, true))}>{ui('phone.accept')}</button>
+                  <button className="ghost" onClick={() => act((next) => respondInvite(next, invite.id, false))}>{ui('phone.declineInvite')}</button>
+                </div>
+              ) : (
+                <span>{ui(invite.status === 'accepted' ? 'phone.accepted' : invite.status === 'declined' ? 'phone.declined' : 'phone.expired')}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {tab === 'notifications' && (
+        <ul className="phone-list">
+          {state.phone.notices.length === 0 && <li className="blurb">{ui('phone.noNotifications')}</li>}
+          {[...state.phone.notices].reverse().map((notice) => (
+            <li key={notice.id} className={`phone-note${notice.read ? '' : ' unread'}`}>
+              <span>{tr(notice.text)}</span>
+            </li>
+          ))}
+          <li><button className="ghost" onClick={() => act((next) => { for (const n of next.phone.notices) n.read = true; })}>{ui('phone.markRead')}</button></li>
+        </ul>
+      )}
     </aside>
   );
+}
+
+function threadTitle(state: GameState, thread: Thread): string {
+  if (thread.title) return thread.title;
+  return thread.members.map((id) => state.world.npcs[id]?.name ?? id).join(', ');
+}
+
+function RelationLine({ state, npc }: { state: GameState; npc: Npc }) {
+  const { ui } = useI18n();
+  const ties = tiesOf(state, npc.id).filter((tie) => {
+    const otherId = tie.a === npc.id ? tie.b : tie.a;
+    return state.world.npcs[otherId]?.bond.contact;
+  });
+  if (!ties.length) return null;
+  return <p className="help">{ui('phone.mutuals', { count: ties.length })}</p>;
 }

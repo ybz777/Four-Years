@@ -51,6 +51,11 @@ function options(state: GameState, slotIndex: number, plan: WeekPlan): Option[] 
         const planned: PlannedSlot = { activity, with: role };
         if (!slotProblem(state, slot, planned, plan)) out.push({ planned, key: `hangout:${role}`, label: hangoutLabel(state, role) });
       }
+      for (const npc of Object.values(state.world?.npcs ?? {})) {
+        if (!npc.bond.contact || npc.cast || npc.gone) continue;
+        const planned: PlannedSlot = { activity: 'hangout', npc: npc.id };
+        if (!slotProblem(state, slot, planned, plan)) out.push({ planned, key: `hangout:${npc.id}`, label: npc.name });
+      }
       continue;
     }
     const planned: PlannedSlot = { activity };
@@ -71,7 +76,11 @@ interface Projection {
 function featuresFor(state: GameState, option: Option, turn: WeekTurn, projection: Projection): Features {
   const f = Object.fromEntries(FEATURES.map((key) => [key, 0])) as Features;
   const { activity, with: role } = option.planned;
-  const fx: Effect = activity === 'hangout' && role ? hangoutEffect(state, role).effect : { ...ACTIVITIES[activity].effect };
+  const fx: Effect = activity === 'hangout' && role
+    ? hangoutEffect(state, role).effect
+    : activity === 'hangout' && option.planned.npc
+      ? { happiness: 1, stress: -0.8, social: 0.6, energy: -1.5, money: -8 }
+      : { ...ACTIVITIES[activity].effect };
   if (activity === 'shift' && state.job) fx.money = (fx.money ?? 0) + state.job.weekly * 0.3;
   f.money = fx.money ?? 0;
   f.stress = fx.stress ?? 0;
@@ -89,11 +98,15 @@ function featuresFor(state: GameState, option: Option, turn: WeekTurn, projectio
   } else if (activity === 'study') {
     f.skills += 0.5;
   }
-  if (activity === 'hangout' && role) {
-    const { affection, trust } = hangoutEffect(state, role);
-    const times = projection.counts[option.key] ?? 0;
-    const weight = times < 2 ? 1 : 0.5;
-    f.relationships = (affection + 0.5 * trust) * ROLE_WEIGHT[role] * weight;
+  if (activity === 'hangout' && (role || option.planned.npc)) {
+    if (!role) {
+      f.social += 1;
+    } else {
+      const { affection, trust } = hangoutEffect(state, role);
+      const times = projection.counts[option.key] ?? 0;
+      const weight = times < 2 ? 1 : 0.5;
+      f.relationships = (affection + 0.5 * trust) * ROLE_WEIGHT[role] * weight;
+    }
   }
   if (activity === 'career') f.career = state.time.year >= 3 ? 1.5 : 0.6;
   if (activity === 'project') f.career = 4 / PROJECT_SESSIONS;

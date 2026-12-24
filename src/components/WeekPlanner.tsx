@@ -21,10 +21,12 @@ import { useI18n } from '../i18n/react';
 type Ui = (key: UiKey, vars?: UiVars) => string;
 
 function encode(planned: PlannedSlot): string {
+  if (planned.activity === 'hangout' && planned.npc) return `hangout:npc:${planned.npc}`;
   return planned.activity === 'hangout' && planned.with ? `hangout:${planned.with}` : planned.activity;
 }
 
 function decode(value: string): PlannedSlot {
+  if (value.startsWith('hangout:npc:')) return { activity: 'hangout', npc: value.slice('hangout:npc:'.length) };
   const [activity, who] = value.split(':') as [ActivityId, CastRole | undefined];
   return who ? { activity, with: who } : { activity };
 }
@@ -42,6 +44,11 @@ function slotOptions(state: GameState, slot: SlotDef, plan: WeekPlan): Option[] 
       for (const role of hangoutPeople(state)) {
         const planned: PlannedSlot = { activity, with: role };
         out.push({ value: encode(planned), label: hangoutLabel(state, role), problem: slotProblem(state, slot, planned, plan) });
+      }
+      for (const npc of Object.values(state.world.npcs)) {
+        if (!npc.bond.contact || npc.cast || npc.gone) continue;
+        const planned: PlannedSlot = { activity, npc: npc.id };
+        out.push({ value: encode(planned), label: npc.name.split(' ')[0] ?? npc.name, problem: slotProblem(state, slot, planned, plan) });
       }
       continue;
     }
@@ -112,6 +119,14 @@ export function WeekPlanner({
           {ui('planner.status', { outlook: tr(termOutlook(state)), energy: Math.round(state.stats.energy), stress: Math.round(state.stats.stress), mood: Math.round(state.stats.happiness) })}
         </p>
         {state.banner && <p className="banner">{tr(state.banner)}</p>}
+        {state.phone.invites.some((invite) => invite.status === 'accepted') && (
+          <div className="week-report">
+            <strong>{ui('planner.invites')}</strong>
+            {state.phone.invites.filter((invite) => invite.status === 'accepted').map((invite) => (
+              <p key={invite.id}>{ui('planner.with', { name: state.world.npcs[invite.npc]?.name ?? '' })} · {tr(invite.what)}</p>
+            ))}
+          </div>
+        )}
         {autoNote && <p className="auto-chose">{autoNote}</p>}
         {report && (
           <div className="week-report">

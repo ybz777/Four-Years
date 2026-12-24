@@ -25,11 +25,19 @@ import { clamp, makeRng, restoreRng, weightedPick, type Rng } from './rng';
 import { traitList } from './traits';
 import type { Archetype, Cast, CastRole, GameState, LifeDraft, LocationId, Person, PortraitSpec, WeekPlan } from './types';
 import { currentTurn, emptyLife, runTurn, turnsFor } from './week';
+import { emptyPhone, settleInvites, syncPhoneContacts, tickPhone } from './npc/phone';
+import { createWorld, emptyWorld, meetSomeone, simulateWorld, syncCast } from './npc/world';
+import type { MeetPlace } from './npc/types';
 
 import { t } from '../i18n/text';
 /** The weekly layer's random stream starts from the seed, apart from the story stream. */
 export function simSeed(seed: number): number {
   return (seed ^ 0x5bd1e995) >>> 0 || 1;
+}
+
+/** The social world's own stream, so story and weekly draws are unchanged by it. */
+export function worldSeed(seed: number): number {
+  return (seed ^ 0x27d4eb2f) >>> 0 || 1;
 }
 
 const MAP = new Map<string, GameEvent>(EVENTS.map((event) => [event.id, event]));
@@ -100,7 +108,9 @@ function blankState(draft: LifeDraft, rng: Rng): GameState {
   );
   const portrait: PortraitSpec = draft.portrait;
   return {
-    version: 3,
+    version: 4,
+    world: emptyWorld(),
+    phone: emptyPhone(),
     seed: draft.seed,
     rng: rng.state(),
     pace: draft.pace ?? 'classic',
@@ -344,6 +354,7 @@ export function startGame(draft: LifeDraft): GameState {
   };
   const rng = makeRng(safe.seed);
   const state = blankState(safe, rng);
+  createWorld(state, restoreRng(worldSeed(state.seed)));
   applyWeeks(state, state.time.span);
   state.banner = postAnnualBill(state);
   beginTerm(state);
@@ -474,6 +485,8 @@ export function continueGame(state: GameState): GameState {
   }
   // Weekly pace lives these weeks one turn at a time in `liveWeek` instead.
   next.upkeepNote = turns.length ? null : applyWeeks(next, beat.span);
+  // Classic pace: the weeks that just passed still happen to everyone else.
+  if (!turns.length) advanceSocial(next, beat.span, null);
   if (beat.term === 'fall' && beat.week === 1) {
     const bill = postAnnualBill(next);
     next.banner = carriedBanner ? `${carriedBanner} ${bill}` : bill;
@@ -528,6 +541,63 @@ function enterWeek(state: GameState): void {
 }
 
 /**
+ * One social step: the world moves, the phone delivers, and — when the player planned a week —
+ * the week's activities can introduce new people and settle accepted invitations.
+ * Uses the weekly random stream only.
+ */
+function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null): void {
+  if (!state.world || !state.phone) return;
+  const sim = restoreRng(state.world.rng ?? worldSeed(state.seed));
+  const inSession = state.time.term !== 'summer';
+  for (let w = 0; w < weeks; w += 1) {
+    simulateWorld(state, 1, sim, inSession);
+    tickPhone(state, sim, inSession);
+  }
+  if (plan) {
+    const counts: Partial<Record<string, number>> = {};
+    for (const slot of Object.values(plan.slots)) counts[slot.activity] = (counts[slot.activity] ?? 0) + 1;
+    const chances: [string, MeetPlace, number][] = [
+      ['club', 'club', 0.28],
+      ['party', 'party', 0.32],
+      ['explore', 'campus', 0.18],
+      ['shift', 'work', 0.2],
+      ['career', 'career', 0.16],
+      ['job-hunt', 'work', 0.12],
+      ['hangout', 'mutual', 0.2],
+    ];
+    let met: ReturnType<typeof meetSomeone> = null;
+    for (const [activity, place, p] of chances) {
+      const n = counts[activity] ?? 0;
+      // At most one new person a week, however busy the week was.
+      if (n && !met && sim.chance(1 - (1 - p) ** n)) {
+        met = meetSomeone(state, sim, place, true);
+        if (met) {
+          syncPhoneContacts(state);
+          state.phone.notices.push({
+            id: state.phone.next++,
+            week: state.weeksLived,
+            kind: 'system',
+            text: t`You met ${met.name}. Their number is in your phone.`,
+            read: false,
+            important: false,
+            ref: met.id,
+          });
+        }
+      }
+    }
+    const ids = new Set<string>();
+    for (const slot of Object.values(plan.slots)) {
+      if (slot.activity !== 'hangout') continue;
+      if (slot.with && slot.with !== 'friend' && slot.with !== 'roommate' && slot.with !== 'interest' && slot.with !== 'network' && slot.with !== 'mentor') ids.add(`cast:${slot.with}`);
+      if (slot.npc) ids.add(slot.npc);
+    }
+    settleInvites(state, ids);
+  }
+  syncCast(state);
+  state.world.rng = sim.state();
+}
+
+/**
  * Lives the current week with `plan` (manual or Auto alike). After the last week before the
  * beat, the beat's story event is drawn exactly as in classic pace.
  */
@@ -539,6 +609,7 @@ export function liveWeek(state: GameState, plan: WeekPlan): GameState {
   const sim = restoreRng(next.simRng);
   const result = runTurn(next, plan, turn, sim, next.time.focus);
   next.simRng = sim.state();
+  advanceSocial(next, turn.weeks, plan);
   // The bill or GPA banner was shown on the first planner of this stretch.
   next.banner = null;
   next.week!.index += 1;

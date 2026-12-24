@@ -291,6 +291,8 @@ export interface PlannedSlot {
   activity: ActivityId;
   /** The person for `hangout`. */
   with?: CastRole;
+  /** A generated contact (NPC id) for `hangout`, when `with` is absent. */
+  npc?: string;
 }
 
 export interface WeekPlan {
@@ -332,7 +334,7 @@ export interface LifeState {
 }
 
 export interface GameState {
-  version: 3;
+  version: 3 | 4;
   seed: number;
   rng: number;
   pace: Pace;
@@ -390,6 +392,10 @@ export interface GameState {
   outlook: Outlook | null;
   ending: Ending | null;
   death: { reason: string; text: string } | null;
+  /** Living social world. Always present from save version 4 on. */
+  world: import('./npc/types').WorldState;
+  /** The phone. Always present from save version 4 on. */
+  phone: import('./npc/phone').PhoneState;
 }
 
 export interface Effect {

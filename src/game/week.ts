@@ -23,6 +23,7 @@ import type {
 } from './types';
 
 import { lower, t } from '../i18n/text';
+import { changeBond, npcFree, revealFact } from './npc/world';
 /**
  * The weekly life layer (weekly pace). Between story beats the player plans each week in nine
  * free-time slots; classes fill the weekday daytime. `runTurn` is the only code that advances a
@@ -323,6 +324,11 @@ export function slotProblem(state: GameState, slot: SlotDef, planned: PlannedSlo
   const blocked = def.blocked?.(state, slot) ?? null;
   if (blocked) return blocked;
   if (planned.activity === 'hangout') {
+    if (planned.npc) {
+      const npc = state.world?.npcs[planned.npc];
+      if (!npc?.bond.contact || npc.gone) return t('They are not around.');
+      return npcFree(state, npc, slot.id, inSession(state)) ? null : t`${npc.name.split(' ')[0]} is busy.`;
+    }
     if (!planned.with) return t('Choose someone.');
     return unavailable(state, planned.with, slot);
   }
@@ -382,6 +388,10 @@ export function planEffect(state: GameState, plan: WeekPlan, turn: WeekTurn): Ef
       if (planned.with === 'mentor') study += 0.5;
       continue;
     }
+    if (planned.activity === 'hangout' && planned.npc) {
+      addTo(total, { happiness: 1, stress: -0.8, social: 0.6, energy: -1.5, money: -8 }, scale);
+      continue;
+    }
     if (planned.activity === 'study') {
       if (turn.inSession) study += 1;
       else addTo(total, { skills: 0.05 }, scale);
@@ -438,6 +448,23 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
     counts[planned.activity] = (counts[planned.activity] ?? 0) + 1;
     life.totals[planned.activity] = (life.totals[planned.activity] ?? 0) + 1;
     if (planned.activity === 'hangout' && planned.with) seen[planned.with] = (seen[planned.with] ?? 0) + 1;
+    if (planned.activity === 'hangout' && planned.npc && state.world.npcs[planned.npc]) {
+      const times = (seen as Record<string, number>)[`npc:${planned.npc}`] ?? 0;
+      (seen as Record<string, number>)[`npc:${planned.npc}`] = times + 1;
+    }
+  }
+  for (const key of Object.keys(seen)) {
+    if (!key.startsWith('npc:') || !state.world) continue;
+    const npc = state.world.npcs[key.slice(4)];
+    const times = (seen as Record<string, number>)[key] ?? 0;
+    if (!npc) continue;
+    const weight = Math.min(times, 2) + Math.max(0, times - 2) * 0.5;
+    changeBond(state, npc, 1.1 * weight, 0.7 * weight, { cast: false });
+    npc.away = 0;
+    npc.bond.lastContact = state.weeksLived;
+    revealFact(state, npc, rng);
+    const first = npc.name.split(' ')[0] ?? npc.name;
+    lines.push(times === 1 ? t`Saw ${first}.` : t`Saw ${first} ${times} times.`);
   }
 
   applyEffect(state, planEffect(state, plan, turn));
@@ -448,6 +475,7 @@ export function runTurn(state: GameState, input: WeekPlan, turn: WeekTurn, rng: 
   // People: the first two slots with someone in a week count fully, later ones half, and
   // closeness comes slower the closer you already are.
   for (const [role, times] of Object.entries(seen) as [CastRole, number][]) {
+    if (String(role).startsWith('npc:')) continue;
     const { affection, trust } = hangoutEffect(state, role);
     const person = state.cast[role];
     const weight = (Math.min(times, 2) + Math.max(0, times - 2) * 0.5) * scale;

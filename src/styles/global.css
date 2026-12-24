@@ -966,3 +966,19 @@ input[type="text"], select {
 .setting-row.check span { display: flex; flex-direction: column; gap: 2px; }
 .setting-row.check small { color: var(--ink-soft); }
 .setting-row.slider input { flex: 1; min-width: 160px; max-width: 260px; }
+
+.phone-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phone-app { display: flex; justify-content: space-between; align-items: center; text-align: left; border: 1px solid var(--line); background: rgba(255,252,245,0.7); border-radius: 12px; padding: 12px; font: inherit; cursor: pointer; }
+.phone-app em, .phone-row em { font-style: normal; background: #8a3b2a; color: #fff; border-radius: 999px; padding: 0 7px; font-size: calc(12px * var(--text-scale, 1)); }
+.phone-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.phone-row { width: 100%; display: flex; gap: 8px; align-items: center; text-align: left; border: 0; background: transparent; font: inherit; cursor: pointer; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.phone-row span, .phone-row small { display: block; color: var(--ink-soft); }
+.phone-back { margin-bottom: 8px; }
+.bubble { margin: 6px 0; padding: 8px 10px; border-radius: 12px; max-width: 90%; }
+.bubble.npc { background: rgba(255,252,245,0.85); }
+.bubble.player { background: rgba(40, 70, 60, 0.12); margin-left: auto; }
+.phone-replies { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.phone-ring { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.phone-post, .phone-invite, .phone-note { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.phone-note.unread { font-weight: 600; }
+.fact-list { margin: 4px 0 8px; padding-left: 18px; }
