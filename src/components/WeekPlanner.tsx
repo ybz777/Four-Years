@@ -6,6 +6,8 @@ import {
   hangoutLabel,
   hangoutPeople,
   normalizePlan,
+  npcHangoutLabel,
+  placeInvites,
   PLANNABLE,
   planEffect,
   SLOTS,
@@ -48,7 +50,7 @@ function slotOptions(state: GameState, slot: SlotDef, plan: WeekPlan): Option[] 
       for (const npc of Object.values(state.world.npcs)) {
         if (!npc.bond.contact || npc.cast || npc.gone) continue;
         const planned: PlannedSlot = { activity, npc: npc.id };
-        out.push({ value: encode(planned), label: npc.name.split(' ')[0] ?? npc.name, problem: slotProblem(state, slot, planned, plan) });
+        out.push({ value: encode(planned), label: npcHangoutLabel(state, npc.id), problem: slotProblem(state, slot, planned, plan) });
       }
       continue;
     }
@@ -97,7 +99,7 @@ export function WeekPlanner({
   const { tr, ui, money } = useI18n();
   const turn = currentTurn(state);
   const [plan, setPlan] = useState<WeekPlan>(() =>
-    state.life.lastPlan ? normalizePlan(state, state.life.lastPlan) : autoPlanWeek(state).plan,
+    placeInvites(state, state.life.lastPlan ? normalizePlan(state, state.life.lastPlan) : autoPlanWeek(state).plan),
   );
   const effect = useMemo(() => (turn ? planEffect(state, normalizePlan(state, plan), turn) : {}), [state, plan, turn]);
   if (!turn || !state.week) return null;

@@ -9,6 +9,7 @@ import {
   hangoutEffect,
   hangoutLabel,
   hangoutPeople,
+  placeInvites,
   PLANNABLE,
   PROJECT_SESSIONS,
   SLOTS,
@@ -186,7 +187,8 @@ export function autoPlanWeek(state: GameState): WeekDecision {
     projection.counts[countKey] = (projection.counts[countKey] ?? 0) + 1;
     picked.push(chosen.label);
   });
-  return { plan, summary: summarize(picked, plan) };
+  const placed = placeInvites(state, plan);
+  return { plan: placed, summary: summarize(picked, placed) };
 }
 
 function summarize(picked: string[], plan: WeekPlan): string {

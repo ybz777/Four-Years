@@ -39,7 +39,7 @@ export function resolveTerm(state: GameState, rng: Rng): TermStatus {
   state.qualityPoints += gpa * credits;
   state.credits += credits;
   state.gpa = Math.round((state.qualityPoints / state.credits) * 100) / 100;
-  const label = `${yearName(state.time.year)} ${termLabel(state.time.term)}`;
+  const label = t`${yearName(state.time.year)} ${termLabel(state.time.term)}`;
   state.terms.push({ label, gpa });
   state.banner = t`${label} GPA ${gpaText(gpa)} · Cumulative ${gpaText(state.gpa)}`;
   if (gpa >= 3.7) {

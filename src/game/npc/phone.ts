@@ -455,10 +455,8 @@ function expireInvites(state: GameState): void {
         changeBond(state, npc, -1, -0.5);
         remember(state, npc, 'ignored', t`You never answered ${npcFirst(npc)}’s invitation.`);
       }
-    } else if (invite.status === 'accepted' && state.weeksLived - invite.week >= 1) {
-      // Accepted but the week passed without the meeting: resolved by the planner hook.
-      invite.status = 'expired';
     }
+    // Accepted invitations are settled by the week that was just lived, not expired here.
   }
 }
 

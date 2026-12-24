@@ -12,6 +12,7 @@ import { useI18n } from '../i18n/react';
 import { traitById } from '../game/traits';
 import type { GameState, WeekPlan } from '../game/types';
 import { whenLine } from '../game/week';
+import { warningTopics } from '../game/warnings';
 import { autoPlanWeek } from '../game/weekAuto';
 import { AudioControls } from './AudioControls';
 import { EndingScreen } from './EndingScreen';
@@ -56,6 +57,7 @@ export function PlayScreen({
   const [autoNotice, setAutoNotice] = useState<string | null>(null);
   const [lastAuto, setLastAuto] = useState<{ title: string; label: string; reason: string } | null>(null);
   const [autoWeek, setAutoWeek] = useState<string | null>(null);
+  const [noted, setNoted] = useState<string | null>(null);
   /** The last game state Auto Simulation acted on: it never acts twice on the same state. */
   const handled = useRef<GameState | null>(null);
   const personality = useMemo(() => personalityOf(state.character.traitIds).summary, [state.character.traitIds]);
@@ -156,6 +158,11 @@ export function PlayScreen({
     return () => window.clearTimeout(timer);
   }, [auto, fast, state, pending]);
 
+  const warningEvent = state.phase === 'play' && state.currentEventId !== 'dismissal-letter' ? getEvent(state.currentEventId) : null;
+  const topics = warningEvent && settings.contentWarnings && !auto && noted !== `${state.beatIndex}:${warningEvent.id}`
+    ? warningTopics(warningEvent.id, warningEvent.categories)
+    : [];
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.target instanceof HTMLInputElement) return;
@@ -172,7 +179,7 @@ export function PlayScreen({
         setJournal(false);
         return;
       }
-      if (state.phase !== 'play' || journal) return;
+      if (state.phase !== 'play' || journal || topics.length > 0) return;
       const index = Number(event.key) - 1;
       if (index < 0 || index > 8) return;
       const choice = getEvent(state.currentEventId).choices(state)[index];
@@ -304,6 +311,12 @@ export function PlayScreen({
           </div>
           {state.phase === 'outcome' && state.outcome ? (
             <button className="primary card-action" onClick={() => { unlockAudio(); handled.current = state; onChange(continueGame(state)); }}>{ui(continueKey(state))}</button>
+          ) : topics.length > 0 ? (
+            <div className="content-note" role="status">
+              <p className="kicker">{ui('warning.title')}</p>
+              <p>{ui('warning.body', { topics: topics.map((key) => ui(key)).join(', ') })}</p>
+              <button className="primary" onClick={() => setNoted(`${state.beatIndex}:${event?.id ?? ''}`)}>{ui('warning.continue')}</button>
+            </div>
           ) : (
             <div className="choices">
               {choices.map((choice, index) => {

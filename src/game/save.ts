@@ -2,7 +2,8 @@ import { hasEvent, simSeed, worldSeed } from './engine';
 import { AUTO_END_AFFECTION } from './friendship';
 import type { CastRole, GameState } from './types';
 import { emptyLife } from './week';
-import { remark } from '../i18n/text';
+import { remark, t } from '../i18n/text';
+import { termLabel, yearName } from './text';
 import { emptyPhone } from './npc/phone';
 import { createWorld, syncCast } from './npc/world';
 import { restoreRng } from './rng';
@@ -137,6 +138,22 @@ export function migrate(raw: unknown): { state: GameState; migratedFrom: number 
  * equal to newly generated ones, and that text renders in the player's language. Anything else
  * (sentences with names or numbers in them) stays English. Idempotent.
  */
+const TERM_WORD: Record<string, string> = { Fall: 'fall', Spring: 'spring', Summer: 'summer', Winter: 'winter' };
+const YEAR_WORD: Record<string, number> = { Freshman: 1, Sophomore: 2, Junior: 3, Senior: 4 };
+
+/** Old saves stored calendar labels as plain English, including the week number. */
+function remarkDate(text: string): string {
+  const plain = remark(text);
+  if (plain !== text || text.includes('\uE000')) return plain;
+  let match = /^(Fall|Spring|Summer|Winter) · Week (\d+)$/.exec(text);
+  if (match) return t`${termLabel(TERM_WORD[match[1]!]!)} · Week ${Number(match[2])}`;
+  match = /^(Freshman|Sophomore|Junior|Senior) · (Fall|Spring|Summer|Winter) · Week (\d+)$/.exec(text);
+  if (match) return t`${yearName(YEAR_WORD[match[1]!]!)} · ${termLabel(TERM_WORD[match[2]!]!)} · Week ${Number(match[3])}`;
+  match = /^(Freshman|Sophomore|Junior|Senior) (Fall|Spring|Summer|Winter)$/.exec(text);
+  if (match) return `${yearName(YEAR_WORD[match[1]!]!)} ${termLabel(TERM_WORD[match[2]!]!)}`;
+  return text;
+}
+
 function remarkLegacyText(state: GameState): void {
   const fix = (text: string | null | undefined) => (typeof text === 'string' ? remark(text) : text);
   if (state.job) state.job.title = remark(state.job.title);
@@ -146,7 +163,10 @@ function remarkLegacyText(state: GameState): void {
     internship.title = remark(internship.title);
     internship.org = remark(internship.org);
   }
-  state.time.label = remark(state.time.label);
+  state.time.label = remarkDate(state.time.label);
+  if (state.week) for (const turn of state.week.turns) turn.label = remarkDate(turn.label);
+  if (state.life?.report) state.life.report.label = remarkDate(state.life.report.label);
+  for (const term of state.terms ?? []) term.label = remarkDate(term.label);
   for (const memory of state.memories) {
     memory.text = remark(memory.text);
     memory.yearLabel = remark(memory.yearLabel);
@@ -173,16 +193,57 @@ function storage(): SaveStorage | null {
   }
 }
 
+function recoverAutosave(store: SaveStorage, key: string, raw: string): LoadResult | null {
+  let broken = false;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    broken = 'error' in migrate(parsed);
+  } catch {
+    broken = true;
+  }
+  if (!broken) return null;
+  const backupKey = key === SAVE_KEY ? 'four-years-autosave-1' : `four-years-autosave-${key.slice(-1)}`;
+  const backup = store.getItem(backupKey);
+  if (!backup) return null;
+  try {
+    const result = migrate(JSON.parse(backup));
+    if ('error' in result) return null;
+    store.setItem(BACKUP_KEY, raw);
+    store.setItem(key, backup);
+    return { status: 'loaded', state: result.state, migratedFrom: result.migratedFrom };
+  } catch {
+    return null;
+  }
+}
+
+function activeKey(): string {
+  try {
+    const n = Number(storage()?.getItem('four-years-active-slot'));
+    if (n === 2 || n === 3) return `four-years-save-slot-${n}`;
+  } catch {
+    // Fall through to the original key.
+  }
+  return SAVE_KEY;
+}
+
 export function saveGame(state: GameState): void {
-  storage()?.setItem(SAVE_KEY, JSON.stringify(state));
+  const s = storage();
+  if (!s) return;
+  const key = activeKey();
+  const previous = s.getItem(key);
+  if (previous) s.setItem(key === SAVE_KEY ? 'four-years-autosave-1' : `four-years-autosave-${key.slice(-1)}`, previous);
+  s.setItem(key, JSON.stringify(state));
 }
 
 /** Loads, migrates, and validates the saved game. Unreadable saves are backed up, never deleted. */
 export function loadGameResult(): LoadResult {
   const store = storage();
   if (!store) return { status: 'none', state: null };
-  const raw = store.getItem(SAVE_KEY);
+  const key = activeKey();
+  const raw = store.getItem(key);
   if (!raw) return { status: 'none', state: null };
+  const recovered = recoverAutosave(store, key, raw);
+  if (recovered) return recovered;
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
@@ -203,5 +264,5 @@ export function loadGame(): GameState | null {
 }
 
 export function clearGame(): void {
-  storage()?.removeItem(SAVE_KEY);
+  storage()?.removeItem(activeKey());
 }

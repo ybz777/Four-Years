@@ -26,7 +26,7 @@ import { traitList } from './traits';
 import type { Archetype, Cast, CastRole, GameState, LifeDraft, LocationId, Person, PortraitSpec, WeekPlan } from './types';
 import { currentTurn, emptyLife, runTurn, turnsFor } from './week';
 import { emptyPhone, settleInvites, syncPhoneContacts, tickPhone } from './npc/phone';
-import { createWorld, emptyWorld, meetSomeone, simulateWorld, syncCast } from './npc/world';
+import { changeBond, createWorld, emptyWorld, meetSomeone, simulateWorld, syncCast } from './npc/world';
 import type { MeetPlace } from './npc/types';
 
 import { t } from '../i18n/text';
@@ -592,6 +592,15 @@ function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null): 
       if (slot.npc) ids.add(slot.npc);
     }
     settleInvites(state, ids);
+    // Accepted invitations the player did not keep this week are broken promises.
+    for (const invite of state.phone.invites) {
+      if (invite.status !== 'accepted') continue;
+      invite.status = 'expired';
+      const npc = state.world.npcs[invite.npc];
+      if (!npc) continue;
+      npc.bond.slights += 1;
+      changeBond(state, npc, -2, -1);
+    }
   }
   syncCast(state);
   state.world.rng = sim.state();

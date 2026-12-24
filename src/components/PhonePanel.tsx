@@ -17,6 +17,7 @@ import type { Fact, Npc } from '../game/npc/types';
 import { contacts, knownFacts, tiesOf } from '../game/npc/world';
 import { restoreRng } from '../game/rng';
 import { yearName } from '../game/text';
+import { SLOTS } from '../game/week';
 import type { GameState } from '../game/types';
 import { useI18n } from '../i18n/react';
 import { Portrait } from './Portrait';
@@ -119,7 +120,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
           {state.phone.threads.map((th) => (
             <li key={th.id}>
               <button className="phone-row" onClick={() => { setThreadId(th.id); act((next) => markThreadRead(next, th.id)); }}>
-                <strong>{threadTitle(state, th)}</strong>
+                <strong>{threadTitle(state, th, tr)}</strong>
                 <span>{tr(th.messages[th.messages.length - 1]?.text ?? '')}</span>
                 {th.unread > 0 && <em>{th.unread}</em>}
               </button>
@@ -157,7 +158,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
                 <Portrait spec={person.portrait} size={40} label="" />
                 <span>
                   <strong>{person.name}</strong>
-                  <small>{ui('phone.affection', { value: Math.round(person.bond.affection) })}</small>
+                  <small>{person.year ? ui('phone.year', { year: person.year }) : ui('phone.contacts')}</small>
                 </span>
               </button>
             </li>
@@ -227,7 +228,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
             <li key={invite.id} className="phone-invite">
               <strong>{state.world.npcs[invite.npc]?.name}</strong>
               <p>{tr(invite.what)}</p>
-              <small>{invite.slot}</small>
+              <small>{slotWhen(invite.slot, tr, ui)}</small>
               {invite.status === 'pending' ? (
                 <div className="row">
                   <button className="primary" onClick={() => act((next) => respondInvite(next, invite.id, true))}>{ui('phone.accept')}</button>
@@ -256,9 +257,14 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
   );
 }
 
-function threadTitle(state: GameState, thread: Thread): string {
-  if (thread.title) return thread.title;
+function threadTitle(state: GameState, thread: Thread, tr: (text: string) => string): string {
+  if (thread.title) return tr(thread.title);
   return thread.members.map((id) => state.world.npcs[id]?.name ?? id).join(', ');
+}
+
+function slotWhen(slotId: string, tr: (text: string) => string, ui: (key: 'planner.slot', vars: { day: string; part: string }) => string): string {
+  const slot = SLOTS.find((item) => item.id === slotId);
+  return slot ? ui('planner.slot', { day: tr(slot.day), part: tr(slot.part) }) : slotId;
 }
 
 function RelationLine({ state, npc }: { state: GameState; npc: Npc }) {

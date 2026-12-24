@@ -231,7 +231,7 @@ export function currentTurn(state: GameState): WeekTurn | null {
 /** The date to show: the week being planned, or the story beat. */
 export function whenLine(state: GameState): string {
   const turn = currentTurn(state);
-  return turn ? `${yearName(state.time.year)} · ${turn.label}` : dateLine(state.time);
+  return turn ? t`${yearName(state.time.year)} · ${turn.label}` : dateLine(state.time);
 }
 
 export function emptyLife(): LifeState {
@@ -305,6 +305,26 @@ export function hangoutLabel(state: GameState, role: CastRole): string {
   if (role === 'network') return t`Coffee with ${name}`;
   if (role === 'interest' && (state.stage === 'dating' || state.stage === 'serious')) return t`Date with ${name}`;
   return t`Hang out with ${name}`;
+}
+
+export function npcHangoutLabel(state: GameState, npcId: string): string {
+  const name = state.world.npcs[npcId]?.name.split(' ')[0] ?? npcId;
+  return t`Hang out with ${name}`;
+}
+
+/** Puts each accepted invitation into its slot when that slot is still free. */
+export function placeInvites(state: GameState, plan: WeekPlan): WeekPlan {
+  const out: WeekPlan = { ...plan, slots: { ...plan.slots } };
+  for (const invite of state.phone?.invites ?? []) {
+    if (invite.status !== 'accepted') continue;
+    const slot = SLOTS.find((item) => item.id === invite.slot);
+    if (!slot) continue;
+    const current = out.slots[slot.id];
+    if (current && current.activity !== 'free' && current.activity !== 'rest') continue;
+    const planned: PlannedSlot = { activity: 'hangout', npc: invite.npc };
+    if (!slotProblem(state, slot, planned, out)) out.slots[slot.id] = planned;
+  }
+  return out;
 }
 
 // ---- Plans ------------------------------------------------------------------------------

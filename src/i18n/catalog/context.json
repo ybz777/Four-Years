@@ -1,4 +1,13 @@
 {
+ "{0} {1}": {
+  "files": [
+   "src/game/academics.ts"
+  ],
+  "args": [
+   "yearName(state.time.year)",
+   "termLabel(state.time.term)"
+  ]
+ },
  "{0} GPA {1} · Cumulative {2}": {
   "files": [
    "src/game/academics.ts"
@@ -176,12 +185,13 @@
  },
  "{0} · {1} · Week {2}": {
   "files": [
-   "src/game/calendar.ts"
+   "src/game/calendar.ts",
+   "src/game/save.ts"
   ],
   "args": [
-   "yearName(time.year)",
-   "time.label",
-   "time.week"
+   "yearName(time.year) | yearName(YEAR_WORD[match[1]!]!)",
+   "time.label | termLabel(TERM_WORD[match[2]!]!)",
+   "time.week | Number(match[3])"
   ]
  },
  "Enter a name to start.": {
@@ -10542,6 +10552,16 @@
   ],
   "args": []
  },
+ "{0} · Week {1}": {
+  "files": [
+   "src/game/save.ts",
+   "src/game/week.ts"
+  ],
+  "args": [
+   "termLabel(TERM_WORD[match[1]!]!) | termLabel(beat.term)",
+   "Number(match[2]) | week"
+  ]
+ },
  "Freshman": {
   "files": [
    "src/game/text.ts"
@@ -11113,13 +11133,13 @@
   ],
   "args": []
  },
- "{0} · Week {1}": {
+ "{0} · {1}": {
   "files": [
    "src/game/week.ts"
   ],
   "args": [
-   "termLabel(beat.term)",
-   "week"
+   "yearName(state.time.year)",
+   "turn.label"
   ]
  },
  "has a lab until late": {

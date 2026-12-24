@@ -1,4 +1,5 @@
 {
+ "qjugkm2vfq": "{0} {1}",
  "11m5q8uwaiq": "{0} GPA {1} · Cumulative {2}",
  "2a0lgnw1nhs": "{0} ended at a {1}. You did not announce it. You did sleep.",
  "1ssg5025om0": "{0} landed at a {1}. The number sat in the portal like a weather report.",
@@ -1643,6 +1644,7 @@
  "1jtqt5m879v": "You stop working",
  "1v1ps1ik370": "You are seeing someone",
  "98gshx0pvj": "A relationship ends",
+ "uswiv6l2po": "{0} · Week {1}",
  "8s03uera7q": "Freshman",
  "249lu4q2jcd": "Sophomore",
  "238rzm05mkz": "Junior",
@@ -1738,7 +1740,7 @@
  "1p5cjdcv6f4": "Late summer",
  "27n7hv6sbzv": "Winter break",
  "23dyt3ht055": "Break",
- "uswiv6l2po": "{0} · Week {1}",
+ "2dgj52ef9eu": "{0} · {1}",
  "dl4obo3k19": "has a lab until late",
  "1dqsqcaz0qd": "is at practice",
  "1lcni4bca2f": "is out with other friends",
