@@ -1743,7 +1743,7 @@
  "{0} ended the enrollment. The week after still arrived.": "{0}终止了你的学籍。下一周照样来了。",
  "{0} gets to the point, then asks if you need anything.": "{0}直奔主题，然后问你需不需要帮忙。",
  "{0} graduated.": "{0}毕业了。",
- "{0} has a {1}{2} in {3}.": "{0}给了你{3}{2}项目的录取{1, select, funded {，而且有全额资助} other {}}。",
+ "{0} has a {1}{2} in {3}.": "{0}给了你{3}的{2}项目录取{1, select, {} other {，而且有全额资助}}。",
  "{0} has noticed that you have stopped finishing sentences. Tonight {1} shows up with takeout, sits down, and announces that the two of you are doing nothing for an hour.\n\n\"You look like you're carrying a piano,\" {2} says.": "{0}注意到你说话越来越说不完整了。今晚，{1, select, she {她} he {他} other {{0}}}拎着外卖出现，往那儿一坐，宣布你们俩接下来一小时什么都不干。\n\n“你看起来像背着一架钢琴。”{2, select, she {她} he {他} other {{0}}}说。",
  "{0} has noticed that you keep \"not being hungry\" at dinner. Tonight {1} slides a tray across the table and a folded envelope with it.\n\n\"Rent money is a stupid thing to be proud about,\" {2} says. \"Pay me back whenever.\"": "{0}注意到你晚饭时总是“不饿”。今晚，{1, select, she {她} he {他} other {{0}}}把一盘饭推到你面前，旁边还压着一个折好的信封。\n\n“为了房租死要面子，太傻了，”{2, select, she {她} he {他} other {{0}}}说，“什么时候有钱什么时候还。”",
  "{0} has posted a photo of a lanyard. \"Humbled and excited to share that I will be joining a team this summer as a Something Associate (incoming)!\"\n\nSixty people are proud. You are holding a sandwich you cannot afford and a feeling you do not want to name.": "{0}发了一张工牌挂绳的照片：“非常荣幸也非常激动地宣布，今年夏天我将以某某专员（准）的身份加入一个团队！”\n\n六十个人为之骄傲。你手里拿着一个你买不起的三明治，心里揣着一种你不想说出名字的情绪。",

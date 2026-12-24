@@ -1743,7 +1743,7 @@
  "{0} ended the enrollment. The week after still arrived.": "{0}は在籍を打ち切った。それでも、次の週はやってきた。",
  "{0} gets to the point, then asks if you need anything.": "{0}は用件を済ませると、何か必要かと聞いてくる。",
  "{0} graduated.": "{0}が卒業した。",
- "{0} has a {1}{2} in {3}.": "{0}から、{3}の{2}課程への合格通知が届いている{1, select, never {{1}} other {}}。",
+ "{0} has a {1}{2} in {3}.": "{0}から、{3}の{2}課程への合格通知が届いている{1, select, {} other {（奨学金あり）}}。",
  "{0} has noticed that you have stopped finishing sentences. Tonight {1} shows up with takeout, sits down, and announces that the two of you are doing nothing for an hour.\n\n\"You look like you're carrying a piano,\" {2} says.": "話の途中で言葉が途切れるようになったことに、{0}は気づいていた。今夜、{1, select, she {彼女} he {彼} other {その人}}はテイクアウトを持って現れ、腰を下ろし、これから一時間ふたりで何もしないと宣言する。\n\n「ピアノでも背負ってるみたいな顔してるよ」と{2, select, she {彼女} he {彼} other {その人}}は言う。",
  "{0} has noticed that you keep \"not being hungry\" at dinner. Tonight {1} slides a tray across the table and a folded envelope with it.\n\n\"Rent money is a stupid thing to be proud about,\" {2} says. \"Pay me back whenever.\"": "夕食のたびに「お腹すいてない」と言い続けていることに、{0}は気づいていた。今夜、{1, select, she {彼女} he {彼} other {その人}}はトレーと一緒に、折りたたんだ封筒をテーブル越しに滑らせてくる。\n\n「家賃のことで意地張るとか、バカみたいだよ」と{2, select, she {彼女} he {彼} other {その人}}は言う。「返すのはいつでもいいから」",
  "{0} has posted a photo of a lanyard. \"Humbled and excited to share that I will be joining a team this summer as a Something Associate (incoming)!\"\n\nSixty people are proud. You are holding a sandwich you cannot afford and a feeling you do not want to name.": "{0}が社員証ストラップの写真を投稿している。「この夏、〇〇アソシエイト（内定）としてチームに加わることになりました！身の引き締まる思いと、ワクワクでいっぱいです！」\n\n60人が誇らしく思っている。こちらが手にしているのは、身の丈に合わないサンドイッチと、名前をつけたくない感情だ。",
