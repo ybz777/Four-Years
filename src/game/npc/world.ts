@@ -1,5 +1,6 @@
 import { clamp, type Rng } from '../rng';
 import type { GameState, SlotId } from '../types';
+import { institutionOf } from '../world';
 import { en, t } from '../../i18n/text';
 import { castNpc, generateNpc, INTEREST_LABEL, MAX_CONTACTS, MAX_NPCS, npcFirst } from './generate';
 import type { MeetPlace, Npc, NpcMemory, Tie, TieKind, WorldState } from './types';
@@ -32,6 +33,7 @@ export function createWorld(state: GameState, rng: Rng): WorldState {
   for (const npc of circle.slice(0, 2)) addTie(state, friend.id, npc.id, 'friend', rng.int(40, 70));
   addTie(state, roommate.id, circle[2]!.id, 'friend', rng.int(30, 60));
   addTie(state, circle[0]!.id, circle[1]!.id, rng.chance(0.3) ? 'rival' : 'friend', rng.int(20, 60));
+  for (let i = 0; i < institutionOf(state).population; i += 1) addNpc(state, rng, 'campus', usedNames, usedLooks);
   state.world.rng = rng.state();
   return state.world;
 }

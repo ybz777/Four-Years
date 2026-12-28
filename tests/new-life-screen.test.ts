@@ -5,6 +5,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
 import { rollLife } from '../src/game/create';
 import { startGame } from '../src/game/engine';
+import { graduationOf } from '../src/game/graduation';
 import { loadGame, SAVE_KEY, saveGame } from '../src/game/save';
 import type { GameState } from '../src/game/types';
 import { MemoryStorage, plain, playToEnd } from './helpers';
@@ -12,9 +13,11 @@ import { I18nProvider } from '../src/i18n/react';
 
 vi.mock('../src/audio/cues', () => ({
   unlockAudio: () => undefined,
-  moodFor: () => 'calm',
+  useAppAudio: () => undefined,
+  useGameAudio: () => undefined,
+  useOverlayAudio: () => undefined,
   playChoice: () => undefined,
-  setMood: () => undefined,
+  playSfx: () => undefined,
   getAudioSettings: () => ({ volume: 0, muted: true }),
   setAudioSettings: () => undefined,
   subscribeAudio: () => () => undefined,
@@ -57,10 +60,21 @@ describe('Ending screen Start a New Life button', () => {
       continueButton?.click();
     });
 
+    const graduation = graduationOf(finished)!;
+    if (graduation.graduated) {
+      await act(async () => {
+        buttonNamed('Receive your diploma')?.click();
+      });
+      expect(document.querySelector('.diploma-reveal')?.textContent).toContain(finished.character.name);
+    }
+    await act(async () => {
+      buttonNamed('See your four years')?.click();
+    });
+
     const start = buttonNamed('Start a New Life');
     expect(start).toBeTruthy();
     expect(buttonNamed('Live another life')).toBeUndefined();
-    expect(document.querySelectorAll('.ending-actions button')).toHaveLength(1);
+    expect(document.querySelectorAll('.ending-actions button')).toHaveLength(graduation.graduated ? 2 : 1);
     const card = start?.closest('.card');
     const story = card?.querySelector('.card-scroll');
     expect(card).toBeTruthy();

@@ -10,8 +10,9 @@ export type Phase = 'play' | 'outcome' | 'ending' | 'dead' | 'week';
 /**
  * `weekly`: the weeks between story beats are planned slot by slot.
  * `classic`: the original pacing; weeks pass in one jump between events.
+ * `life`: the weeks between story beats are lived through daily-life choices.
  */
-export type Pace = 'weekly' | 'classic';
+export type Pace = 'weekly' | 'classic' | 'life';
 
 export type Stage = 'none' | 'talking' | 'dating' | 'serious' | 'ex';
 
@@ -266,6 +267,8 @@ export interface OutcomeView {
   title: string;
   text: string;
   deltas: string[];
+  /** What else happened in the background of the week (life pace). */
+  notes?: string[];
 }
 
 export type SlotId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat-day' | 'sat-night' | 'sun-day' | 'sun-night';
@@ -396,6 +399,10 @@ export interface GameState {
   world: import('./npc/types').WorldState;
   /** The phone. Always present from save version 4 on. */
   phone: import('./npc/phone').PhoneState;
+  /** Daily-life loop. Present only on the `life` pace. */
+  daily?: import('./daily/state').DailyState;
+  /** Institution id; absent means Calder University. */
+  institution?: string;
 }
 
 export interface Effect {

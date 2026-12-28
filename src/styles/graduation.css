@@ -1,0 +1,200 @@
+.grad-stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 84px;
+}
+
+.grad-card {
+  width: min(640px, 100%);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: grad-rise 0.8s ease-out both;
+}
+.grad-card.celebrate { border-top: 4px solid var(--gold); }
+.grad-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 560;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1;
+  margin: 10px 0 6px;
+}
+.grad-name { margin: 0 0 16px; font-size: calc(18px * var(--text-scale, 1)); color: var(--ink-soft); letter-spacing: 0.04em; }
+.grad-story p {
+  font-family: var(--font-display);
+  font-size: calc(19px * var(--text-scale, 1));
+  line-height: 1.45;
+  margin: 0 0 10px;
+  animation: grad-rise 0.7s ease-out both;
+}
+.grad-facts { text-align: left; }
+.grad-facts dd { font-size: calc(17px * var(--text-scale, 1)); }
+.grad-card .primary { width: 100%; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 3s ease-in forwards;
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0.8; transform: translateY(105vh) rotate(540deg); }
+}
+@keyframes grad-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.diploma-reveal {
+  width: min(900px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: diploma-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes diploma-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.diploma {
+  container-type: inline-size;
+  width: 100%;
+  color: #2a2118;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(160, 120, 60, 0.18), transparent 60%),
+    linear-gradient(135deg, #f7efdc, #efe2c4 60%, #f5ead2);
+  padding: 2.2%;
+  box-shadow: 0 30px 80px rgba(10, 6, 3, 0.55), inset 0 0 60px rgba(140, 100, 40, 0.18);
+  font-family: var(--font-display);
+}
+.diploma-frame {
+  position: relative;
+  border: 3px double var(--ink-u);
+  outline: 1px solid var(--seal);
+  outline-offset: -9px;
+  padding: 4.5cqw 7cqw 3.5cqw;
+  text-align: center;
+}
+.diploma-frame::before,
+.diploma-frame::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--seal);
+}
+.diploma-frame::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.diploma-frame::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+.diploma p { margin: 0; }
+.diploma-uni {
+  color: var(--ink-u);
+  font-size: clamp(22px, 5.4cqw, 48px);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.diploma-place {
+  margin-top: 0.6cqw !important;
+  font-family: var(--font-body);
+  font-size: clamp(9px, 1.3cqw, 12px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--seal);
+}
+.diploma-line {
+  margin: 1.8cqw auto 0 !important;
+  max-width: 46em;
+  font-style: italic;
+  font-size: clamp(11px, 1.8cqw, 16px);
+  line-height: 1.4;
+}
+.diploma-line.small { font-size: clamp(10px, 1.5cqw, 13px); color: #4a3c2e; }
+.diploma-name {
+  margin: 1.2cqw auto 0 !important;
+  display: inline-block;
+  padding: 0 3cqw 0.6cqw;
+  border-bottom: 1px solid var(--seal);
+  font-size: clamp(26px, 6cqw, 54px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.diploma-name.long { font-size: clamp(20px, 4.2cqw, 38px); }
+.diploma-degree {
+  margin-top: 0.8cqw !important;
+  color: var(--ink-u);
+  font-size: clamp(18px, 3.6cqw, 32px);
+  font-weight: 600;
+}
+.diploma-major { margin-top: 0.4cqw !important; font-size: clamp(13px, 2.3cqw, 20px); }
+.diploma-honors {
+  margin: 1.2cqw auto 0 !important;
+  display: inline-block;
+  padding: 0.3em 1.2em;
+  border-top: 1px solid var(--seal);
+  border-bottom: 1px solid var(--seal);
+  color: #7a5a1c;
+  font-size: clamp(12px, 2cqw, 18px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.diploma-date { margin-top: 1.2cqw !important; font-size: clamp(10px, 1.5cqw, 13px); color: #4a3c2e; }
+.diploma-foot {
+  margin-top: 2.4cqw;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 3cqw;
+}
+.diploma-sign { display: flex; flex-direction: column; font-family: var(--font-body); font-size: clamp(9px, 1.2cqw, 11px); letter-spacing: 0.12em; text-transform: uppercase; }
+.signature {
+  font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
+  font-size: clamp(13px, 2.4cqw, 22px);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #1d2a44;
+  border-bottom: 1px solid #6b5a45;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+  transform: rotate(-2deg);
+}
+.signature.alt { transform: rotate(1deg); }
+.diploma-seal { width: clamp(64px, 13cqw, 118px); height: auto; filter: drop-shadow(0 2px 3px rgba(60, 40, 10, 0.35)); }
+
+.grad-summary { margin: 14px 0; display: grid; gap: 8px; }
+.grad-summary div { border-top: 1px solid var(--line); padding-top: 6px; }
+.grad-summary dt { font-size: calc(11px * var(--text-scale, 1)); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.grad-summary dd { margin: 2px 0 0; font-family: var(--font-display); font-size: calc(17px * var(--text-scale, 1)); }
+.grad-summary ul { margin: 0; padding-left: 18px; }
+
+@media (max-width: 600px) {
+  .grad-card { padding: 22px 18px; }
+  .diploma-frame { padding: 22px 14px 16px; }
+  .diploma-frame::before, .diploma-frame::after { display: none; }
+  .diploma-line { margin-top: 8px !important; }
+  .diploma-foot { margin-top: 14px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .grad-card, .grad-story p, .diploma-reveal { animation: none; }
+}
+.reduce-motion .confetti { display: none; }
+.reduce-motion .grad-card, .reduce-motion .grad-story p, .reduce-motion .diploma-reveal { animation: none; }
