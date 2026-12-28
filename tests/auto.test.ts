@@ -215,27 +215,32 @@ describe('Auto Simulation — whole runs', () => {
 });
 
 describe('Balance check (approved proposal)', () => {
-  it('across 300 runs per background, wealthy employment exceeds middle class by at most 15 points', () => {
+  // Long synchronous runs otherwise starve the test runner's worker messages.
+  const breathe = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+  it('across 300 runs per background, wealthy employment exceeds middle class by at most 15 points', async () => {
     // Measured with the frozen reference policy (tests/reference-policy.ts) so that improving the
     // Auto Simulation engine does not move the balance target. The live engine's gap is logged.
-    const rate = (backgroundId: BackgroundId, policy: (s: GameState) => string | null) => {
+    const rate = async (backgroundId: BackgroundId, policy: (s: GameState) => string | null) => {
       let employed = 0;
       for (let seed = 1; seed <= 300; seed += 1) {
+        if (seed % 50 === 0) await breathe();
         const draft = rollLife(seed + (backgroundId === 'wealthy' ? 5000 : 0));
         if (autoRun(startGame({ ...draft, backgroundId, origin: 'random' }), policy).end.ending?.kind === 'employed') employed += 1;
       }
       return employed / 300;
     };
-    const wealthy = rate('wealthy', referenceChoice);
-    const middle = rate('middle', referenceChoice);
+    const wealthy = await rate('wealthy', referenceChoice);
+    const middle = await rate('middle', referenceChoice);
     console.log(`reference policy employment: wealthy ${(wealthy * 100).toFixed(1)}%, middle ${(middle * 100).toFixed(1)}%`);
     expect(wealthy - middle).toBeLessThanOrEqual(0.15);
   }, 300000);
 
-  it('reports (does not assert) the live engine’s wealthy gap', () => {
+  it('reports (does not assert) the live engine’s wealthy gap', async () => {
     let w = 0;
     let m = 0;
     for (let seed = 1; seed <= 300; seed += 1) {
+      if (seed % 25 === 0) await breathe();
       const dw = rollLife(seed + 5000);
       const dm = rollLife(seed);
       if (autoRun(startGame({ ...dw, backgroundId: 'wealthy', origin: 'random' })).end.ending?.kind === 'employed') w += 1;
