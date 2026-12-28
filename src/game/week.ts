@@ -197,7 +197,7 @@ export const MOOD_BASELINE = 55;
 /** Applications sent per week of career prep, at most. */
 export const MAX_APPLICATIONS_PER_WEEK = 2;
 
-const CLUB_NAMES = [t('Intramural volleyball'), t('Film society'), t('Climbing club'), t('Student radio'), t('Debate team'), t('Cooking club')];
+export const CLUB_NAMES = [t('Intramural volleyball'), t('Film society'), t('Climbing club'), t('Student radio'), t('Debate team'), t('Cooking club')];
 
 // ---- Calendar ---------------------------------------------------------------------------
 
@@ -230,7 +230,10 @@ export function currentTurn(state: GameState): WeekTurn | null {
 
 /** The date to show: the week being planned, or the story beat. */
 export function whenLine(state: GameState): string {
-  const turn = currentTurn(state);
+  const lived = state.pace === 'life' && state.phase === 'outcome' && state.daily?.scene?.lived !== undefined
+    ? state.week?.turns[state.daily.scene.lived]
+    : undefined;
+  const turn = lived ?? currentTurn(state);
   return turn ? t`${yearName(state.time.year)} · ${turn.label}` : dateLine(state.time);
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { unlockAudio } from './audio/cues';
+import { unlockAudio, useAppAudio, useOverlayAudio } from './audio/cues';
 import { AudioControls } from './components/AudioControls';
 import { CreateScreen } from './components/CreateScreen';
 import { PlayScreen } from './components/PlayScreen';
@@ -8,7 +8,7 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { TitleScreen } from './components/TitleScreen';
 import { Tutorial } from './components/Tutorial';
 import { draftProblem, rollLife } from './game/create';
-import { startGame } from './game/engine';
+import { adoptLifePace, startGame } from './game/engine';
 import { clearGame, loadGameResult, saveGame, type LoadResult } from './game/save';
 import { setActiveSlot, writeSlot, type SlotId } from './game/slots';
 import { getSettings } from './settings';
@@ -17,9 +17,9 @@ import { useI18n, type I18n } from './i18n/react';
 
 type Screen = 'title' | 'create' | 'play' | 'saves';
 
-/** New lives from the menus default to the weekly pace. */
+/** New lives from the menus default to the daily-life pace. */
 function newDraft(): LifeDraft {
-  return { ...rollLife(), pace: 'weekly' };
+  return { ...rollLife(), pace: 'life' };
 }
 
 function noticeFor(result: LoadResult, ui: I18n['ui']): string | null {
@@ -31,12 +31,14 @@ function noticeFor(result: LoadResult, ui: I18n['ui']): string | null {
 export function App() {
   const { ui } = useI18n();
   const [initial] = useState(() => loadGameResult());
-  const [save, setSave] = useState<GameState | null>(initial.state);
+  const [save, setSave] = useState<GameState | null>(() => (initial.state ? adoptLifePace(initial.state) : null));
   const [screen, setScreen] = useState<Screen>('title');
   const [draft, setDraft] = useState<LifeDraft | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tutorial, setTutorial] = useState(false);
   const [pendingSlot, setPendingSlot] = useState<SlotId>(1);
+  useAppAudio(screen === 'play' && Boolean(save));
+  useOverlayAudio(settingsOpen);
 
   function begin() {
     // Start Life: only a complete character starts a real game through the engine.
@@ -87,7 +89,7 @@ export function App() {
           onBack={() => setScreen('title')}
           onLoad={(slot, state) => {
             setActiveSlot(slot);
-            setSave(state);
+            setSave(adoptLifePace(state));
             setScreen('play');
           }}
           onNew={(slot) => {

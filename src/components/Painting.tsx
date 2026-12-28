@@ -1,9 +1,21 @@
 import { useState } from 'react';
 import { LOCATION_NAMES } from '../game/locations';
+import { pickBackdrop, type Backdrop, type BackdropContext } from '../game/scenes';
 import type { LocationId, Season, Weather } from '../game/types';
 
-const OUTDOOR = new Set<LocationId>(['quad', 'graduation', 'street', 'bus']);
-const ALREADY_NIGHT = new Set<LocationId>(['street', 'party']);
+/** Remembers the painting of the previous scene so the next one can differ. */
+const shown = { key: '', current: '', previous: '' };
+
+function choose(c: BackdropContext): Backdrop {
+  const key = `${c.location}:${c.seed}:${c.event ?? ''}:${c.moment ?? ''}`;
+  if (shown.key !== key) {
+    shown.previous = shown.current;
+    shown.key = key;
+  }
+  const b = pickBackdrop(c, shown.previous || undefined);
+  shown.current = b.id;
+  return b;
+}
 
 function Rain() {
   const drops = [];
@@ -41,6 +53,8 @@ export function Painting({
   year,
   slogan,
   image,
+  scene,
+  context,
 }: {
   location: LocationId;
   season: Season;
@@ -49,12 +63,16 @@ export function Painting({
   slogan?: string | null;
   /** Final project: an event-specific painting; falls back to the location painting if it fails to load. */
   image?: string;
+  /** A named moment in the background registry. */
+  scene?: string;
+  context?: BackdropContext;
 }) {
-  const place = `/art/places/${location}.jpg`;
+  const backdrop = choose(context ?? { location, season, weather, moment: scene, seed: year });
+  const place = backdrop.src;
   const [failed, setFailed] = useState<string | null>(null);
   const eventImage = image && failed !== image ? image : null;
-  const outdoor = OUTDOOR.has(location) && !eventImage;
-  const night = weather === 'night' && !ALREADY_NIGHT.has(location) && !eventImage;
+  const outdoor = Boolean(backdrop.outdoor) && !eventImage;
+  const night = weather === 'night' && !backdrop.night && !eventImage;
   const label = LOCATION_NAMES[location];
   return (
     <div

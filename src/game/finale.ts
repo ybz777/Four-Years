@@ -4,7 +4,7 @@ import { friendUnavailable } from './friendship';
 import { majorById } from './majors';
 import { clamp, type Rng } from './rng';
 import { dollars, gpaText, pronouns, yearName } from './text';
-import { UNI } from './world';
+import { institutionOf, UNI } from './world';
 import { ev, say, who } from './events/helpers';
 import type { Choice, GameEvent } from './events/types';
 import type { Ending, EndingKind, EndingPayload, GameState, GradAdmit, Offer, Outlook } from './types';
@@ -39,7 +39,8 @@ export function assess(state: GameState, rng: Rng): Outlook {
   const major = majorById(state.character.majorId);
   const background = backgroundById(state.character.backgroundId);
   const gpa = state.gpa ?? 0;
-  const graduated = !state.flags.dismissed && gpa >= 2 && state.credits >= 105;
+  const rules = institutionOf(state).academics;
+  const graduated = !state.flags.dismissed && gpa >= rules.graduationGpa && state.credits >= rules.graduationCredits;
   let score = gpa * 18;
   score += state.stats.skills * 0.34;
   score += state.stats.network * 0.28;

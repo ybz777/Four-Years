@@ -56,6 +56,8 @@ export interface Outcome {
    * 'restore' reactivates it with affection 10 and trust 0. Only Reconciliation restores.
    */
   friendship?: 'end' | 'restore';
+  /** Life pace: how this choice shapes the week and the people in it. */
+  daily?: import('../daily/state').DailyAction;
 }
 
 export interface Choice {

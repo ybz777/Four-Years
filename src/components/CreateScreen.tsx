@@ -12,6 +12,7 @@ import {
   withPronouns,
 } from '../game/create';
 import { MAJORS } from '../game/majors';
+import { UNI } from '../game/world';
 import { CORE_TRAITS, coreTraitOf, isCoreTrait, traitById } from '../game/traits';
 import type { LifeDraft, MajorId, PronounId } from '../game/types';
 import { useI18n } from '../i18n/react';
@@ -148,7 +149,7 @@ export function CreateScreen({
                 <div className="field">
                   <span>{ui('create.major')}</span>
                   <div className="majors">
-                    {MAJORS.map((item) => (
+                    {MAJORS.filter((item) => UNI.degrees[item.id]).map((item) => (
                       <button key={item.id} className={draft.majorId === item.id ? 'on' : ''} onClick={() => onChange(withMajor(draft, item.id as MajorId))}>
                         {tr(item.name)}
                       </button>
@@ -176,8 +177,8 @@ export function CreateScreen({
             <div className="field">
               <span>{ui('create.pace')}</span>
               <div className="segmented">
-                <button className={draft.pace !== 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'weekly' })}>
-                  {ui('create.paceWeekly')}
+                <button className={draft.pace !== 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'life' })}>
+                  {ui('create.paceLife')}
                 </button>
                 <button className={draft.pace === 'classic' ? 'on' : ''} onClick={() => onChange({ ...draft, pace: 'classic' })}>
                   {ui('create.paceClassic')}
@@ -186,7 +187,7 @@ export function CreateScreen({
               <p className="blurb">
                 {draft.pace === 'classic'
                   ? ui('create.paceClassicBlurb')
-                  : ui('create.paceWeeklyBlurb')}
+                  : ui('create.paceLifeBlurb')}
               </p>
             </div>
           </div>

@@ -4,10 +4,10 @@ import type { UiKey } from '../i18n';
 import { updateSettings } from '../settings';
 
 const STEPS: { title: UiKey; body: UiKey }[] = [
-  { title: 'tutorial.step1.title', body: 'tutorial.step1.body' },
-  { title: 'tutorial.step2.title', body: 'tutorial.step2.body' },
+  { title: 'tutorial.life1.title', body: 'tutorial.life1.body' },
+  { title: 'tutorial.step2.title', body: 'tutorial.life2.body' },
   { title: 'tutorial.step3.title', body: 'tutorial.step3.body' },
-  { title: 'tutorial.step4.title', body: 'tutorial.step4.body' },
+  { title: 'tutorial.step4.title', body: 'tutorial.life4.body' },
   { title: 'tutorial.step5.title', body: 'tutorial.step5.body' },
 ];
 

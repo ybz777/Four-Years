@@ -4,6 +4,7 @@ import type { CastRole, GameState } from './types';
 import { emptyLife } from './week';
 import { remark, t } from '../i18n/text';
 import { termLabel, yearName } from './text';
+import { emptyDaily } from './daily/state';
 import { emptyPhone } from './npc/phone';
 import { createWorld, syncCast } from './npc/world';
 import { restoreRng } from './rng';
@@ -118,6 +119,8 @@ export function migrate(raw: unknown): { state: GameState; migratedFrom: number 
     syncCast(state);
   }
   remarkLegacyText(state);
+  // Chain state is optional. Older lives keep playing and can start chains from here.
+  if (!state.daily) state.daily = emptyDaily(state.seed);
   if (state.phase === 'week' && !state.week) {
     return { error: 'week in progress without a schedule' };
   }

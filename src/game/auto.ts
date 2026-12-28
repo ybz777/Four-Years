@@ -219,6 +219,27 @@ export function featuresOf(state: GameState, choice: Choice, outcome: Outcome, c
     const weight = change.who === 'friend' ? 1 : change.who === 'interest' ? 0.8 : 0.5;
     f.relationships += ((change.affection ?? 0) + 0.5 * (change.trust ?? 0)) * weight;
   }
+  const day = outcome.daily;
+  if (day) {
+    for (const activity of day.focus ?? []) {
+      if (activity === 'study') f.grades += 0.5;
+      if (activity === 'rest') { f.energy += 4; f.stress -= 1; }
+      if (activity === 'party') { f.crowd += 1; f.thrill += 1; f.happiness += 2; }
+      if (activity === 'shift') f.money += (state.job?.weekly ?? 0) * 0.3;
+      if (activity === 'job-hunt') f.money += 60;
+      if (activity === 'career' || activity === 'project') f.career += 0.6;
+      if (activity === 'exercise') f.health += 1;
+    }
+    if (day.skip) f.grades -= 1.5;
+    if (day.quit && state.job) {
+      f.money -= state.job.weekly * 12;
+      f.grades += LOAD_GRADE_COST[state.job.load];
+    }
+    if (day.bond) f.relationships += day.bond.affection + 0.5 * (day.bond.trust ?? 0);
+    if (day.with) f.relationships += 1.5;
+    if (day.meet) f.social += 2;
+    if (day.invite) f.relationships += day.invite.accept ? 2 : -2;
+  }
   if (outcome.friendship === 'end') f.relationships -= 40;
   if (outcome.friendship === 'restore') f.relationships += 25;
 
@@ -303,6 +324,8 @@ export function autoDecide(state: GameState): AutoDecision | null {
   const pool = allowed.length ? allowed : enabled;
   if (!pool.length) return null;
   const weights = needsAdjusted(state, personality.weights);
+  // A crowded party is itself stressful for an introvert, so a stress spike should not send them in.
+  if (state.currentEventId === 'party' && state.character.traitIds.includes('introverted')) weights.crowd -= 6;
   const event = getEvent(state.currentEventId);
   const venue = typeof event.location === 'function' ? event.location(state) : event.location;
   const crowded = CROWDED.has(venue) || event.id === 'club-fair' || event.id === 'future-leaders';

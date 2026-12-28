@@ -4,6 +4,7 @@ import { clamp, type Rng } from './rng';
 import { gpaText, termLabel, yearName } from './text';
 import { hasTrait, traitList } from './traits';
 import type { GameState } from './types';
+import { institutionOf } from './world';
 
 import { t } from '../i18n/text';
 export function scoreToGpa(score: number): number {
@@ -22,7 +23,7 @@ export function beginTerm(state: GameState): void {
   if (state.job?.load === 'heavy') score -= 4;
   if (state.job?.load === 'medium') score -= 2;
   if (hasTrait(state, 'night-owl') && state.stats.energy < 30) score -= 2;
-  state.termScore = clamp(score, 35, 96);
+  state.termScore = clamp(score + institutionOf(state).academics.difficulty, 35, 96);
 }
 
 export type TermStatus = 'ok' | 'probation' | 'dismissed';
@@ -35,7 +36,7 @@ export function resolveTerm(state: GameState, rng: Rng): TermStatus {
   if (state.stats.stress > 82) score -= 4;
   if (state.stats.energy < 20) score -= 3;
   const gpa = scoreToGpa(score);
-  const credits = 15;
+  const credits = institutionOf(state).academics.creditsPerTerm;
   state.qualityPoints += gpa * credits;
   state.credits += credits;
   state.gpa = Math.round((state.qualityPoints / state.credits) * 100) / 100;

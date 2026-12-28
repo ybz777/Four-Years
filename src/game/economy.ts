@@ -2,22 +2,19 @@ import { backgroundById } from './backgrounds';
 import { clamp } from './rng';
 import { dollars } from './text';
 import type { GameState } from './types';
+import { institutionOf } from './world';
 
 import { t } from '../i18n/text';
-const TUITION = 27600;
-const FEES = 2140;
-const DORM = 9600;
-const MEAL = 5400;
-
 export function postAnnualBill(state: GameState): string {
   const background = backgroundById(state.character.backgroundId);
+  const costs = institutionOf(state).costs;
   if (state.time.year > 1) {
     const interest = Math.round(state.debt * 0.055);
     state.debt += interest;
   }
-  const housing = state.housing.kind === 'dorm' ? DORM + MEAL : 0;
-  const gross = TUITION + FEES + housing;
-  const aid = Math.round(gross * background.aid);
+  const housing = state.housing.kind === 'dorm' ? costs.dorm + costs.meal : 0;
+  const gross = costs.tuition + costs.fees + housing;
+  const aid = Math.round(gross * background.aid * costs.aidScale);
   const afterAid = gross - aid;
   const parent = Math.round(afterAid * background.parentShare);
   const due = afterAid - parent;

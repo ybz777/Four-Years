@@ -28,6 +28,12 @@ import { currentTurn, emptyLife, runTurn, turnsFor } from './week';
 import { emptyPhone, settleInvites, syncPhoneContacts, tickPhone } from './npc/phone';
 import { changeBond, createWorld, emptyWorld, meetSomeone, simulateWorld, syncCast } from './npc/world';
 import type { MeetPlace } from './npc/types';
+import { DAILY_EVENTS, isDailyEvent } from './daily/events';
+import { academicDrift, applyDaily, backgroundPlan, choiceImpact, describeLifeDeltas, enterDaily, enterFollowUp, enterStoryChain, seenIn, weekNotes } from './daily/loop';
+import { daily, emptyDaily } from './daily/state';
+import { isChainEvent, stepChains } from './daily/chains';
+import { triggerFor } from './daily/triggers';
+import { institutionOf, offersEvent } from './world';
 
 import { t } from '../i18n/text';
 /** The weekly layer's random stream starts from the seed, apart from the story stream. */
@@ -44,6 +50,7 @@ const MAP = new Map<string, GameEvent>(EVENTS.map((event) => [event.id, event]))
 MAP.set(ceremonyEvent.id, ceremonyEvent);
 MAP.set(crossroadsEvent.id, crossroadsEvent);
 MAP.set(fallbackEvent.id, fallbackEvent);
+for (const event of DAILY_EVENTS) MAP.set(event.id, event);
 
 export function getEvent(id: string): GameEvent {
   const event = MAP.get(id);
@@ -193,12 +200,33 @@ function eligible(event: GameEvent, state: GameState, respectRecent: boolean): b
   if (event.weight <= 0) return false;
   if (event.once && state.seen.includes(event.id)) return false;
   if (respectRecent && state.recent.includes(event.id)) return false;
+  if (!offersEvent(institutionOf(state), event.id)) return false;
+  if (respectRecent && coolingDown(event, state)) return false;
   return meetsPrerequisites(event, state);
+}
+
+/** Story events that should not come back within this many beats. */
+const STORY_COOLDOWN: Record<string, number> = { 'career-fair': 8, 'entry-level': 8, ghosted: 8, 'ai-market': 10, party: 8, unpaid: 12, 'group-project': 8 };
+
+function coolingDown(event: GameEvent, state: GameState): boolean {
+  const seen = state.daily?.story?.[event.id];
+  const base = STORY_COOLDOWN[event.id] ?? 6;
+  // Classic and weekly see one story event per beat, so the same beat gap would hide events for most of a year.
+  const wait = state.pace === 'life' ? base : Math.max(2, Math.round(base / 2));
+  if (seen && state.beatIndex - seen.beat < wait) return true;
+  if (event.id === 'career-fair' && state.daily?.chains?.active.some((run) => run.chain === 'career')) return true;
+  if (state.flags.earlyOfferEmployer && (event.id === 'career-fair' || event.id === 'entry-level' || event.id === 'ghosted' || event.id === 'graduation-job-offer')) return true;
+  return false;
 }
 
 function adjustedWeight(event: GameEvent, state: GameState): number {
   let weight = event.weight;
   const primary = event.categories[0];
+  if (primary) weight *= institutionOf(state).opportunities[primary] ?? 1;
+  {
+    const seen = state.daily?.story?.[event.id];
+    if (seen) weight /= 1 + seen.count * 0.8;
+  }
   if (primary && state.lastCategories.includes(primary)) weight *= 0.42;
   if (state.money < 120 && event.categories.includes('money')) weight *= 1.35;
   if (state.housing.kind === 'apartment' && event.categories.includes('housing')) weight *= 1.2;
@@ -213,6 +241,10 @@ function enterEvent(state: GameState, event: GameEvent, rng: Rng): void {
   if (event.once && !state.seen.includes(event.id)) state.seen.push(event.id);
   state.recent.push(event.id);
   state.recent = state.recent.slice(-5);
+  if (state.daily && !isDailyEvent(event.id)) {
+    const story = (state.daily.story ??= {});
+    story[event.id] = { count: (story[event.id]?.count ?? 0) + 1, beat: state.beatIndex };
+  }
   const primary = event.categories[0];
   if (primary) {
     state.lastCategories.unshift(primary);
@@ -355,6 +387,7 @@ export function startGame(draft: LifeDraft): GameState {
   const rng = makeRng(safe.seed);
   const state = blankState(safe, rng);
   createWorld(state, restoreRng(worldSeed(state.seed)));
+  state.daily = emptyDaily(state.seed);
   applyWeeks(state, state.time.span);
   state.banner = postAnnualBill(state);
   beginTerm(state);
@@ -370,14 +403,57 @@ export function choose(state: GameState, choiceId: string): GameState {
   const choice = event.choices(state).find((item) => item.id === choiceId);
   if (!choice || choice.disabled?.(state)) return state;
   const next = structuredClone(state);
+  if (!next.daily) next.daily = emptyDaily(next.seed);
   next.banner = null;
+  if (isDailyEvent(event.id) && next.daily?.scene && (next.week || next.pace !== 'life')) {
+    const stream = restoreRng(next.daily.rng);
+    const result = choice.resolve({ state: next, rng: stream });
+    applyOutcome(next, result);
+    const action = result.daily ?? {};
+    applyDaily(next, action, stream);
+    stepChains(next, { event: event.id, choice: choice.id }, triggerFor(next, event.id, choice.id, result, stream));
+    next.daily.rng = stream.state();
+    if (next.pace === 'life') {
+      const settled = structuredClone(next);
+      let shown = next;
+      if (!action.next) {
+        const routine = structuredClone(settled);
+        daily(routine).scene!.carried = [];
+        if (action.invite?.accept) {
+          const invite = routine.phone.invites.find((i) => i.id === action.invite!.id);
+          if (invite) invite.status = 'declined';
+        }
+        liveDaily(routine);
+        liveDaily(next);
+        shown = choiceImpact(state, settled, next, routine);
+      }
+      const notes = action.next ? [] : weekNotes(settled, next);
+      let deltas = describeLifeDeltas(state, shown);
+      if (!deltas.length) deltas = describeLifeDeltas(state, next);
+      next.outcome = { title: event.title, text: result.text, deltas, ...(notes.length ? { notes } : {}) };
+    } else {
+      next.daily.chainClock = (next.daily.chainClock ?? next.beatIndex) + 1;
+      next.outcome = { title: event.title, text: result.text, deltas: describeDeltas(state, next) };
+    }
+    next.phase = 'outcome';
+    return next;
+  }
   const rng = restoreRng(next.rng);
   const outcome = choice.resolve({ state: next, rng });
   applyOutcome(next, outcome);
+  if (next.daily && next.finale === 'none' && !outcome.fatal && !outcome.ending) {
+    if (next.pace !== 'life') next.daily.chainClock = (next.daily.chainClock ?? next.beatIndex) + 1;
+    const stream = restoreRng(next.daily.rng);
+    if (event.id === 'scholarship' && (outcome.effects?.happiness ?? 0) > 0 && !next.daily.marks.includes('scholarship')) next.daily.marks.push('scholarship');
+    const step = triggerFor(next, event.id, choice.id, outcome, stream);
+    if (step || isChainEvent(event.id)) stepChains(next, { event: event.id, choice: choice.id }, step);
+    else if (next.pace !== 'life') stepChains(next, { event: event.id, choice: choice.id });
+    next.daily.rng = stream.state();
+  }
   next.outcome = {
     title: event.title,
     text: outcome.fatal?.text ?? outcome.text,
-    deltas: outcome.fatal ? [] : describeDeltas(state, next),
+    deltas: outcome.fatal ? [] : next.pace === 'life' ? describeLifeDeltas(state, next) : describeDeltas(state, next),
   };
   next.phase = 'outcome';
   if (outcome.ending && !outcome.fatal) {
@@ -420,6 +496,49 @@ export function continueGame(state: GameState): GameState {
     next.outcome = null;
     next.upkeepNote = null;
     enterEvent(next, crossroadsEvent, rng);
+    next.rng = rng.state();
+    return next;
+  }
+
+  if (next.pace !== 'life' && isChainEvent(next.currentEventId)) {
+    const d = daily(next);
+    d.scene = null;
+    if (enterStoryChain(next)) {
+      next.rng = rng.state();
+      return next;
+    }
+    const held = d.heldEvent;
+    d.heldEvent = undefined;
+    if (held === 'week-planner' && next.week) {
+      enterWeek(next);
+      next.rng = rng.state();
+      return next;
+    }
+    if (held && hasEvent(held)) {
+      enterEvent(next, getEvent(held), rng);
+      next.phase = 'play';
+      next.outcome = null;
+      next.rng = rng.state();
+      return next;
+    }
+  }
+
+  if (next.pace === 'life' && next.week && isDailyEvent(next.currentEventId)) {
+    const d = daily(next);
+    if (d.scene?.next) {
+      if (enterFollowUp(next)) return next;
+      liveDaily(next);
+    }
+    d.scene = null;
+    if (next.week.index < next.week.turns.length) {
+      enterDaily(next);
+      return next;
+    }
+    next.week = null;
+    next.upkeepNote = null;
+    enterEvent(next, pickEvent(next, rng), rng);
+    next.phase = 'play';
+    next.outcome = null;
     next.rng = rng.state();
     return next;
   }
@@ -472,7 +591,7 @@ export function continueGame(state: GameState): GameState {
     return next;
   }
   next.time = toTime(beat);
-  const turns = next.pace === 'weekly' ? turnsFor(beat) : [];
+  const turns = next.pace === 'weekly' || next.pace === 'life' ? turnsFor(beat) : [];
   if (beat.year >= 2 && beat.term === 'fall' && beat.week === 1 && next.housing.kind === 'dorm') {
     // Moving Out (final project) records a plan for Year 2. 'dorm' keeps the dorm for
     // Year 2 only; 'shared'/'solo' keep the existing apartment assignment but set the rent.
@@ -513,15 +632,24 @@ export function continueGame(state: GameState): GameState {
   if (turns.length) {
     next.week = { turns, index: 0 };
     next.life.report = null;
-    enterWeek(next);
+    if (next.pace === 'life') enterDaily(next);
+    else if (!showChainBefore(next, 'week-planner')) enterWeek(next);
     next.rng = rng.state();
     return next;
   }
   const event = pickEvent(next, rng);
-  enterEvent(next, event, rng);
+  if (!showChainBefore(next, event.id)) enterEvent(next, event, rng);
   next.phase = 'play';
   next.rng = rng.state();
   return next;
+}
+
+/** On classic and weekly paces, a due chain is shown before the next story beat. */
+function showChainBefore(state: GameState, held: string): boolean {
+  if (state.pace === 'life' || state.finale !== 'none') return false;
+  if (!enterStoryChain(state)) return false;
+  daily(state).heldEvent = held;
+  return true;
 }
 
 function homeLocation(state: GameState): LocationId {
@@ -545,7 +673,7 @@ function enterWeek(state: GameState): void {
  * the week's activities can introduce new people and settle accepted invitations.
  * Uses the weekly random stream only.
  */
-function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null): void {
+function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null, kept?: Set<string>, chosen?: Set<string>): void {
   if (!state.world || !state.phone) return;
   const sim = restoreRng(state.world.rng ?? worldSeed(state.seed));
   const inSession = state.time.term !== 'summer';
@@ -567,7 +695,7 @@ function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null): 
     ];
     let met: ReturnType<typeof meetSomeone> = null;
     for (const [activity, place, p] of chances) {
-      const n = counts[activity] ?? 0;
+      const n = chosen && !chosen.has(activity) ? 0 : counts[activity] ?? 0;
       // At most one new person a week, however busy the week was.
       if (n && !met && sim.chance(1 - (1 - p) ** n)) {
         met = meetSomeone(state, sim, place, true);
@@ -585,7 +713,7 @@ function advanceSocial(state: GameState, weeks: number, plan: WeekPlan | null): 
         }
       }
     }
-    const ids = new Set<string>();
+    const ids = new Set<string>(kept);
     for (const slot of Object.values(plan.slots)) {
       if (slot.activity !== 'hangout') continue;
       if (slot.with && slot.with !== 'friend' && slot.with !== 'roommate' && slot.with !== 'interest' && slot.with !== 'network' && slot.with !== 'mentor') ids.add(`cast:${slot.with}`);
@@ -630,9 +758,46 @@ export function liveWeek(state: GameState, plan: WeekPlan): GameState {
   next.upkeepNote = result.report.lines.length ? `${result.report.label}: ${result.report.lines.join(' ')}` : null;
   const rng = restoreRng(next.rng);
   const event = pickEvent(next, rng);
-  enterEvent(next, event, rng);
+  if (!showChainBefore(next, event.id)) enterEvent(next, event, rng);
   next.phase = 'play';
   next.rng = rng.state();
+  return next;
+}
+
+/** Lives the turn(s) a daily decision covers, through the same weekly simulation. */
+function liveDaily(state: GameState): void {
+  const d = daily(state);
+  const week = state.week;
+  if (!week || !d.scene) return;
+  const { carried, span } = d.scene;
+  d.scene.lived = week.index;
+  for (let i = 0; i < span && week.index < week.turns.length; i += 1) {
+    const turn = week.turns[week.index]!;
+    const stream = restoreRng(d.rng);
+    const actions = i === 0 ? carried : carried.map(({ focus }) => ({ focus: focus?.filter((a) => a !== 'party' && a !== 'shift' && a !== 'project' && a !== 'job-hunt' && a !== 'club') }));
+    const plan = backgroundPlan(state, actions, stream);
+    d.rng = stream.state();
+    const kept = seenIn(state, plan);
+    const sim = restoreRng(state.simRng);
+    runTurn(state, plan, turn, sim, state.time.focus);
+    state.simRng = sim.state();
+    academicDrift(state);
+    // On this pace new people mostly arrive through their own scenes.
+    const chosen = new Set<string>(i === 0 ? actions.flatMap((a) => a.focus ?? []) : []);
+    if (i === 0 && carried.some((a) => a.with)) chosen.add('hangout');
+    advanceSocial(state, turn.weeks, plan, kept, chosen);
+    week.index += 1;
+  }
+  d.scene.carried = [];
+}
+
+/** Moves a save from the old weekly planner onto the daily-life loop, keeping its progress. */
+export function adoptLifePace(state: GameState): GameState {
+  if (state.pace !== 'weekly') return state;
+  const next = structuredClone(state);
+  next.pace = 'life';
+  next.daily = next.daily ?? emptyDaily(next.seed);
+  if (next.phase === 'week' && next.week) enterDaily(next);
   return next;
 }
 
