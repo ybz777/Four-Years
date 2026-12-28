@@ -224,6 +224,4690 @@
   ],
   "args": []
  },
+ "Monday": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Tuesday": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Wednesday": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Thursday": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Friday": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Career fair": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/locations.ts"
+  ],
+  "args": []
+ },
+ "The fall career fair has taken over the student union. Everyone is wearing their one good shirt.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The spring career fair is smaller and more anxious. The recruiters have fewer openings and the same smiles.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Talk to several companies": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You work the room until your handshake wears out. A few recruiters write your name down.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Focus on {0}": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "You spend twenty real minutes at the {0} booth. The recruiter remembers your name by the end.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "Collect business cards": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You leave with a stack of business cards and a free water bottle.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Leave early": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You visit two booths and escape before the crowd thickens.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Skip the fair": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You skip the career fair and spend the afternoon on your own work.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "A follow-up": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "A recruiter from {0} emails you directly. They remember your conversation and mention an opening: {1}.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name",
+   "role"
+  ]
+ },
+ "{0} asks for your résumé. The email is short and has your actual name in it.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "You come across an internship posting at {0}. It reads like it was written for someone a lot like you.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "Your professor has passed your name to {0}. They are expecting to hear from you.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "{0} invites you to apply for a {1} position. The link expires in a week.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name",
+   "role"
+  ]
+ },
+ "Apply immediately": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You send the application before you can talk yourself out of it.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Improve your résumé first": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "By the time your résumé is perfect, the posting has closed.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You rewrite every line until it sounds like someone worth hiring, then hit send.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Ask a professor for a recommendation": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Your professor is too busy to write a letter. You apply anyway.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Your professor writes a generous letter. You attach it and apply.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Ignore the opportunity": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You leave the email unread until it stops mattering.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "A few days later, a polite form letter thanks you for your interest.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Interview invitation": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "{0} wants to interview you for the {1} role. Your interview is scheduled for {2} morning.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name",
+   "roleFor(s, e)",
+   "day"
+  ]
+ },
+ "Start preparing now": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You block out evenings for preparation. The calendar looks serious for once.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Do a mock interview with a friend": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "A friend grills you over dinner. You hear your own filler words for the first time.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The mock interview turns into an hour of gossip. You are at least more relaxed.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Figure it out on the day": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You accept the invitation and decide to trust your instincts.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "They would like to see you for a second round.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "They say they will be in touch. Weeks pass. Nobody is in touch.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The decision is delayed. You check your inbox more than is healthy.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The interview": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Second round at {0}. This time there are three interviewers and no small talk.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "Interview day at {0}, {1}. You have rehearsed your name in the elevator.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name",
+   "e.kind"
+  ]
+ },
+ "Prepare thoroughly": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You walk in knowing your own story cold. The answers come out in order.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Research the company": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You mention one of their recent projects. The interviewer sits up a little straighter.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Practice interview questions": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You practiced the hard questions out loud, and one of them actually comes up.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Show up unprepared": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You improvise. Some of it is charming. Some of it is just noise.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Oversleep and arrive late": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You arrive eleven minutes late, out of breath, apologizing to everyone including the receptionist.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Cancel the interview": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You send a cancellation email and feel relieved for about an hour.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The answer": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "{0} offers you the {1} position, starting after graduation.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name",
+   "roleFor(s, e)"
+  ]
+ },
+ "{0} offers you a paid internship. The email uses an exclamation mark, which you choose to treasure.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "{0} has decided to move forward with another candidate. The email wishes you the best in your search.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "Accept the offer": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/daily/lifeChains.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": []
+ },
+ "You sign with {0}. The future finally has an address.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "You accepted an offer from {0} before graduation.": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": [
+   "e.name | org"
+  ]
+ },
+ "Decline and keep searching": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": []
+ },
+ "You thank them and say no. It is either brave or foolish, and you will find out later.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You take the internship at {0}. Your schedule gets crowded and your résumé gets real.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": [
+   "e.name"
+  ]
+ },
+ "You took a paid internship at {0}.": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": [
+   "e.name | org"
+  ]
+ },
+ "Decline and protect your semester": {
+  "files": [
+   "src/game/daily/careerChain.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": []
+ },
+ "You turn it down and keep your evenings. They say to stay in touch.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Ask for feedback": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "The recruiter sends two honest sentences. They sting, and they are useful.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Nobody replies to your request for feedback.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Shake it off": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "You delete the email and go get something to eat.": {
+  "files": [
+   "src/game/daily/careerChain.ts"
+  ],
+  "args": []
+ },
+ "Northline Systems": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a technology company": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Northline Systems has a booth with a robot that waves at everyone and a recruiter who waves at nobody.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Walk me through something you built that broke.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Brass & Harbor": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a financial services firm": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Brass & Harbor has brought espresso and suits that cost more than your semester.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Tell me about a number you did not trust.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Harrow Mutual": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "an insurance company": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Harrow Mutual is handing out branded umbrellas and talking about risk with genuine affection.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "How do you handle a customer who is having the worst day of their year?": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Vellum & Co.": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/events/life.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a consulting firm": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Vellum & Co. is offering free case-interview practice and judging you during it.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Estimate how many cups of coffee this campus drinks in a week.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Second Shift Labs": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a local startup": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Second Shift Labs has a folding table, one founder, and a pitch that changes every time you hear it.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "We have no process. What would you do on your first day?": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Harborbend City Office": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "a government employer": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "The Harborbend City Office has a laminated sign and a recruiter who actually answers questions.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Why public service, and why here?": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Kindred Health": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a healthcare organization": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Kindred Health is recruiting next to a bowl of stress balls shaped like hearts.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Tell me about a time you stayed calm for someone else.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Paperroute Media": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/events/career.ts",
+   "src/game/finale.ts"
+  ],
+  "args": []
+ },
+ "a media studio": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Paperroute Media has the best-looking booth and the shortest line of anyone who knows what they do.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Pitch me one idea in thirty seconds.": {
+  "files": [
+   "src/game/daily/employers.ts"
+  ],
+  "args": []
+ },
+ "Associate": {
+  "files": [
+   "src/game/daily/employers.ts",
+   "src/game/daily/events.ts",
+   "src/game/events/career.ts"
+  ],
+  "args": []
+ },
+ "You open the notes. You wake up on top of them. One page stuck to your face and, somehow, to your memory.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "For once the work quiets your head. The pile gets smaller, and so does the dread.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Something clicks around midnight. The whole unit suddenly makes sense.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You grind through it. Nothing about it is glamorous, and most of it stays in your head.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You skipped {0}.\n\nYour professor held an unexpected quiz. You received {1}/100.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)",
+   "score"
+  ]
+ },
+ "You skipped {0}. A classmate texts that the professor cancelled after five minutes. You have never felt more correct.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "You skipped {0}. The extra sleep is wonderful. The empty page in your notes can wait until later.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Oh my god, hi! Is this seat taken?": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You look like you also regret being awake.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Hey. Mind if I join you?": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Sorry, is anyone sitting here? I can go.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Hello. I believe we have crossed paths before.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "I’m sitting here.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Quick question: do you know where anything is?": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} checks the time twice and leaves early.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} talks the whole time and somehow makes you feel included in every story.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} makes one dry joke that you will be thinking about all week.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} remembers something small you said last time.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} relaxes halfway through and laughs at your worst joke.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} turns out to be much funnier off the clock.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} tells you exactly what is wrong with your week. It helps.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} invents a game with the sugar packets. You lose.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Twenty minutes": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You wake up late. {0} starts in twenty minutes, and your alarm has apparently resigned.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Rain hammers the window. {0} is across campus, and the bed is making a very persuasive argument.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Snow has buried the path to {0}. Your blanket is the only warm thing in the county.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "It is early in the term and {0} is still reviewing the syllabus. You are very tempted to stay in bed.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Exam season has flattened you. {0} starts soon, and you are negotiating with your pillow.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Sprint to class": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You arrive twelve minutes late and the door squeaks like a horror film. The professor pauses. Everyone looks.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You slide into a seat as the slides come up. The lecture covers exactly what you were confused about.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go back to sleep": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ask a classmate for notes": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A classmate sends color-coded notes better than anything you have ever written.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The notes you receive say “see slides” and include a drawing of a horse.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Exam tomorrow": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Tomorrow is {0}. Your notes end abruptly at a doodle of a cat.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "exam"
+  ]
+ },
+ "The group chat is panicking about {0}. Someone has already started praying to the curve.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "exam"
+  ]
+ },
+ "Finals week. {0} has saved its worst for last, and the library is out of chairs.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Midterms are here. The {0} study guide is nine pages long and somehow incomplete.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Your {0} grade is hanging by a thread, and tomorrow’s exam is the thread.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Cram all night": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You cram until the birds start. You score {0}/100 and feel like a haunted house.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "score"
+  ]
+ },
+ "Review once and sleep": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You review the main ideas and go to bed. You score {0}/100 with a clear head.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "score"
+  ]
+ },
+ "Wing it": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You walk in on confidence alone. You score {0}/100.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "score"
+  ]
+ },
+ "Join a study group": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The study group is half studying and half snacks. You score {0}/100.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "score"
+  ]
+ },
+ "Due Friday": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your {0} professor assigns {1}. It is due Friday.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)",
+   "majorById(s.character.majorId).project"
+  ]
+ },
+ "A {0} assignment appears in the portal with no warning and a very confident rubric.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Your {0} professor moves a deadline up by two days and calls it “a small adjustment.”": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "A {0} reading response is due. You have read the title and the author’s biography.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Start tonight": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Do it the night before": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Panic turns out to be an excellent writing partner. You submit at 11:58 and get praise.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The portal freezes at 11:57. You submit late, sweating through your shirt.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ask for an extension": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your professor grants three extra days. You use two of them productively.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The reply is one line: “Deadlines are deadlines.”": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "An email from your professor": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your {0} professor has noticed your empty seat. The email asks you to come to office hours.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "I would like to understand what is going on.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Be honest about the semester": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your professor listens and offers a catch-up plan. You leave with a list and a little hope.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your professor nods politely and reminds you that the attendance policy is on page two.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Promise to show up from now on": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You promise. For the rest of the week you sit in the front row like a reformed criminal.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ignore the email": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You archive the email. The problem does not archive itself.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A word after class": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} stops you after class. There is an opening on a small project, and your name came up.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "It is extra work. It is also the kind of work people remember.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Take it on": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You say yes and immediately regret having a calendar. The work gets done, barely.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The project is hard and interesting. Your name ends up on something real.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You took on the project they offered.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A professor trusted you with real work.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ask about next semester": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "They say the door stays open. You hope that is true.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Turn it down": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You protect your evenings. The opportunity goes to someone who raised their hand faster.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The portal": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Academic probation makes every grade feel like a verdict. This week’s numbers are not helping.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You check your grades and close the tab. Then you open it again, in case it was a glitch.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go to the tutoring center": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A patient tutor explains in ten minutes what the lecture failed to explain in three weeks.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The tutoring center is packed. You wait an hour and leave with a pamphlet.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Lock yourself in the library": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Stop checking the portal": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Out of sight, out of mind. The grades continue to exist without your supervision.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Someone new": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The only open seat is next to {0}, who is already unpacking three highlighters.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is in the hallway holding a laundry basket and a look of mild defeat.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "A new coworker, {0}, is trying to figure out the register.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "At a club table, {0} is the only other person who stayed past the free pizza.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "On the edge of the party, {0} is guarding the snack table.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You and {0} reach for the last clean table at the same moment.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Start a conversation": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You and {0} end up talking about {1} for an hour. You trade numbers before leaving.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name",
+   "interest"
+  ]
+ },
+ "The conversation is polite and a little stiff. {0} gives you their number anyway.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Open with a joke": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} laughs hard enough to turn heads. That is how you get a new friend.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "The joke lands in total silence. {0} smiles the way people smile at a fire drill.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Nod and keep to yourself": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You exchange a nod. The moment passes, and you get your quiet back.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A free evening": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} asks if you want to get food. They sound like they need the company.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} wants to drag you into {1} tonight.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name",
+   "interest"
+  ]
+ },
+ "{0} has discovered a cheap place to eat and refuses to go alone.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} has claimed a sunny patch of grass on the quad and wants company.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "It is freezing outside, so {0} suggests hiding in the dining hall with hot chocolate.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is bored and has decided that this is your problem.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "I could use a distraction.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Just us, somewhere quiet?": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Come on. It’ll be fun.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go with {0}": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You spent an easy evening together.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Suggest something free": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You and {0} walk around for two hours and spend nothing. It is the best part of the week.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} wanted a real night out and spends the walk looking at their phone.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Stay in": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You send your regrets and enjoy a quiet night. Your phone stays face down.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your phone buzzes": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A message from {0} is sitting unanswered on your lock screen.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "you alive": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Write back": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You answer {0}. The conversation wanders for an hour.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Offer to meet up": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} is free. You meet for coffee and talk until the place closes.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} cancels at the last minute. You drink the coffee alone.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Leave it on read": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts",
+   "src/game/events/social.ts"
+  ],
+  "args": []
+ },
+ "You will answer later. Later has a way of not arriving.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You left {0} on read.": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "name | npcFirst(npc)"
+  ]
+ },
+ "An invitation": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} wants to make plans this week.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "want to get out for a bit?": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Say yes": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Say no": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/events/personal.ts"
+  ],
+  "args": []
+ },
+ "You tell {0} you can’t make it.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Party tonight": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} leans into your doorway. There is a party tonight, and attendance is apparently mandatory.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} has heard about a rooftop thing. The details are vague and the enthusiasm is not.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is already wearing a costume. Tonight is a costume party, and you have nothing prepared.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is organizing a winter party in a basement with one space heater and forty people.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} has found an outdoor party by the harbor. Someone is bringing a speaker the size of a fridge.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Shoes on. We’re leaving in five.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Want to come? No pressure. Some pressure.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go to the party": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You follow the music up a staircase that was not built for this many people.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go for one hour": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You stay exactly one hour and leave before anything gets weird. A personal record.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "One hour becomes four. You do not remember agreeing to this.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Stay home": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You stay in. The building is quiet, and for once so is your head.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Inside the party": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The music is loud enough to rearrange your thoughts. Someone is handing out drinks in mismatched mugs.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A stranger is explaining their startup to a lamp. The kitchen is the only place you can hear yourself.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A board game tournament has broken out in the living room and is being taken extremely seriously.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The playlist has died and a stranger with a guitar has seized the opportunity.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Meet new people": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You strike up a conversation by the snacks.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You talk to six people and remember none of their names. It was still fun.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Dance like nobody is filming": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You dance badly and with total commitment. People cheer.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Someone was filming. The video has a caption by morning.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Head home with {0}": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You and {0} walk home sharing fries and reviewing everyone’s outfits.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You walked home together after a party.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A favor": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} is short on money until payday and asks if you can lend {1}.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name",
+   "dollars(40)"
+  ]
+ },
+ "{0} needs help moving a secondhand couch up three flights of stairs.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} is drowning in an assignment and asks you to look it over.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Lend the money": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} pays you back on Friday with a coffee on top.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You helped {0} out with money.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Friday comes and goes. {0} has not mentioned the money.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} still owes you money.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Say you can’t": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} says it’s fine. It sounds mostly fine.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Help out": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It takes the whole afternoon. {0} buys you dinner afterward and swears eternal loyalty.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You helped {0} when they asked.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Offer to help tomorrow": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Tomorrow works. You help, and nobody holds the delay against you.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "By tomorrow {0} has handled it alone and mentions that twice.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Say you’re busy": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You keep your afternoon. The friendship takes a small dent.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Something’s off": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} still owes you money and has just bought new headphones.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} has been short with you lately. Today they sit at the other end of the table.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "What? I’m fine.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It’s nothing. Forget it.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ask what’s wrong": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It was a misunderstanding. {0} thought you were avoiding them. You both laugh about it.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You cleared the air.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The talk goes in circles. {0} leaves before you finish.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Apologize first": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You apologize. {0} softens, even if neither of you is sure what for.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Call them out": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You say what you have been holding in. It feels great for about nine seconds.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You and {0} had a fight.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Long time": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You spot {0} across the quad. It has been weeks since you talked.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "Go say hi": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} lights up. You catch up on everything you missed.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Text them later": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You send a quick message that evening.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Pretend not to see them": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You study a tree with great interest until they pass.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Road trip": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} and the others are planning a weekend road trip. There is one seat left.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "Gas money is split. Snacks are your responsibility.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Take the seat": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The car breaks down outside a town with one gas station. You spend the night telling stories. It is somehow perfect.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You survived a road trip together.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A road trip broke down and became a legend.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Bad playlists, good views, and a diner that serves pie at midnight.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You went on a road trip together.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Plan a cheaper day trip": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You talk everyone into a lake an hour away. Nobody goes broke.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Sit this one out": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You watch the trip happen through their photos.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Club night": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "{0} is planning its big event of the semester and needs every pair of hands.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "s.clubs[0]"
+  ]
+ },
+ "{0} is meeting tonight, and someone has promised actual food.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "s.clubs[0]"
+  ]
+ },
+ "A student with a clipboard stops you on the quad and asks if you have ever considered joining a club.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A flyer on every door promises community, leadership, and free snacks. You trust one of those.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Show up": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Check it out": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The people are strange in a way you like. You stay until the end.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The meeting is forty minutes of arguing about the bylaws.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Volunteer to organize something": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You are now in charge of a spreadsheet and three unreliable people.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Skip it": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts",
+   "src/game/events/money.ts"
+  ],
+  "args": []
+ },
+ "You spend the evening on your own thing.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Almost empty": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your bank app shows {0}. The app suggests you “review your spending habits.”": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "dollars(s.money)"
+  ]
+ },
+ "Live on rice and spite": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You cook the same pot of rice four ways. Two of them are good.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Sell something you own": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A stranger buys your old stuff for {0} and haggles the entire time.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "dollars(cash)"
+  ]
+ },
+ "Call home": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/events/money.ts",
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "You call home and try to sound like everything is fine.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Pick up extra shifts": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/events/life.ts"
+  ],
+  "args": []
+ },
+ "You take every open shift. Your feet file a complaint.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Apply for a job": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You send your résumé to anyone with a hiring sign.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Now hiring": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A “now hiring” sign is taped to the window. The manager looks desperate in a way you recognize.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The campus store is short-staffed, and the line is long enough to prove it.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The dining hall is recruiting with a poster that promises free meals and “a fast-paced environment.”": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A posting on the student job board has your exact availability. That almost never happens.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Apply: {0}": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "job.title"
+  ]
+ },
+ "You fill out the application. The manager says they will call you in for an interview.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You get the job. {0} a week, and a schedule that now owns part of your life.": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "dollars(job.weekly)"
+  ]
+ },
+ "You started working as {0}.": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "job.title"
+  ]
+ },
+ "They say they will call. They have said that to many people.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Do a one-off gig instead": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You spend a Saturday moving boxes for {0}.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "dollars(cash)"
+  ]
+ },
+ "Keep your time free": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You walk on. Your evenings remain yours, and your wallet remains thin.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Cover a shift?": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your manager texts. Someone called out, and they need you tonight.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A coworker begs you to swap shifts. They look like they have not slept since orientation.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A rush is expected at work tonight, and your manager is offering extra hours to anyone who shows up.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Cover the shift": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You cover it, and fall asleep in the library the next day. The work is eating the semester.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You cover the shift. The extra pay is real, and so is the headache.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You decline. Your manager sighs in a way that can be heard through text.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Quit the job": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You hand in your notice. Your evenings come back. Your income does not.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You quit a job that was eating your semester.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A small temptation": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Concert tickets just dropped. Everyone you know is going.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your laptop charger is held together with tape and optimism.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Buy the ticket": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The concert is loud, sweaty, and worth every cent.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Wait for a cheaper resale": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You find a ticket for half price an hour before the show.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The cheap ticket turns out to be fake. You learn this at the door.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Save the money": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You stay home and feel financially mature and slightly left out.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Buy a new charger": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your laptop charges like a normal object. Civilization returns.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Add more tape": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The tape holds. Engineering at its finest.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The charger dies in the middle of an assignment.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Running on empty": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your chest is tight and your to-do list has started reproducing. Something has to give.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You have read the same sentence five times. Your body is filing for a break.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Take a real day off": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You sleep, eat something green, and do nothing useful. It is glorious.": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Go for a long walk": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The air outside is cold and clarifying.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Push through": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You push through and crash hard. The next two days are a blur.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Somehow you hold it together and finish what you started.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Coming down with something": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your throat feels like sandpaper. The whole floor has been coughing for a week.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Go to the health center": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A nurse tells you to rest and drink water. Revolutionary.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Sleep it off": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Two days of sleep and soup do the job.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It lingers. You spend the week sniffling into your sleeves.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ignore it": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ignoring it makes it worse. Now you are sick and behind.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "By Thursday it is gone. You take full credit.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "An open evening": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "For once nothing is due tonight. The evening stretches out in front of you, suspicious in its emptiness.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The sun is setting over campus. You have a few hours that belong to nobody.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A photo from the road trip pops up on your phone. You have a free evening and no plan.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your plans fell through. The night is suddenly yours.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Work out": {
+  "files": [
+   "src/game/daily/events.ts",
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "You sweat out the week. Your legs will report this tomorrow.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Do something just for you": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You lose track of time doing something nobody assigned.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Wander into town": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You find a tiny bookstore café and decide it is your new headquarters.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You walk until the streetlights come on.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Get ahead on schoolwork": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Work on a side project": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You chip away at a project of your own.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "An idea": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your half-finished side project is staring at you from the desktop.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You have an idea for a project. It is either brilliant or a waste of a month.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Put in the hours": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You build. It breaks. You fix it. Progress, technically.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Ask someone for feedback": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The feedback is blunt and useful. The project gets better.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "They say “cool” and change the subject.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Shelve it": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The idea goes into the folder with the other ideas.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "After graduation": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A job alert for {0} arrives while you are eating cereal.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": [
+   "majorById(s.character.majorId).roles[0] ?? t('Associate')"
+  ]
+ },
+ "Your résumé is open in one tab and a dozen job postings are open in the others.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Graduation is close enough to see. Your inbox is full of job alerts and none of them are offers.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Everyone around you seems to have an internship lined up. You have a vague sense of dread.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Send applications": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "One application gets a reply. A real person wants to talk to you.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You send applications into the void. The void sends an automated receipt.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Message an alum": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "An alum answers and offers twenty minutes of honest advice.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your message is seen and never answered.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Worry about it later": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Future you can handle it. Future you is going to be furious.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A call from home": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Home is calling. You know the first question will be about your grades and the second about whether you are eating.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Your family has sent three photos of the dog and is now calling to discuss them.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "A call from home comes in at the exact moment you sit down to relax.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Pick up": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You talk for forty minutes. It is nosy and warm in equal parts.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Tell them how it’s really going": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "They listen without lecturing. You did not expect that.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It turns into a lecture about responsibility.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Let it ring": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You text back “in class.” You are not in class.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Time off": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Summer stretches ahead. The days are long and nobody is grading them.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "It is hot, slow, and the group chat is half asleep.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Winter break. Campus is empty, and the quiet feels borrowed.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Make some money": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You work through the break. The paycheck is the souvenir.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You pick up odd jobs around town.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Learn something new": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You teach yourself something no class required.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Do absolutely nothing": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You rest like it is a competitive sport.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "Prepare for next year": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "You update your résumé and make a plan you might even follow.": {
+  "files": [
+   "src/game/daily/events.ts"
+  ],
+  "args": []
+ },
+ "The quiz you missed": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Back in {0}, everyone is comparing answers from a quiz you were not there for.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Ask for a makeup quiz": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your professor lets you take a harder makeup version. You scrape through.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "No makeups. The zero goes into the gradebook.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Catch up on your own": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You borrow notes and rebuild the missing week from scratch.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Shrug it off": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "It was only one quiz. You decide to believe that.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A bad grade": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your {0} grade has dropped a full letter. The portal highlights it in a very unhelpful red.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Make a study plan": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The plan is boring and it works. Your next scores climb back up.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You try, but the hole is deeper than one good week can fill.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Go to office hours": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your professor offers extra credit and a blunt assessment of your habits.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Office hours are full. You leave with a handout and the same grade.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Hope the curve saves you": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The curve does not come.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Academic notice": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "An academic advisor emails about your standing in {0}. The subject line says “Action required.”": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "course(s)"
+  ]
+ },
+ "Meet the advisor": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The advisor maps out exactly what you need on the final. It is possible, barely.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "An academic notice pulled you back on track.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You mark it as read. Nothing about your standing changes except for the worse.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You ignored an academic notice.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Running on no sleep": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The all-nighter is still in your bones, and {0} is coming up.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "majorById(s.character.majorId).exam"
+  ]
+ },
+ "You sleep eleven hours. Your brain comes back online in pieces.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "More coffee, more notes": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You keep studying on caffeine and stubbornness.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Get some air and a real meal": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A walk and an actual plate of food make you feel human again.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Exam day": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The exam is face down on your desk. Your pen feels heavier than usual.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You score {0}/100.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "score"
+  ]
+ },
+ "Work through it steadily": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You take each question in order and refuse to rush.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Finish fast and leave": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You finish first. You are not sure that is a compliment.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "After the exam": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The exam went well. Your body would still like a word.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The exam is over, and the exhaustion has finally caught up with you.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Celebrate with friends": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Cheap noodles and loud friends. You fall asleep on the couch halfway through.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Start on the next thing": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You open the next assignment immediately. Your eyelids disagree.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A research opening": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} invites you onto a research project in {1}.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "npcFirst(castNpcOf(s, 'mentor'))",
+   "course(s)"
+  ]
+ },
+ "I need someone careful. I think that might be you.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Commit to the research": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You fall behind on the research and quietly step away.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You spend weeks on the data. One of your findings makes it into the write-up.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your work made it into a professor’s research.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Help out part-time": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You help a few hours a week. It is useful, if modest.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You decline politely. The professor thanks you for considering it.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A recommendation": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} offers to write you a recommendation and mentions a contact in industry.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "npcFirst(castNpcOf(s, 'mentor'))"
+  ]
+ },
+ "Ask for an introduction": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your professor sends the introduction that afternoon.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Keep the letter for later": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You save the letter for graduate school or the right job.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "hey, it’s me from the other night. how’s your week?": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "random question but are you free this weekend": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "i just saw something that reminded me of you lol": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A text from someone new": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0}, whom you met recently, has texted you first.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "npcFirst(sceneNpc(s))"
+  ]
+ },
+ "Keep the conversation going": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You and {0} text back and forth all evening. By midnight you have an inside joke.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "The replies get shorter and shorter until the conversation fades out.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Suggest meeting up": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} says yes. You pick a day.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You mean to answer later and never do.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Meeting up": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You meet {0} again. They want to show you something about {1}.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "npcFirst(npc)",
+   "INTEREST_LABEL[npc.interests[0]!]"
+  ]
+ },
+ "Give it a real try": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You lose track of time. {0} has quietly become one of your people.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You became real friends.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} became a real friend.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "It is pleasant enough, but you both sense this will stay casual.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Keep it short": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You stay for an hour and part on friendly terms.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The next meeting": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} meets again this week. This time someone saved you a seat.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "clubName(s)"
+  ]
+ },
+ "Go to the meeting": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You show up again. People start using your name.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You miss the meeting, and then the next one. The club becomes a group chat you muted.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The regulars": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The regulars from {0} invite you to dinner after the meeting.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "clubName(s)"
+  ]
+ },
+ "Join them for dinner": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Over dinner you learn who actually runs things and why the treasurer is feared.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Stay and help clean up": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You stack chairs with the club president. They notice.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Head home": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You head home. You remain a friendly face at the meetings.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A leadership opening": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "{0} needs a new officer, and a few members have suggested you.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "clubName(s)"
+  ]
+ },
+ "Run for the position": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You win the vote. {0} is now partly your responsibility.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "clubName(state)"
+  ]
+ },
+ "You became an officer of {0}.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "clubName(state)"
+  ]
+ },
+ "You lose the vote by a handful of hands. The winner thanks you anyway.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Support another candidate": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You help someone else win. They owe you one.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Job interview": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The manager calls you in for an interview: {0}.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "jobOf(s).title"
+  ]
+ },
+ "You answer every question and ask a good one of your own.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "They hire someone else as {0}.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "job.title"
+  ]
+ },
+ "Just be yourself": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The manager laughs at your joke and seems to like you.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The interview is short and forgettable. You do not hear back.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You’re hired": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "They offer you the job: {0}, {1} a week.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "jobOf(s).title",
+   "dollars(jobOf(s).weekly)"
+  ]
+ },
+ "You look at the hours and decide to keep your time.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "First paycheck": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Your first paycheck as {0} has landed, along with a small training bonus.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "jobOf(s).title"
+  ]
+ },
+ "Put it away": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You move the bonus into savings and feel briefly like an adult.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Treat yourself": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You buy the good groceries and a dessert you did not need.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Low balance": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "After your recent spending, your account is down to {0}. A bill is due soon.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": [
+   "dollars(s.money)"
+  ]
+ },
+ "Cut back hard": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You cancel two subscriptions and cook every meal. The numbers stabilize.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You cut back, but not quite enough.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Find quick money": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You pick up whatever work you can find this week.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Stop looking at the app": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You delete the banking app. The balance remains.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A missed payment": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A payment bounced. The notice gives you three days to fix it.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Pay it now": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You pay the bill and the late fee. It hurts, but it is done.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You cannot afford it.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Ask for a payment plan": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A tired clerk agrees to split the bill into two payments.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The clerk says the system does not allow it.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Wait until payday": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Put it off": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You wait. The fees do not.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Late fees": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "The unpaid bill has grown fees, and your account has been flagged.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "Put it on credit": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You move the balance onto credit. Future you will be handling this.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "A missed payment turned into debt.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "You sell your spare electronics to cover it.": {
+  "files": [
+   "src/game/daily/lifeChains.ts"
+  ],
+  "args": []
+ },
+ "GPA +{0}": {
+  "files": [
+   "src/game/daily/loop.ts"
+  ],
+  "args": [
+   "gpa.toFixed(2)"
+  ]
+ },
+ "GPA −{0}": {
+  "files": [
+   "src/game/daily/loop.ts"
+  ],
+  "args": [
+   "(-gpa).toFixed(2)"
+  ]
+ },
+ "Money +{0}": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": [
+   "dollars(money)"
+  ]
+ },
+ "Money −{0}": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": [
+   "dollars(-money)"
+  ]
+ },
+ "Debt +{0}": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": [
+   "dollars(debt)"
+  ]
+ },
+ "Debt −{0}": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": [
+   "dollars(-debt)"
+  ]
+ },
+ "Stress": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Energy": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Health": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Mood": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Social": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Skill": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Network": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "Reputation": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "New contact: {0}": {
+  "files": [
+   "src/game/daily/loop.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "Absences {0}": {
+  "files": [
+   "src/game/daily/loop.ts"
+  ],
+  "args": [
+   "absences(after)"
+  ]
+ },
+ "You stop working": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "You are seeing someone": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "A relationship ends": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/presentation.ts"
+  ],
+  "args": []
+ },
+ "You got hired: {0} ({1}/week). Shifts start next week.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/week.ts"
+  ],
+  "args": [
+   "after.job.title | job.title",
+   "dollars(after.job.weekly) | dollars(job.weekly)"
+  ]
+ },
+ "You looked for work. Nothing yet.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "You are officially in {0}.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/week.ts"
+  ],
+  "args": [
+   "after.clubs[after.clubs.length - 1] | club"
+  ]
+ },
+ "You finished a side project. It goes on the résumé.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "A card declines. The balance moves somewhere that charges interest for the privilege.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/economy.ts"
+  ],
+  "args": []
+ },
+ "You ran the week on fumes.": {
+  "files": [
+   "src/game/daily/loop.ts",
+   "src/game/week.ts"
+  ],
+  "args": []
+ },
+ "Still thinking about them": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "{0} is in the hallway again. The conversation from class has not quite left your head.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "interestOf(s).name"
+  ]
+ },
+ "You look like you survived that lecture. Barely.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Stop and talk": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You talk longer than either of you planned. {0} remembers a detail you mentioned once.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You stopped to talk after class.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "The conversation is friendly and short. Whatever you hoped for does not quite catch.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Wave and keep walking": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You wave. It is safer, and a little disappointing.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Asking them out": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You keep almost asking {0} to do something that is not homework.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "npcFirst(interestOf(s))"
+  ]
+ },
+ "Ask them out": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "{0} is kind about it, and still says no. The no is clear.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "They turned down a date.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "{0} says yes, then immediately worries about what to wear. So do you.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Keep it friendly": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You decide not to turn this into a question. The friendship stays easy.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "The date": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You meet {0} somewhere with too many other people and one free table.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "npcFirst(interestOf(s))"
+  ]
+ },
+ "Be honest about being nervous": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You say you are nervous. {0} laughs, relieved. The evening gets easier.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "The date got honest.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Honesty helps, but the evening never quite finds its rhythm. You part kindly.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Try to impress them": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "The performance works for an hour. Then you both get tired of it.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You talk about your plans until the date feels like an interview. They check the time.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You leave before dessert. Neither of you pretends it went well.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "After the date": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "A few days later, {0} texts first. The question is whether this is becoming something.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "npcFirst(interestOf(s))"
+  ]
+ },
+ "{0} has been polite and a little distant since the date.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "npcFirst(interestOf(s))"
+  ]
+ },
+ "Say you want to keep seeing them": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "{0} says they were hoping you would say that.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You and {0} started seeing each other.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} likes you, and is not ready for more. You leave it there.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Let it stay undefined": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You agree to see each other without naming it. That can be sweet, or it can be a problem later.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "A misunderstanding": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "{0} saw you laughing with someone else and has gone quiet. Nobody has said what they assumed.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "{0} says you have been somewhere else lately. They are not entirely wrong.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "Talk it through": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You listen, then say what you actually meant. The evening ends tired and intact.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You talked through a misunderstanding.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "The talk turns into a list of grievances. You both leave unfinished.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Give it a few days": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You give each other space. The silence is careful, not cruel.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Accuse them instead": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You turn it around on them. It feels sharp and then small.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "Where this leaves you": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You and {0} meet once more, because leaving it unspoken feels worse.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "npcFirst(interestOf(s))"
+  ]
+ },
+ "Try to repair it": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "The repair is slow. You both agree to be clearer next time.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You try. The trust is not there yet, and pushing makes it worse.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "End it and stay friends": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You end it kindly. {0} is hurt, and still willing to be in your life.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You broke up and stayed friends.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You and {0} broke up and stayed friends.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": [
+   "name"
+  ]
+ },
+ "You offer friendship. They need distance more than that.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "End it": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
+ "You end it. The campus is suddenly full of couples, which feels personal and is not.": {
+  "files": [
+   "src/game/daily/romanceChain.ts"
+  ],
+  "args": []
+ },
  "The fall ledger posts {0}. Aid covers {1}. Family covers {2}. {3}": {
   "files": [
    "src/game/economy.ts"
@@ -244,12 +4928,6 @@
   ]
  },
  "You pay the remainder before it can introduce itself.": {
-  "files": [
-   "src/game/economy.ts"
-  ],
-  "args": []
- },
- "A card declines. The balance moves somewhere that charges interest for the privilege.": {
   "files": [
    "src/game/economy.ts"
   ],
@@ -1263,20 +5941,6 @@
   ],
   "args": []
  },
- "Northline Systems": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
- "Brass & Harbor": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
  "Fieldnote Analytics": {
   "files": [
    "src/game/events/career.ts",
@@ -1291,21 +5955,6 @@
   ],
   "args": []
  },
- "Kindred Health": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
- "Vellum & Co.": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/events/life.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
  "Brightparcel": {
   "files": [
    "src/game/events/career.ts",
@@ -1313,21 +5962,7 @@
   ],
   "args": []
  },
- "Second Shift Labs": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
  "Halcyon Foods": {
-  "files": [
-   "src/game/events/career.ts",
-   "src/game/finale.ts"
-  ],
-  "args": []
- },
- "Paperroute Media": {
   "files": [
    "src/game/events/career.ts",
    "src/game/finale.ts"
@@ -1471,12 +6106,6 @@
   "args": []
  },
  "Entry level": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": []
- },
- "Associate": {
   "files": [
    "src/game/events/career.ts"
   ],
@@ -2260,25 +6889,11 @@
    "why"
   ]
  },
- "Accept the offer": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": []
- },
  "You say yes. The work is real and so is the paycheck. Your evenings get shorter, and your resume gets a line you can talk about for ten minutes.": {
   "files": [
    "src/game/events/career.ts"
   ],
   "args": []
- },
- "You took a paid internship at {0}.": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": [
-   "org"
-  ]
  },
  "$1,200 for the term; classes will feel it.": {
   "files": [
@@ -2337,12 +6952,6 @@
   ],
   "args": []
  },
- "Decline and protect your semester": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": []
- },
  "You thank them and say no. The semester stays manageable. You keep their email in case they ask again.": {
   "files": [
    "src/game/events/career.ts"
@@ -2372,14 +6981,6 @@
    "src/game/events/career.ts"
   ],
   "args": []
- },
- "You accepted an offer from {0} before graduation.": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": [
-   "org"
-  ]
  },
  "Negotiate before signing": {
   "files": [
@@ -2424,12 +7025,6 @@
   "args": [
    "org"
   ]
- },
- "Decline and keep searching": {
-  "files": [
-   "src/game/events/career.ts"
-  ],
-  "args": []
  },
  "You decide this is not the job you want. You send five more applications that night.": {
   "files": [
@@ -3875,12 +8470,6 @@
   ],
   "args": []
  },
- "Pick up extra shifts": {
-  "files": [
-   "src/game/events/life.ts"
-  ],
-  "args": []
- },
  "You trade the week for {0}. The money is real. The reading notices your absence.": {
   "files": [
    "src/game/events/life.ts"
@@ -4747,13 +9336,6 @@
    "dollars(s.money)"
   ]
  },
- "Call home": {
-  "files": [
-   "src/game/events/money.ts",
-   "src/game/week.ts"
-  ],
-  "args": []
- },
  "You call. There is a pause that costs everyone something. Then {0} arrives with a text that says \"we love you\" and does not mention the pause. You sit on the floor anyway.": {
   "files": [
    "src/game/events/money.ts"
@@ -4877,12 +9459,6 @@
   "args": []
  },
  "You cooked instead of paying campus prices.": {
-  "files": [
-   "src/game/events/money.ts"
-  ],
-  "args": []
- },
- "Skip it": {
   "files": [
    "src/game/events/money.ts"
   ],
@@ -5756,12 +10332,6 @@
   "args": [
    "p.name"
   ]
- },
- "Say no": {
-  "files": [
-   "src/game/events/personal.ts"
-  ],
-  "args": []
  },
  "You do not owe the past a sequel. The no is shaky and correct. You sleep better than you expect.": {
   "files": [
@@ -6972,12 +11542,6 @@
   "args": [
    "n.name"
   ]
- },
- "Leave it on read": {
-  "files": [
-   "src/game/events/social.ts"
-  ],
-  "args": []
  },
  "{0} will tell a mutual friend that you changed. You have. You also have a boundary. Both facts can sit in the same week.": {
   "files": [
@@ -8252,6 +12816,226 @@
    "firstName(state.cast.friend.name)"
   ]
  },
+ "Four years at {0}, and the diploma stayed on the other side of the stage.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "inst.name"
+  ]
+ },
+ "The degree is missing. The years still happened, and you were there for all of them.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "After four years of hard work, late nights, and an alarming amount of coffee, you graduated from {0} {1}.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "inst.name",
+   "honors.name"
+  ]
+ },
+ "It was not pretty. There were bad semesters, close calls, and at least one exam you would like erased from history. You graduated from {0} anyway.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "inst.name"
+  ]
+ },
+ "After four years of hard work, late nights, questionable decisions, and questionable financial management, you finally graduated from {0}.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "inst.name"
+  ]
+ },
+ "You also secured a job before graduation.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "You also landed a job at {0}.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "ending.employer ?? ''"
+  ]
+ },
+ "Not bad.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "And somehow you decided you wanted more school. Graduate school awaits.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "The job hunt is still going. The degree, at least, is yours to keep.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "What comes next does not have a title yet. You have a diploma and a little time to figure it out.": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Without the diploma": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Graduated with honors": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Graduated and hired": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Graduated the hard way": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Graduated": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Employed: {0} at {1}": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "ending.role ?? ''",
+   "ending.employer ?? ''"
+  ]
+ },
+ "Graduate school: {0}": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "ending.program ?? ending.outcome"
+  ]
+ },
+ "Unemployed and still applying": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Debt-free with money in the bank": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Debt-free": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "A manageable amount of debt": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Carrying a serious student loan": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Deep in student debt": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Won a scholarship": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Contributed to research": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Elected club officer": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Landed a job offer before graduation": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Completed {0} internships": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "state.internships.length"
+  ]
+ },
+ "Finished {0} projects": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "state.projects"
+  ]
+ },
+ "Worked while studying": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
+ "Member of {0}": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": [
+   "state.clubs[0]"
+  ]
+ },
+ "Earned a near-perfect semester": {
+  "files": [
+   "src/game/graduation.ts"
+  ],
+  "args": []
+ },
  "CampusPrime Residential": {
   "files": [
    "src/game/housing.ts"
@@ -8488,12 +13272,6 @@
   "args": []
  },
  "Apartment": {
-  "files": [
-   "src/game/locations.ts"
-  ],
-  "args": []
- },
- "Career fair": {
   "files": [
    "src/game/locations.ts"
   ],
@@ -9408,12 +14186,6 @@
   ],
   "args": []
  },
- "you alive": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
  "status check": {
   "files": [
    "src/game/npc/phone.ts"
@@ -9511,132 +14283,6 @@
   "args": []
  },
  "i have made a spreadsheet of snacks. thoughts": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "love that. talk soon!": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "ok yes. see you": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "haha fair": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "noted": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "fine": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "that tracks": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "that means a lot. thank you.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "glad you said that.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "anytime, really.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "ok good. I was worried": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "thank you for answering!!": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "sorry again. ok.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "Understood. Thank you.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "Appreciated.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "Very well.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "ok": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "cool": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "works": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "incredible. historic.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "I will allow it": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "lol ok boss": {
   "files": [
    "src/game/npc/phone.ts"
   ],
@@ -9780,7 +14426,775 @@
   ],
   "args": []
  },
- "want to get out for a bit?": {
+ "honestly pretty good!! you??": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "better now that you texted. what’s up": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "alive. you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine. talk.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I’m okay. really glad you asked.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "a little tired, but better. how are you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "okay!! I think. are you okay?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hi, yeah, I’m alright. you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I am well, thank you. And you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Doing fine. I hope you are too.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine. you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "busy, but fine.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "surviving on snacks and spite. you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "10/10 would text again. how are you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "pretty good! what’s up": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hey! doing ok": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "here. what’s up": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I’m alright, thanks for asking.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Doing okay. How about you?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "um, okay I think?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hi, yeah I’m fine": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I am well. Thank you for asking.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Fine, thank you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "chaotic but upright": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "alive, somehow": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hey. I’m ok.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine, I guess": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "here.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I’m alright. Just been busy.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Okay. Thanks.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I’m fine. did I do something?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "okay… hi": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I am fine.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Well enough.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "what": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "still here, unfortunately for my sleep": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok I guess": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yeah! what’s going on": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "lol hi again. I’m around": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "still here": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "go on": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I’m here. What’s on your mind?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Of course. Tell me.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yes?? I’m here": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "okay, I’m listening": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Yes. I am listening.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Go ahead.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yeah": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "the sequel!! go on": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "part two. I’m ready": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "it’s ok!! just text next time": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "we’re good. don’t vanish again tho": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "fine. noted.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok. we’re fine.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Thank you for saying that. We’re okay.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I appreciate it. Really.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "oh thank god. I thought you were mad": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "it’s ok!! I was worried": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Thank you. We can leave it there.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Appreciated. No harm done.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok. don’t do it again": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "apology accepted, with a tiny drumroll": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "forgiven. barely. kidding. mostly": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok. I’ll believe it if you actually show up": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sure. we’ll see": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sure": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "noted": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I hear you. It still stung a little.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Thanks. I’d like that to be true.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "okay… I just didn’t know what I did": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "alright. I’m still a little thrown": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Noted. I would prefer it not happen again.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Understood.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "whatever": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "hmm. the jury is eating snacks about it": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "apology logged. trust loading": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "omg thank you!!": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "right?? I’m still smiling": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "thanks": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yeah. that one was fine.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "That means a lot. Thank you.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Thank you. I needed that.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "really?? thank you, I wasn’t sure": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "oh! thank you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Thank you. That is kind.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I appreciate that.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I accept this award": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "screenshotting this. thank you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok!! later": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "no worries, talk soon": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "later": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Of course. Whenever you’re free.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "No rush.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok!! no pressure": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sure, whenever": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Certainly. Another time.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Of course.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "the later will be legendary": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "ok bye for now, hero": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "you already asked!! I’m still thinking": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "lol yes I saw. give me a sec": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "you asked. I saw.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "still deciding": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I know. I’m still figuring out the week.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "You asked already. I’ll answer properly.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "sorry, I saw, I just haven’t decided": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I know I know, I’m thinking": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "You asked already. I will answer.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Noted. I have not forgotten.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "you asked": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I heard you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "the sequel to the question. still loading": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yes, the ask has been received by the council": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "honestly kind of a rough week. but hi": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "tired, not gonna lie": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "tired": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "not great. you asked.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "Honestly, not my best week. Thank you for asking.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "A bit worn down. I’m glad you texted.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "not great, sorry, I don’t want to dump it on you": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "kind of overwhelmed": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "It has been a difficult week.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "I am tired, but managing.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "bad week": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "my brain has left the building": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "running on fumes and a granola bar": {
   "files": [
    "src/game/npc/phone.ts"
   ],
@@ -9804,17 +15218,51 @@
   ],
   "args": []
  },
+ "Can’t talk now, later?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
  "Saw your post. Nice.": {
   "files": [
    "src/game/npc/phone.ts"
   ],
   "args": []
  },
- "Can’t talk now, later?": {
+ "Yeah, I’m around. What’s up?": {
   "files": [
    "src/game/npc/phone.ts"
   ],
   "args": []
+ },
+ "You doing okay?": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "yes! I’ll text you a time": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": []
+ },
+ "You apologized to {0}.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
+ },
+ "{0} replied.": {
+  "files": [
+   "src/game/npc/phone.ts"
+  ],
+  "args": [
+   "npcFirst(npc)"
+  ]
  },
  "{0} picks up on the first ring and talks for twenty minutes about nothing and everything.": {
   "files": [
@@ -9917,28 +15365,6 @@
   ]
  },
  "{0} called and you missed it.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": [
-   "npcFirst(npc)"
-  ]
- },
- "You left {0} on read.": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": [
-   "npcFirst(npc)"
-  ]
- },
- "yes! I’ll text you a time": {
-  "files": [
-   "src/game/npc/phone.ts"
-  ],
-  "args": []
- },
- "{0} replied.": {
   "files": [
    "src/game/npc/phone.ts"
   ],
@@ -10434,86 +15860,6 @@
   ],
   "args": []
  },
- "Money +{0}": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": [
-   "dollars(money)"
-  ]
- },
- "Money −{0}": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": [
-   "dollars(-money)"
-  ]
- },
- "Debt +{0}": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": [
-   "dollars(debt)"
-  ]
- },
- "Debt −{0}": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": [
-   "dollars(-debt)"
-  ]
- },
- "Stress": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Energy": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Health": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Mood": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Social": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Skill": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Network": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "Reputation": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
  "Grades lift": {
   "files": [
    "src/game/presentation.ts"
@@ -10533,24 +15879,6 @@
   "args": [
    "gpaText(after.gpa)"
   ]
- },
- "You stop working": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "You are seeing someone": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
- },
- "A relationship ends": {
-  "files": [
-   "src/game/presentation.ts"
-  ],
-  "args": []
  },
  "{0} · Week {1}": {
   "files": [
@@ -10906,12 +16234,6 @@
   "args": []
  },
  "Readings, problem sets, the library at the hour it gets quiet.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": []
- },
- "Work out": {
   "files": [
    "src/game/week.ts"
   ],
@@ -11425,25 +16747,11 @@
   ],
   "args": []
  },
- "You finished a side project. It goes on the résumé.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": []
- },
  "You finished a side project nobody assigned.": {
   "files": [
    "src/game/week.ts"
   ],
   "args": []
- },
- "You are officially in {0}.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": [
-   "club"
-  ]
  },
  "You joined {0} and started showing up.": {
   "files": [
@@ -11474,21 +16782,6 @@
   ],
   "args": []
  },
- "You got hired: {0} ({1}/week). Shifts start next week.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": [
-   "job.title",
-   "dollars(job.weekly)"
-  ]
- },
- "You looked for work. Nothing yet.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": []
- },
  "Home sent {0} without being asked twice.": {
   "files": [
    "src/game/week.ts"
@@ -11504,12 +16797,6 @@
   "args": [
    "firstName(person.name)"
   ]
- },
- "You ran the week on fumes.": {
-  "files": [
-   "src/game/week.ts"
-  ],
-  "args": []
  },
  "Grades: excellent": {
   "files": [
@@ -11559,6 +16846,30 @@
   ],
   "args": []
  },
+ "Bachelor of Arts": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Bachelor of Science": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Bachelor of Fine Arts": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Bachelor of Business Administration": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
  "Calder": {
   "files": [
    "src/game/world.ts"
@@ -11572,6 +16883,36 @@
   "args": []
  },
  "Harborbend": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Brick, ivy, and a harbor wind that finds every gap in your coat.": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Earnest, overcommitted, and quietly competitive about how little anyone slept.": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Summa Cum Laude": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Magna Cum Laude": {
+  "files": [
+   "src/game/world.ts"
+  ],
+  "args": []
+ },
+ "Cum Laude": {
   "files": [
    "src/game/world.ts"
   ],
