@@ -17,6 +17,10 @@ export interface ChatMessage {
   /** Player messages: when the NPC will reply (week), or null if they will not. */
   replyAt?: number | null;
   read: boolean;
+  /** Which player line this message was, so a later reply can answer it. */
+  ask?: string;
+  /** Player message: waiting on a reply, already answered, or left unanswered. */
+  status?: 'waiting' | 'replied' | 'silent';
 }
 
 export interface Thread {
@@ -152,16 +156,6 @@ const OPENERS: Pool = {
   goofy: [t('EMERGENCY. not really. but also yes'), t('rate my life choices 1-10'), t('i have made a spreadsheet of snacks. thoughts')],
 };
 
-const REPLIES: Pool = {
-  upbeat: [t('love that. talk soon!'), t('ok yes. see you'), t('haha fair')],
-  dry: [t('noted'), t('fine'), t('that tracks')],
-  warm: [t('that means a lot. thank you.'), t('glad you said that.'), t('anytime, really.')],
-  anxious: [t('ok good. I was worried'), t('thank you for answering!!'), t('sorry again. ok.')],
-  formal: [t('Understood. Thank you.'), t('Appreciated.'), t('Very well.')],
-  blunt: [t('ok'), t('cool'), t('works')],
-  goofy: [t('incredible. historic.'), t('I will allow it'), t('lol ok boss')],
-};
-
 const BUSY: Pool = {
   upbeat: [t('ugh can’t, swamped. rain check??'), t('so slammed. miss you tho')],
   dry: [t('can’t. buried.'), t('not this week.')],
@@ -188,13 +182,209 @@ function voiced(npc: Npc, pools: Pool, rng: Rng): string {
   return pick(rng, pools[npc.voice]);
 }
 
-/** How many weeks until this NPC answers, from reliability, mood and relationship. */
+/** How many weeks until this NPC answers, from reliability, mood, relationship and how busy they are. */
 function replyDelay(npc: Npc, rng: Rng): number | null {
   const reliability = npc.personality.reliability;
-  const ghost = (100 - reliability) / 220 + (npc.bond.affection < 0 ? 0.25 : 0) + npc.bond.slights * 0.05 - npc.mood / 400;
-  if (rng.chance(clamp(ghost, 0.02, 0.6))) return null;
+  const busy = npc.routine.job || npc.routine.free.length <= 2 ? 0.08 : 0;
+  const ghost = (100 - reliability) / 220 + (npc.bond.affection < 0 ? 0.25 : 0) + npc.bond.slights * 0.05 - npc.mood / 400 + busy;
+  if (rng.chance(clamp(ghost, 0.02, 0.65))) return null;
+  if (npc.mood < -20 && rng.chance(0.45)) return rng.int(1, 2);
   if (reliability > 70 || npc.bond.affection > 50) return rng.chance(0.7) ? 0 : 1;
   return rng.int(0, 2);
+}
+
+type Tone = 'close' | 'cool' | 'plain';
+
+function toneOf(npc: Npc): Tone {
+  if (npc.bond.affection < 0 || npc.bond.slights >= 2) return 'cool';
+  if (npc.bond.affection >= 35) return 'close';
+  return 'plain';
+}
+
+function lastNpcText(thread: Thread): string | null {
+  for (let i = thread.messages.length - 1; i >= 0; i -= 1) {
+    if (thread.messages[i]!.from === 'npc') return thread.messages[i]!.text;
+  }
+  return null;
+}
+
+function pickFresh(rng: Rng, lines: string[], avoid: string | null): string {
+  const fresh = avoid ? lines.filter((line) => line !== avoid) : lines;
+  return rng.pick(fresh.length ? fresh : lines);
+}
+
+const HI: Record<Tone, Pool> = {
+  close: {
+    upbeat: [t('honestly pretty good!! you??'), t('better now that you texted. what’s up')],
+    dry: [t('alive. you?'), t('fine. talk.')],
+    warm: [t('I’m okay. really glad you asked.'), t('a little tired, but better. how are you?')],
+    anxious: [t('okay!! I think. are you okay?'), t('hi, yeah, I’m alright. you?')],
+    formal: [t('I am well, thank you. And you?'), t('Doing fine. I hope you are too.')],
+    blunt: [t('fine. you?'), t('busy, but fine.')],
+    goofy: [t('surviving on snacks and spite. you?'), t('10/10 would text again. how are you')],
+  },
+  plain: {
+    upbeat: [t('pretty good! what’s up'), t('hey! doing ok')],
+    dry: [t('fine'), t('here. what’s up')],
+    warm: [t('I’m alright, thanks for asking.'), t('Doing okay. How about you?')],
+    anxious: [t('um, okay I think?'), t('hi, yeah I’m fine')],
+    formal: [t('I am well. Thank you for asking.'), t('Fine, thank you.')],
+    blunt: [t('fine'), t('ok')],
+    goofy: [t('chaotic but upright'), t('alive, somehow')],
+  },
+  cool: {
+    upbeat: [t('hey. I’m ok.'), t('fine, I guess')],
+    dry: [t('fine.'), t('here.')],
+    warm: [t('I’m alright. Just been busy.'), t('Okay. Thanks.')],
+    anxious: [t('I’m fine. did I do something?'), t('okay… hi')],
+    formal: [t('I am fine.'), t('Well enough.')],
+    blunt: [t('fine'), t('what')],
+    goofy: [t('still here, unfortunately for my sleep'), t('ok I guess')],
+  },
+};
+
+const FOLLOW: Pool = {
+  upbeat: [t('yeah! what’s going on'), t('lol hi again. I’m around')],
+  dry: [t('still here'), t('go on')],
+  warm: [t('I’m here. What’s on your mind?'), t('Of course. Tell me.')],
+  anxious: [t('yes?? I’m here'), t('okay, I’m listening')],
+  formal: [t('Yes. I am listening.'), t('Go ahead.')],
+  blunt: [t('what'), t('yeah')],
+  goofy: [t('the sequel!! go on'), t('part two. I’m ready')],
+};
+
+const SORRY_OK: Pool = {
+  upbeat: [t('it’s ok!! just text next time'), t('we’re good. don’t vanish again tho')],
+  dry: [t('fine. noted.'), t('ok. we’re fine.')],
+  warm: [t('Thank you for saying that. We’re okay.'), t('I appreciate it. Really.')],
+  anxious: [t('oh thank god. I thought you were mad'), t('it’s ok!! I was worried')],
+  formal: [t('Thank you. We can leave it there.'), t('Appreciated. No harm done.')],
+  blunt: [t('ok. don’t do it again'), t('fine')],
+  goofy: [t('apology accepted, with a tiny drumroll'), t('forgiven. barely. kidding. mostly')],
+};
+
+const SORRY_COLD: Pool = {
+  upbeat: [t('ok. I’ll believe it if you actually show up'), t('sure. we’ll see')],
+  dry: [t('sure'), t('noted')],
+  warm: [t('I hear you. It still stung a little.'), t('Thanks. I’d like that to be true.')],
+  anxious: [t('okay… I just didn’t know what I did'), t('alright. I’m still a little thrown')],
+  formal: [t('Noted. I would prefer it not happen again.'), t('Understood.')],
+  blunt: [t('whatever'), t('sure')],
+  goofy: [t('hmm. the jury is eating snacks about it'), t('apology logged. trust loading')],
+};
+
+const CONGRATS: Pool = {
+  upbeat: [t('omg thank you!!'), t('right?? I’m still smiling')],
+  dry: [t('thanks'), t('yeah. that one was fine.')],
+  warm: [t('That means a lot. Thank you.'), t('Thank you. I needed that.')],
+  anxious: [t('really?? thank you, I wasn’t sure'), t('oh! thank you')],
+  formal: [t('Thank you. That is kind.'), t('I appreciate that.')],
+  blunt: [t('thanks'), t('yeah')],
+  goofy: [t('I accept this award'), t('screenshotting this. thank you')],
+};
+
+const LATER: Pool = {
+  upbeat: [t('ok!! later'), t('no worries, talk soon')],
+  dry: [t('ok'), t('later')],
+  warm: [t('Of course. Whenever you’re free.'), t('No rush.')],
+  anxious: [t('ok!! no pressure'), t('sure, whenever')],
+  formal: [t('Certainly. Another time.'), t('Of course.')],
+  blunt: [t('fine'), t('later')],
+  goofy: [t('the later will be legendary'), t('ok bye for now, hero')],
+};
+
+const AGAIN: Pool = {
+  upbeat: [t('you already asked!! I’m still thinking'), t('lol yes I saw. give me a sec')],
+  dry: [t('you asked. I saw.'), t('still deciding')],
+  warm: [t('I know. I’m still figuring out the week.'), t('You asked already. I’ll answer properly.')],
+  anxious: [t('sorry, I saw, I just haven’t decided'), t('I know I know, I’m thinking')],
+  formal: [t('You asked already. I will answer.'), t('Noted. I have not forgotten.')],
+  blunt: [t('you asked'), t('I heard you')],
+  goofy: [t('the sequel to the question. still loading'), t('yes, the ask has been received by the council')],
+};
+
+const TIRED: Pool = {
+  upbeat: [t('honestly kind of a rough week. but hi'), t('tired, not gonna lie')],
+  dry: [t('tired'), t('not great. you asked.')],
+  warm: [t('Honestly, not my best week. Thank you for asking.'), t('A bit worn down. I’m glad you texted.')],
+  anxious: [t('not great, sorry, I don’t want to dump it on you'), t('kind of overwhelmed')],
+  formal: [t('It has been a difficult week.'), t('I am tired, but managing.')],
+  blunt: [t('bad week'), t('tired')],
+  goofy: [t('my brain has left the building'), t('running on fumes and a granola bar')],
+};
+
+/** Lines the player can send right now, shaped by this conversation and the relationship. */
+export function playerLines(state: GameState, npcId: string): { id: string; text: string }[] {
+  const npc = state.world.npcs[npcId];
+  const thread = state.phone.threads.find((th) => th.members.length === 1 && th.members[0] === npcId);
+  const lines: { id: string; text: string }[] = [
+    { id: 'hi', text: t('Hey, how are you?') },
+    { id: 'hang', text: t('Want to hang out this week?') },
+  ];
+  if (npc && npc.bond.slights > 0) lines.push({ id: 'sorry', text: t('Sorry I went quiet.') });
+  else lines.push({ id: 'later', text: t('Can’t talk now, later?') });
+  if (state.phone.feed.some((post) => post.author === npcId)) lines.push({ id: 'congrats', text: t('Saw your post. Nice.') });
+  if (thread?.messages.some((msg) => msg.from === 'npc')) lines.push({ id: 'answer', text: t('Yeah, I’m around. What’s up?') });
+  if (npc && npc.bond.affection >= 30) lines.push({ id: 'check', text: t('You doing okay?') });
+  return lines;
+}
+
+function lineText(state: GameState, npcId: string, lineId: string): string {
+  return playerLines(state, npcId).find((line) => line.id === lineId)?.text
+    ?? PLAYER_LINES.find((line) => line.id === lineId)?.text
+    ?? PLAYER_LINES[0]!.text;
+}
+
+function composeReply(state: GameState, npc: Npc, thread: Thread, ask: string, rng: Rng): string {
+  const tone = toneOf(npc);
+  const avoid = lastNpcText(thread);
+  const askedHang = thread.messages.filter((msg) => msg.from === 'player' && msg.ask === 'hang').length;
+  if (ask === 'hang' && askedHang > 1) return pickFresh(rng, AGAIN[npc.voice], avoid);
+  if (ask === 'hang') {
+    const free = npc.routine.free.length > 0 && npc.mood > -25;
+    const yes = free && rng.chance(clamp(0.35 + npc.bond.affection / 180 + npc.personality.sociability / 300 + npc.mood / 250, 0.08, 0.9));
+    if (yes) {
+      makeInvite(state, npc, rng);
+      return pickFresh(rng, [t('yes! I’ll text you a time'), ...HI.close[npc.voice].slice(0, 1)], avoid);
+    }
+    return pickFresh(rng, BUSY[npc.voice], avoid);
+  }
+  if (ask === 'sorry') {
+    if (npc.bond.slights > 0 || npc.personality.empathy > 55) return pickFresh(rng, SORRY_OK[npc.voice], avoid);
+    return pickFresh(rng, SORRY_COLD[npc.voice], avoid);
+  }
+  if (ask === 'congrats') return pickFresh(rng, CONGRATS[npc.voice], avoid);
+  if (ask === 'later') return pickFresh(rng, LATER[npc.voice], avoid);
+  if (ask === 'answer') return pickFresh(rng, FOLLOW[npc.voice], avoid);
+  if ((ask === 'hi' || ask === 'check') && npc.mood < -12) return pickFresh(rng, TIRED[npc.voice], avoid);
+  return pickFresh(rng, HI[tone][npc.voice], avoid);
+}
+
+function applyReplyEffects(state: GameState, npc: Npc, ask: string, reply: string): void {
+  if (ask === 'sorry' && npc.bond.slights > 0) {
+    npc.bond.slights = Math.max(0, npc.bond.slights - 1);
+    changeBond(state, npc, npc.personality.empathy > 50 ? 1.5 : 0.4, 1);
+    remember(state, npc, 'favor', t`You apologized to ${npcFirst(npc)}.`);
+  } else if (ask === 'hang' && reply !== '' && !BUSY[npc.voice].includes(reply) && !AGAIN[npc.voice].includes(reply)) {
+    changeBond(state, npc, 1, 0.4);
+  } else if (ask === 'hang') {
+    npc.interest = clamp(npc.interest - 2, 0, 100);
+  } else if (ask === 'congrats' || ask === 'check') {
+    changeBond(state, npc, 0.6, 0.3);
+  } else if (ask === 'hi' || ask === 'answer') {
+    changeBond(state, npc, 0.3, 0.2);
+  }
+}
+
+function deliverOne(state: GameState, thread: Thread, npc: Npc, msg: ChatMessage, rng: Rng): void {
+  const ask = msg.ask ?? 'hi';
+  const reply = composeReply(state, npc, thread, ask, rng);
+  msg.replyAt = undefined;
+  msg.status = 'replied';
+  push(state, thread, 'npc', reply);
+  applyReplyEffects(state, npc, ask, reply);
+  if (rng.chance(0.35)) revealFact(state, npc, rng);
+  notify(state, 'message', t`${npcFirst(npc)} replied.`, false, thread.id);
 }
 
 // ---- Player actions --------------------------------------------------------------------
@@ -210,17 +400,47 @@ export const PLAYER_LINES = [
 export function sendMessage(state: GameState, npcId: string, lineId: string, rng: Rng): void {
   const npc = state.world.npcs[npcId];
   if (!npc?.bond.phone || npc.gone) return;
-  const line = PLAYER_LINES.find((l) => l.id === lineId) ?? PLAYER_LINES[0]!;
   const thread = threadFor(state, npcId);
-  const msg = push(state, thread, 'player', line.text);
-  msg.replyAt = replyDelay(npc, rng);
-  // Remember which line this was, so the reply can react to it.
-  (msg as ChatMessage & { ask?: string }).ask = line.id;
-  npc.bond.lastContact = state.weeksLived;
-  if (line.id === 'sorry' && npc.bond.slights > 0) {
-    npc.bond.slights = Math.max(0, npc.bond.slights - 1);
-    changeBond(state, npc, 1, 1);
+  // An earlier unanswered text is superseded by the new one, so the reply answers the latest ask.
+  for (const old of thread.messages) {
+    if (old.from === 'player' && old.status === 'waiting') {
+      old.replyAt = undefined;
+      old.status = 'silent';
+    }
   }
+  const msg = push(state, thread, 'player', lineText(state, npcId, lineId));
+  msg.ask = lineId;
+  const delay = replyDelay(npc, rng);
+  msg.replyAt = delay;
+  npc.bond.lastContact = state.weeksLived;
+  if (delay === null) {
+    msg.status = 'silent';
+    return;
+  }
+  if (delay === 0) {
+    deliverOne(state, thread, npc, msg, rng);
+    return;
+  }
+  msg.status = 'waiting';
+}
+
+/** Answers a thread from a daily-life choice: the text is stored and the NPC owes nothing more. */
+/** Delivers a message from an NPC into their thread. */
+export function receiveInThread(state: GameState, npcId: string, text: string): void {
+  const npc = state.world.npcs[npcId];
+  if (!npc?.bond.phone || npc.gone) return;
+  push(state, threadFor(state, npcId), 'npc', text);
+}
+
+export function replyInThread(state: GameState, npcId: string, lineId: string): void {
+  const npc = state.world.npcs[npcId];
+  if (!npc?.bond.phone || npc.gone) return;
+  const thread = threadFor(state, npcId);
+  const msg = push(state, thread, 'player', lineText(state, npcId, lineId));
+  msg.ask = lineId;
+  msg.status = 'replied';
+  npc.bond.lastContact = state.weeksLived;
+  markThreadRead(state, thread.id);
 }
 
 export function markThreadRead(state: GameState, threadId: string): void {
@@ -239,7 +459,7 @@ export function callNpc(state: GameState, npcId: string, rng: Rng): CallRecord |
   const npc = state.world.npcs[npcId];
   if (!npc?.bond.phone || npc.gone) return null;
   const record: CallRecord = { id: id(state), npc: npcId, week: state.weeksLived, outgoing: true, outcome: 'no-answer' };
-  if (state.pace === 'weekly') state.stats.energy = clamp(state.stats.energy - 3, 0, 100);
+  if (state.pace !== 'classic') state.stats.energy = clamp(state.stats.energy - 3, 0, 100);
   state.phone.callsThisWeek += 1;
   const answerChance = clamp(0.35 + npc.personality.reliability / 250 + npc.bond.affection / 300 + npc.mood / 400 - (npc.routine.job ? 0.08 : 0), 0.08, 0.92);
   if (rng.chance(answerChance)) {
@@ -248,7 +468,7 @@ export function callNpc(state: GameState, npcId: string, rng: Rng): CallRecord |
     changeBond(state, npc, 1.5, 0.5);
     npc.away = 0;
     revealFact(state, npc, rng);
-    if (state.pace === 'weekly') state.stats.happiness = clamp(state.stats.happiness + 1, 0, 100);
+    if (state.pace !== 'classic') state.stats.happiness = clamp(state.stats.happiness + 1, 0, 100);
   } else if (rng.chance(0.45)) {
     record.outcome = 'busy';
   } else {
@@ -289,7 +509,7 @@ export function answerCall(state: GameState, rng: Rng, mode: 'answer' | 'decline
     record.text = callLine(npc, rng);
     changeBond(state, npc, 1.5, 0.5);
     npc.away = 0;
-    if (state.pace === 'weekly') state.stats.energy = clamp(state.stats.energy - 2, 0, 100);
+    if (state.pace !== 'classic') state.stats.energy = clamp(state.stats.energy - 2, 0, 100);
     revealFact(state, npc, rng);
   } else {
     record.outcome = mode === 'busy' ? 'busy' : 'declined';
@@ -361,7 +581,7 @@ export function tickPhone(state: GameState, rng: Rng, inSession: boolean): void 
   for (const thread of state.phone.threads) {
     if (!thread.awaiting) continue;
     const last = thread.messages[thread.messages.length - 1];
-    if (!last || last.from !== 'npc' || state.weeksLived - last.week < 2) continue;
+    if (!last || last.from !== 'npc' || state.weeksLived - last.week < (state.pace === 'life' ? 3 : 2)) continue;
     const npc = state.world.npcs[thread.members[0]!];
     if (!npc || thread.members.length > 1) continue;
     thread.awaiting = false;
@@ -376,27 +596,27 @@ function deliverReplies(state: GameState, rng: Rng): void {
     if (thread.members.length !== 1) continue;
     const npc = state.world.npcs[thread.members[0]!];
     if (!npc || npc.gone) continue;
-    for (const msg of thread.messages) {
-      if (msg.from !== 'player' || msg.replyAt === undefined || msg.replyAt === null) continue;
-      if (state.weeksLived < msg.week + msg.replyAt) continue;
-      msg.replyAt = undefined;
-      const asked = (msg as ChatMessage & { ask?: string }).ask === 'hang';
-      if (asked && rng.chance(0.55 + npc.bond.affection / 300)) {
-        makeInvite(state, npc, rng);
-        push(state, thread, 'npc', t('yes! I’ll text you a time'));
-      } else if (asked) {
-        push(state, thread, 'npc', voiced(npc, BUSY, rng));
-      } else {
-        push(state, thread, 'npc', voiced(npc, REPLIES, rng));
-        if (rng.chance(0.45)) revealFact(state, npc, rng);
+    const due = thread.messages.filter((msg) => msg.from === 'player' && msg.status === 'waiting' && msg.replyAt != null && state.weeksLived >= msg.week + msg.replyAt);
+    const latest = due[due.length - 1];
+    for (const msg of due) {
+      if (msg !== latest) {
+        msg.replyAt = undefined;
+        msg.status = 'silent';
       }
-      notify(state, 'message', t`${npcFirst(npc)} replied.`, false, thread.id);
     }
-    // A reply that was promised and never came.
+    if (latest) deliverOne(state, thread, npc, latest, rng);
+    // Older saves have replyAt without status. Answer those once, the same way.
     for (const msg of thread.messages) {
-      if (msg.from === 'player' && msg.replyAt === null && state.weeksLived >= msg.week + 2) {
+      if (msg.from !== 'player' || msg.status || msg.replyAt === undefined || msg.replyAt === null) continue;
+      if (state.weeksLived < msg.week + msg.replyAt) continue;
+      msg.ask = msg.ask ?? (msg as ChatMessage & { ask?: string }).ask ?? 'hi';
+      deliverOne(state, thread, npc, msg, rng);
+    }
+    for (const msg of thread.messages) {
+      if (msg.from === 'player' && msg.status === 'silent' && msg.replyAt === null && state.weeksLived >= msg.week + 2) {
         msg.replyAt = undefined;
         remember(state, npc, 'ignored', t`${npcFirst(npc)} never answered you.`);
+        changeBond(state, npc, -0.4, -0.6);
       }
     }
   }
@@ -423,7 +643,7 @@ function npcOutreach(state: GameState, rng: Rng, inSession: boolean): void {
       notify(state, 'call', t`${npcFirst(npc)} is calling.`, true, npc.id);
     } else {
       const th = threadFor(state, npc.id);
-      push(state, th, 'npc', voiced(npc, OPENERS, rng));
+      push(state, th, 'npc', npc.mood < -12 ? pickFresh(rng, TIRED[npc.voice], lastNpcText(th)) : voiced(npc, toneOf(npc) === 'close' ? HI.close : OPENERS, rng));
       notify(state, 'message', t`${npcFirst(npc)} messaged you.`, false, th.id);
     }
     void inSession;
@@ -448,7 +668,7 @@ function makeInvite(state: GameState, npc: Npc, rng: Rng): void {
 
 function expireInvites(state: GameState): void {
   for (const invite of state.phone.invites) {
-    if (invite.status === 'pending' && state.weeksLived - invite.week >= 1) {
+    if (invite.status === 'pending' && state.weeksLived - invite.week >= (state.pace === 'life' ? 3 : 1)) {
       invite.status = 'expired';
       const npc = state.world.npcs[invite.npc];
       if (npc) {

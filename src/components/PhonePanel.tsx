@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { majorById } from '../game/majors';
 import { GOAL_LABEL, INTEREST_LABEL } from '../game/npc/generate';
 import {
@@ -6,10 +6,11 @@ import {
   callNpc,
   likePost,
   markThreadRead,
-  PLAYER_LINES,
+  playerLines,
   respondInvite,
   sendMessage,
   syncPhoneContacts,
+  threadFor,
   unreadCount,
   type Thread,
 } from '../game/npc/phone';
@@ -47,6 +48,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
   const [tab, setTab] = useState<Tab>(state.phone.ringing ? 'calls' : 'home');
   const [threadId, setThreadId] = useState<string | null>(null);
   const [contactId, setContactId] = useState<string | null>(null);
+  const [sending, setSending] = useState<string | null>(null);
   const people = useMemo(() => contacts(state), [state]);
   const unread = unreadCount(state);
   const notices = state.phone.notices.filter((n) => !n.read).length;
@@ -61,7 +63,21 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
     onChange(next);
   }
 
+  const synced = useRef(false);
+  useEffect(() => {
+    if (synced.current) return;
+    synced.current = true;
+    const missing = contacts(state).some((npc) => npc.bond.phone && !state.phone.threads.some((th) => th.members.length === 1 && th.members[0] === npc.id));
+    if (!missing) return;
+    const next = structuredClone(state);
+    syncPhoneContacts(next);
+    onChange(next);
+  }, [state, onChange]);
+
   const thread = threadId ? state.phone.threads.find((th) => th.id === threadId) : null;
+  const lastPlayer = thread ? [...thread.messages].reverse().find((msg) => msg.from === 'player') : null;
+  const waiting = Boolean(lastPlayer && lastPlayer.status === 'waiting' && thread?.messages[thread.messages.length - 1]?.from === 'player');
+  const silent = Boolean(lastPlayer && lastPlayer.status === 'silent' && thread?.messages[thread.messages.length - 1]?.from === 'player');
   const contact = contactId ? state.world.npcs[contactId] : null;
 
   const apps: { id: Tab; label: string; badge: number }[] = [
@@ -135,12 +151,31 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
             {thread.messages.map((msg) => (
               <p key={msg.id} className={`bubble ${msg.from}`}>{tr(msg.text)}</p>
             ))}
+            {sending && <p className="bubble player pending">{ui('phone.sending')}</p>}
           </div>
+          {waiting && <p className="help" role="status">{ui('phone.unanswered')}</p>}
+          {silent && <p className="help" role="status">{ui('phone.noReply')}</p>}
           {thread.members.length === 1 && (
             <div className="phone-replies">
               <p className="help">{ui('phone.typeReply')}</p>
-              {PLAYER_LINES.map((line) => (
-                <button key={line.id} className="ghost" onClick={() => act((next, rng) => sendMessage(next, thread.members[0]!, line.id, rng))}>
+              {playerLines(state, thread.members[0]!).map((line) => (
+                <button
+                  key={line.id}
+                  className="ghost"
+                  disabled={Boolean(sending)}
+                  onClick={() => {
+                    const npcId = thread.members[0]!;
+                    setSending(line.id);
+                    window.setTimeout(() => {
+                      act((next, rng) => {
+                        sendMessage(next, npcId, line.id, rng);
+                        const open = next.phone.threads.find((th) => th.id === thread.id);
+                        if (open) markThreadRead(next, open.id);
+                      });
+                      setSending(null);
+                    }, 450);
+                  }}
+                >
                   {tr(line.text)}
                 </button>
               ))}
@@ -183,10 +218,16 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
           {contact.memories.slice(-4).map((memory, i) => <p key={i} className="contact-note">{tr(memory.text)}</p>)}
           <RelationLine state={state} npc={contact} />
           <div className="row">
-            <button className="ghost" onClick={() => { const th = state.phone.threads.find((item) => item.members.length === 1 && item.members[0] === contact.id); setTab('messages'); setContactId(null); if (th) setThreadId(th.id); }}>{ui('phone.message')}</button>
+            <button className="ghost" onClick={() => {
+              const id = contact.id;
+              act((next) => { threadFor(next, id); });
+              setTab('messages');
+              setContactId(null);
+              setThreadId(`t:${id}`);
+            }}>{ui('phone.message')}</button>
             <button className="primary" onClick={() => act((next, rng) => { callNpc(next, contact.id, rng); })}>{ui('phone.call')}</button>
           </div>
-          <p className="help">{ui('phone.callCost')}</p>
+          <p className="help">{ui(state.pace === 'life' ? 'phone.callEnergy' : 'phone.callCost')}</p>
         </div>
       )}
 
