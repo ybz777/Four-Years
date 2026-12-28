@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAudioSettings, setAudioSettings, subscribeAudio, unlockAudio } from '../audio/cues';
+import type { Bus } from '../audio/settings';
 import { useI18n } from '../i18n/react';
 import { updateSettings, type Settings } from '../settings';
 import { LanguagePicker } from './LanguagePicker';
@@ -22,6 +23,25 @@ function Slider({ label, value, onChange }: { label: string; value: number; onCh
       <span>{label}</span>
       <input type="range" min={0} max={100} step={5} value={Math.round(value * 100)} aria-label={label} onChange={(event) => { unlockAudio(); onChange(Number(event.target.value) / 100); }} />
     </label>
+  );
+}
+
+const BUS_LABEL = { music: 'settings.music', sfx: 'settings.sfx', ambience: 'settings.ambience', voice: 'settings.voice' } as const;
+
+function BusSlider({ bus, audio }: { bus: Bus; audio: ReturnType<typeof getAudioSettings> }) {
+  const { ui } = useI18n();
+  const label = ui(BUS_LABEL[bus]);
+  const muted = audio.mute[bus];
+  return (
+    <div className="setting-row slider bus">
+      <span>{label}</span>
+      <input type="range" min={0} max={100} step={5} value={Math.round(audio[bus] * 100)} aria-label={label}
+        onChange={(event) => { unlockAudio(); setAudioSettings({ [bus]: Number(event.target.value) / 100, mute: { ...audio.mute, [bus]: false } }); }} />
+      <button className={`ghost bus-mute${muted ? ' on' : ''}`} aria-pressed={muted} aria-label={ui('settings.muteBus', { name: label })}
+        onClick={() => { unlockAudio(); setAudioSettings({ mute: { ...audio.mute, [bus]: !muted } }); }}>
+        {ui(muted ? 'settings.off' : 'settings.on')}
+      </button>
+    </div>
   );
 }
 
@@ -57,8 +77,7 @@ export function SettingsPanel({ onClose, onTutorial }: { onClose: () => void; on
         <h3>{ui('settings.sound')}</h3>
         <Toggle label={ui('settings.mute')} value={audio.muted} onChange={(muted) => setAudioSettings({ muted })} />
         <Slider label={ui('settings.master')} value={audio.volume} onChange={(volume) => setAudioSettings({ volume, muted: false })} />
-        <Slider label={ui('settings.music')} value={audio.music} onChange={(music) => setAudioSettings({ music })} />
-        <Slider label={ui('settings.sfx')} value={audio.sfx} onChange={(sfx) => setAudioSettings({ sfx })} />
+        {(['music', 'sfx', 'ambience', 'voice'] as const).map((bus) => <BusSlider key={bus} bus={bus} audio={audio} />)}
         <Toggle label={ui('settings.reduceMotion')} help={ui('settings.reduceMotionHelp')} value={settings.reduceMotion} onChange={(reduceMotion) => updateSettings({ reduceMotion })} />
         <Toggle label={ui('settings.contentWarnings')} help={ui('settings.contentWarningsHelp')} value={settings.contentWarnings} onChange={(contentWarnings) => updateSettings({ contentWarnings })} />
         <Toggle label={ui('settings.confirm')} help={ui('settings.confirmHelp')} value={settings.confirmDestructive} onChange={(confirmDestructive) => updateSettings({ confirmDestructive })} />
