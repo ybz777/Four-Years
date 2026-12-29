@@ -175,6 +175,7 @@ describe('Backgrounds', () => {
     }
     for (const backdrop of PLANNED_BACKDROPS) {
       expect(existsSync(`public${backdrop.src}`), backdrop.src).toBe(false);
+      expect(BACKDROPS.some((b) => b.id === backdrop.id)).toBe(false);
     }
   });
 
