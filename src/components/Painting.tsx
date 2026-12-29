@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { assetUrl } from '../assetUrl';
+import { readStored, writeStored } from '../desktop';
 import { LOCATION_NAMES } from '../game/locations';
-import { pickBackdrop, type Backdrop, type BackdropContext } from '../game/scenes';
+import { ORIGINAL_BACKDROPS, parseMemories, pickBackdrop, rememberBackdrop, storeMemory, type Backdrop, type BackdropContext, type BackdropMemory } from '../game/scenes';
 import type { LocationId, Season, Weather } from '../game/types';
 
-/** Remembers recent paintings so the next scene can differ without ping-ponging. */
-const shown = { key: '', current: '', recent: [] as string[] };
+const MEMORY_KEY = 'four-years-backdrop-memory';
+/** Remembers recent paintings so the next scene differs, also across a reload. */
+let shown: BackdropMemory[] | undefined;
+let stored = '';
 
 function artSrc(path: string): string {
   if (/^(data:|blob:|https?:)/.test(path)) return path;
@@ -13,14 +16,12 @@ function artSrc(path: string): string {
 }
 
 function choose(c: BackdropContext): Backdrop {
-  const key = `${c.location}:${c.seed}:${c.event ?? ''}:${c.moment ?? ''}`;
-  if (shown.key !== key) {
-    if (shown.current) shown.recent = [...shown.recent, shown.current].slice(-4);
-    shown.key = key;
-  }
-  const b = pickBackdrop(c, shown.recent);
-  shown.current = b.id;
-  return b;
+  // Menus and endings keep fixed paintings and leave the history of a life alone.
+  if (c.run === undefined) return pickBackdrop(c, undefined, c.cues ? undefined : ORIGINAL_BACKDROPS);
+  shown ??= parseMemories(readStored(MEMORY_KEY));
+  const { memory, backdrop } = rememberBackdrop(shown.find((m) => m.run === c.run) ?? null, c);
+  shown = storeMemory(shown, memory);
+  return backdrop;
 }
 
 function Rain() {
@@ -77,10 +78,17 @@ export function Painting({
   const place = artSrc(backdrop.src);
   const fallback = artSrc(`/art/places/${location}.jpg`);
   const [failed, setFailed] = useState<string | null>(null);
-  const [placeFailed, setPlaceFailed] = useState(false);
+  const [placeFailed, setPlaceFailed] = useState<string | null>(null);
   const eventImage = image && failed !== image ? artSrc(image) : null;
-  const paintingSrc = eventImage ?? (placeFailed ? fallback : place);
-  useEffect(() => setPlaceFailed(false), [backdrop.id]);
+  const paintingSrc = eventImage ?? (placeFailed === place ? fallback : place);
+  const live = context?.run !== undefined;
+  useEffect(() => {
+    if (!live || !shown) return;
+    const raw = JSON.stringify(shown);
+    if (raw === stored) return;
+    stored = raw;
+    writeStored(MEMORY_KEY, raw);
+  });
   const outdoor = Boolean(backdrop.outdoor) && !eventImage;
   const night = weather === 'night' && !backdrop.night && !eventImage;
   const label = LOCATION_NAMES[location];
@@ -89,6 +97,7 @@ export function Painting({
       className={`painting-wrap${eventImage ? ' event-art' : ` season-${season} weather-${weather}`}${night ? ' dim-night' : ''} year-${year}`}
       role="img"
       aria-label={label}
+      data-backdrop={backdrop.id}
     >
       <img
         key={paintingSrc}
@@ -97,7 +106,7 @@ export function Painting({
         alt=""
         onError={() => {
           if (image && failed !== image) setFailed(image);
-          else setPlaceFailed(true);
+          else setPlaceFailed(place);
         }}
       />
       {!eventImage && location === 'apartment' && slogan && <p className="slogan-plaque">{slogan}</p>}

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { playSfx } from '../audio/cues';
 import { useI18n } from '../i18n/react';
 import { graduationOf, type Graduation } from '../game/graduation';
+import { graduationContext } from '../game/scenes';
 import { gpaText } from '../game/text';
 import type { Ending, GameState } from '../game/types';
 import { commencementDate, Diploma } from './Diploma';
@@ -66,7 +67,7 @@ export function EndingScreen({ ending, state, onNewLife }: { ending: Ending; sta
   if (g && step === 'ceremony') {
     return (
       <div className="stage">
-        <Painting location={g.graduated ? 'graduation' : 'quad'} season="spring" weather={g.graduated ? 'golden' : 'overcast'} year={4} scene={g.graduated ? 'ceremony' : undefined} />
+        <Painting location={g.graduated ? 'graduation' : 'quad'} season="spring" weather={g.graduated ? 'golden' : 'overcast'} year={4} scene={g.graduated ? 'ceremony' : undefined} context={g.graduated ? graduationContext('ceremony', ending.seed) : undefined} />
         <div className="grain" />
         <div className="vignette" />
         <Ceremony
@@ -85,7 +86,7 @@ export function EndingScreen({ ending, state, onNewLife }: { ending: Ending; sta
   if (g && step === 'diploma') {
     return (
       <div className="stage">
-        <Painting location="graduation" season="spring" weather="golden" year={4} scene="diploma" />
+        <Painting location="graduation" season="spring" weather="golden" year={4} scene="diploma" context={graduationContext('diploma', ending.seed)} />
         <div className="grain" />
         <div className="vignette" />
         <div className="grad-stage">
