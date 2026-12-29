@@ -2,6 +2,8 @@
   "name": "four-years",
   "private": true,
   "version": "0.2.0",
+  "description": "A satirical, randomized college-life simulation.",
+  "author": "Four Years",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -17,16 +19,27 @@
   "build": {
     "appId": "com.fouryears.game",
     "productName": "Four Years",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "electron/**/*", "build/icon.ico", "package.json"],
     "asar": true,
     "win": {
-      "target": ["dir", "nsis"],
-      "artifactName": "FourYears-${version}-${os}-${arch}.${ext}"
+      "icon": "build/icon.ico",
+      "target": ["nsis"],
+      "artifactName": "FourYears-${version}-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Four Years",
+      "uninstallDisplayName": "Four Years",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": false
     }
   },
   "dependencies": {

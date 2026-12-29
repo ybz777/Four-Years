@@ -35,6 +35,15 @@ Windows installer:
 npm run dist:win
 ```
 
+If OneDrive locks the project `release` folder, write the installer outside the repo:
+
+```
+npm run build
+npx electron-builder --win nsis --config.directories.output="C:\Users\aaron\four-years-release"
+```
+
+The installer is `FourYears-0.2.0-Setup.exe`. It is separate from the unpacked folder build. The installer can create a desktop shortcut and a Start Menu shortcut, and it can be uninstalled from Windows Settings or the Start Menu. Uninstalling leaves saves in `%APPDATA%\Four Years\saves\`.
+
 Run the packaged game:
 
 ```
