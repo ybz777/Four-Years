@@ -348,9 +348,15 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.choice:hover:not(:disabled), .primary:hover, .ghost:hover {
+.choice:hover:not(:disabled), .ghost:hover {
   transform: translateY(-1px);
   background: white;
+}
+
+.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #3a2a22;
+  color: var(--paper-solid);
 }
 
 .choice strong { display: block; font-weight: 600; }
@@ -978,7 +984,8 @@ input[type="text"], select {
 /* Language picker and settings */
 .language-picker { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: inherit; font-size: calc(14px * var(--text-scale, 1)); }
 .language-picker select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 252, 245, 0.92); color: #2a1f18; }
-.poster .language-picker { color: #f6efe2; }
+.poster .language-picker { color: #f6efe2; width: fit-content; }
+.poster .language-picker select { width: auto; min-width: 9rem; }
 .settings-overlay { position: fixed; z-index: 30; justify-content: center; align-items: flex-start; overflow: auto; }
 .settings { width: min(520px, 100%); display: flex; flex-direction: column; gap: 12px; }
 .settings h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: calc(18px * var(--text-scale, 1)); }
@@ -1014,3 +1021,69 @@ input[type="text"], select {
 .save-slot { border-top: 1px solid var(--line); padding-top: 10px; }
 .content-note { padding: 8px 0; }
 .tutorial-overlay { justify-content: center; align-items: center; }
+
+/* ---- Main menu, save slots, and phone navigation ---- */
+.menu-stage .painting-wrap { animation: menu-drift 28s ease-in-out infinite alternate; }
+@keyframes menu-drift { from { transform: scale(1.02); } to { transform: scale(1.06); } }
+.reduce-motion .menu-stage .painting-wrap { animation: none; }
+.menu-poster { animation: menu-in 420ms ease-out; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.reduce-motion .menu-poster { animation: none; }
+.menu-actions { max-width: 28rem; }
+.poster .ghost, .poster .ghost:hover {
+  color: #f6efe2;
+  background: rgba(20, 12, 8, 0.48);
+  border: 1px solid rgba(246, 239, 226, 0.42);
+}
+.poster .ghost:hover, .poster .primary:hover { transform: translateY(-1px); }
+.poster .ghost:active, .poster .primary:active { transform: translateY(1px); }
+.poster .ghost:disabled, .poster .primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.poster .primary { background: #f3e2b8; color: #241910; }
+.save-slot-body { display: flex; gap: 12px; align-items: flex-start; }
+.save-thumb { width: 112px; height: 63px; object-fit: cover; border-radius: 8px; flex: none; background: #2a211c; }
+.dossier.saves .primary,
+.dossier.credits-screen .primary {
+  background: var(--ink);
+  color: var(--paper-solid);
+}
+.dossier.saves,
+.dossier.credits-screen {
+  display: block;
+  width: min(760px, calc(100% - 32px));
+  min-height: auto;
+  margin: 6vh auto;
+  padding: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.dossier.credits-screen { max-width: 40rem; }
+.phone .phone-back, .phone .ghost, .phone .primary {
+  color: #f6efe2;
+  border: 1px solid rgba(246, 239, 226, 0.35);
+  background: rgba(246, 239, 226, 0.08);
+}
+.phone .phone-back {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+.phone .phone-back:hover, .phone .ghost:hover, .phone .primary:hover, .phone .phone-app:hover, .phone .phone-row:hover {
+  background: rgba(246, 239, 226, 0.18);
+}
+.phone .phone-back:active, .phone .ghost:active, .phone .phone-app:active { transform: translateY(1px); }
+.phone-app { background: rgba(246, 239, 226, 0.08); color: #f6efe2; border-color: rgba(246, 239, 226, 0.22); }
+.phone-row { color: #f6efe2; }
+.phone-row span, .phone-row small { color: rgba(246, 239, 226, 0.74); }
+.bubble.npc { color: #241910; }
+.bubble.player { color: #f6efe2; background: rgba(246, 239, 226, 0.14); }
+.phone .help, .phone .blurb, .phone .section-label, .phone .contact-stats, .phone .contact-note { color: rgba(246, 239, 226, 0.78); }

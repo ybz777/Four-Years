@@ -89,6 +89,11 @@ describe('Ending screen Start a New Life button', () => {
       start?.click();
     });
 
+    expect(document.body.textContent).toContain('Choose a save slot');
+    await act(async () => {
+      buttonNamed('Start a new life in slot 2')?.click();
+    });
+
     expect(document.body.textContent).toContain('Roll a life');
     expect(buttonNamed('Start Life')).toBeTruthy();
     expect(document.body.textContent).not.toContain(finished.character.name);

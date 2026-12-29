@@ -23,7 +23,12 @@ import type { GameState } from '../game/types';
 import { useI18n } from '../i18n/react';
 import { Portrait } from './Portrait';
 
-type Tab = 'home' | 'messages' | 'contacts' | 'calls' | 'social' | 'calendar' | 'notifications';
+type Tab = 'messages' | 'contacts' | 'calls' | 'social' | 'calendar' | 'notifications';
+type PhoneView =
+  | { screen: 'home' }
+  | { screen: Tab }
+  | { screen: 'thread'; threadId: string }
+  | { screen: 'contact'; contactId: string };
 
 function factText(fact: Fact, tr: (s: string) => string): string {
   if (fact.kind === 'major') return tr(majorById(fact.value as Npc['majorId']).name);
@@ -45,10 +50,32 @@ function Meter({ value, label }: { value: number; label: string }) {
 
 export function PhonePanel({ state, onChange, onClose }: { state: GameState; onChange: (state: GameState) => void; onClose: () => void }) {
   const { tr, ui } = useI18n();
-  const [tab, setTab] = useState<Tab>(state.phone.ringing ? 'calls' : 'home');
-  const [threadId, setThreadId] = useState<string | null>(null);
-  const [contactId, setContactId] = useState<string | null>(null);
+  const [stack, setStack] = useState<PhoneView[]>(() => (state.phone.ringing ? [{ screen: 'home' }, { screen: 'calls' }] : [{ screen: 'home' }]));
   const [sending, setSending] = useState<string | null>(null);
+  const view = stack[stack.length - 1] ?? { screen: 'home' as const };
+  const tab = view.screen === 'thread' ? 'messages' : view.screen === 'contact' ? 'contacts' : view.screen;
+  const threadId = view.screen === 'thread' ? view.threadId : null;
+  const contactId = view.screen === 'contact' ? view.contactId : null;
+
+  function push(next: PhoneView) {
+    setStack((current) => [...current, next]);
+  }
+  function back() {
+    setStack((current) => (current.length > 1 ? current.slice(0, -1) : current));
+  }
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      event.preventDefault();
+      if (stack.length > 1) back();
+      else onClose();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [stack.length, onClose]);
   const people = useMemo(() => contacts(state), [state]);
   const unread = unreadCount(state);
   const notices = state.phone.notices.filter((n) => !n.read).length;
@@ -95,7 +122,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
       <header className="phone-head">
         <div>
           <p className="phone-time">{ui('phone.yearLabel', { year: tr(yearName(state.time.year)), label: tr(state.time.label) })}</p>
-          <h2>{tab === 'home' ? ui('phone.brand') : apps.find((a) => a.id === tab)?.label}</h2>
+          <h2>{view.screen === 'home' ? ui('phone.brand') : apps.find((a) => a.id === tab)?.label}</h2>
         </div>
         <button className="phone-close" onClick={onClose} aria-label={ui('phone.close')}>×</button>
       </header>
@@ -112,17 +139,14 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
         </div>
       )}
 
-      {tab !== 'home' && !thread && !contact && (
-        <button className="ghost phone-back" onClick={() => setTab('home')}>{ui('phone.home')}</button>
-      )}
-      {(thread || contact) && (
-        <button className="ghost phone-back" onClick={() => { setThreadId(null); setContactId(null); }}>{ui('phone.back')}</button>
+      {stack.length > 1 && (
+        <button className="phone-back" onClick={back}>{ui('phone.back')}</button>
       )}
 
-      {tab === 'home' && !thread && !contact && (
+      {view.screen === 'home' && (
         <div className="phone-apps">
           {apps.map((app) => (
-            <button key={app.id} className="phone-app" onClick={() => setTab(app.id)}>
+            <button key={app.id} className="phone-app" onClick={() => push({ screen: app.id })}>
               <span>{app.label}</span>
               {app.badge > 0 && <em>{app.badge}</em>}
             </button>
@@ -135,7 +159,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
           {state.phone.threads.length === 0 && <li className="blurb">{ui('phone.noMessages')}</li>}
           {state.phone.threads.map((th) => (
             <li key={th.id}>
-              <button className="phone-row" onClick={() => { setThreadId(th.id); act((next) => markThreadRead(next, th.id)); }}>
+              <button className="phone-row" onClick={() => { push({ screen: 'thread', threadId: th.id }); act((next) => markThreadRead(next, th.id)); }}>
                 <strong>{threadTitle(state, th, tr)}</strong>
                 <span>{tr(th.messages[th.messages.length - 1]?.text ?? '')}</span>
                 {th.unread > 0 && <em>{th.unread}</em>}
@@ -189,7 +213,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
           {people.length === 0 && <li className="blurb">{ui('phone.noContacts')}</li>}
           {people.map((person) => (
             <li key={person.id}>
-              <button className="phone-row" onClick={() => setContactId(person.id)}>
+              <button className="phone-row" onClick={() => push({ screen: 'contact', contactId: person.id })}>
                 <Portrait spec={person.portrait} size={40} label="" />
                 <span>
                   <strong>{person.name}</strong>
@@ -221,9 +245,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
             <button className="ghost" onClick={() => {
               const id = contact.id;
               act((next) => { threadFor(next, id); });
-              setTab('messages');
-              setContactId(null);
-              setThreadId(`t:${id}`);
+              setStack([{ screen: 'home' }, { screen: 'messages' }, { screen: 'thread', threadId: `t:${id}` }]);
             }}>{ui('phone.message')}</button>
             <button className="primary" onClick={() => act((next, rng) => { callNpc(next, contact.id, rng); })}>{ui('phone.call')}</button>
           </div>
@@ -231,7 +253,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
         </div>
       )}
 
-      {tab === 'calls' && (
+      {view.screen === 'calls' && (
         <ul className="phone-list">
           {state.phone.calls.length === 0 && <li className="blurb">{ui('phone.noCalls')}</li>}
           {state.phone.calls.map((call) => (
@@ -247,7 +269,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
         </ul>
       )}
 
-      {tab === 'social' && (
+      {view.screen === 'social' && (
         <ul className="phone-list">
           {state.phone.feed.length === 0 && <li className="blurb">{ui('phone.noPosts')}</li>}
           {state.phone.feed.map((post) => (
@@ -262,7 +284,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
         </ul>
       )}
 
-      {tab === 'calendar' && (
+      {view.screen === 'calendar' && (
         <ul className="phone-list">
           {state.phone.invites.length === 0 && <li className="blurb">{ui('phone.noEvents')}</li>}
           {state.phone.invites.map((invite) => (
@@ -283,7 +305,7 @@ export function PhonePanel({ state, onChange, onClose }: { state: GameState; onC
         </ul>
       )}
 
-      {tab === 'notifications' && (
+      {view.screen === 'notifications' && (
         <ul className="phone-list">
           {state.phone.notices.length === 0 && <li className="blurb">{ui('phone.noNotifications')}</li>}
           {[...state.phone.notices].reverse().map((notice) => (

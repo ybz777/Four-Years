@@ -1,18 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { assetUrl } from '../assetUrl';
 import { LOCATION_NAMES } from '../game/locations';
 import { pickBackdrop, type Backdrop, type BackdropContext } from '../game/scenes';
 import type { LocationId, Season, Weather } from '../game/types';
 
-/** Remembers the painting of the previous scene so the next one can differ. */
-const shown = { key: '', current: '', previous: '' };
+/** Remembers recent paintings so the next scene can differ without ping-ponging. */
+const shown = { key: '', current: '', recent: [] as string[] };
+
+function artSrc(path: string): string {
+  if (/^(data:|blob:|https?:)/.test(path)) return path;
+  return assetUrl(path);
+}
 
 function choose(c: BackdropContext): Backdrop {
   const key = `${c.location}:${c.seed}:${c.event ?? ''}:${c.moment ?? ''}`;
   if (shown.key !== key) {
-    shown.previous = shown.current;
+    if (shown.current) shown.recent = [...shown.recent, shown.current].slice(-4);
     shown.key = key;
   }
-  const b = pickBackdrop(c, shown.previous || undefined);
+  const b = pickBackdrop(c, shown.recent);
   shown.current = b.id;
   return b;
 }
@@ -68,9 +74,13 @@ export function Painting({
   context?: BackdropContext;
 }) {
   const backdrop = choose(context ?? { location, season, weather, moment: scene, seed: year });
-  const place = backdrop.src;
+  const place = artSrc(backdrop.src);
+  const fallback = artSrc(`/art/places/${location}.jpg`);
   const [failed, setFailed] = useState<string | null>(null);
-  const eventImage = image && failed !== image ? image : null;
+  const [placeFailed, setPlaceFailed] = useState(false);
+  const eventImage = image && failed !== image ? artSrc(image) : null;
+  const paintingSrc = eventImage ?? (placeFailed ? fallback : place);
+  useEffect(() => setPlaceFailed(false), [backdrop.id]);
   const outdoor = Boolean(backdrop.outdoor) && !eventImage;
   const night = weather === 'night' && !backdrop.night && !eventImage;
   const label = LOCATION_NAMES[location];
@@ -81,11 +91,14 @@ export function Painting({
       aria-label={label}
     >
       <img
-        key={eventImage ?? place}
+        key={paintingSrc}
         className="painting"
-        src={eventImage ?? place}
+        src={paintingSrc}
         alt=""
-        onError={() => eventImage && setFailed(eventImage)}
+        onError={() => {
+          if (image && failed !== image) setFailed(image);
+          else setPlaceFailed(true);
+        }}
       />
       {!eventImage && location === 'apartment' && slogan && <p className="slogan-plaque">{slogan}</p>}
       {outdoor && (weather === 'rain' || weather === 'snow' || (season === 'winter' && weather !== 'night')) && (

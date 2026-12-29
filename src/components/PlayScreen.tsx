@@ -8,7 +8,7 @@ import { choose, continueGame, getEvent } from '../game/engine';
 import { LOCATION_NAMES, seasonFor } from '../game/locations';
 import { peoplePresent } from '../game/presence';
 import { conditionLine } from '../game/presentation';
-import { clearGame } from '../game/save';
+import { clearGame, saveGame } from '../game/save';
 import { backdropContext } from '../game/scenes';
 import { gpaText } from '../game/text';
 import { institutionOf } from '../game/world';
@@ -51,6 +51,7 @@ export function PlayScreen({
   const [journal, setJournal] = useState(false);
   const [phone, setPhone] = useState(false);
   const [abandon, setAbandon] = useState(false);
+  const [savedNote, setSavedNote] = useState(false);
   const [auto, setAuto] = useState(false);
   const [fast, setFast] = useState(false);
   const [autoNotice, setAutoNotice] = useState<string | null>(null);
@@ -133,7 +134,7 @@ export function PlayScreen({
         return;
       }
       if (event.key === 'Escape') {
-        setPhone(false);
+        if (phone) return;
         setJournal(false);
         return;
       }
@@ -312,6 +313,19 @@ export function PlayScreen({
               {state.character.origin === 'random' ? ui('play.randomLocked') : ''}
             </p>
             <p className="help">{ui('play.journalHelp')}</p>
+            <div className="row">
+              <button
+                className="primary"
+                onClick={() => {
+                  saveGame(state, 'manual');
+                  setSavedNote(true);
+                }}
+              >
+                {ui('play.save')}
+              </button>
+              <button className="ghost" onClick={onExit}>{ui('play.saveExit')}</button>
+            </div>
+            {savedNote && <p className="help" role="status">{ui('play.saved')}</p>}
             <div>
               {state.memories.length === 0 && <p className="blurb">{ui('play.noMemories')}</p>}
               {state.memories.map((memory, index) => (

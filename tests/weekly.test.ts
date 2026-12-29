@@ -255,7 +255,7 @@ describe('Weekly saves', () => {
 
   it('the installed storage replaces localStorage', () => {
     saveGame(firstWeek(121));
-    expect(store.length).toBe(1);
+    expect(store.getItem('four-years-save-v1')).toBeTruthy();
     setSaveStorage(null);
   });
 });
