@@ -1,10 +1,32 @@
-# Background art still needed
+# Background paintings
 
-Image generation failed in this pass, so no new paintings were added. The game still uses the 15 existing place paintings in `public/art/places/`, each 1280×720 JPEG.
+The game uses the paintings that actually exist in `public/art/places/`. Each file is a separate 1280×720 JPEG. No new paintings were added in this pass: the image generator returned `Failed to generate image, error: Error` and wrote no files.
 
-The registry in `src/game/scenes.ts` accepts a new file as soon as it is dropped into `public/art/places/` and given an entry with location, season, weather, time of day, category, or event tags. Missing files are not referenced, so the game keeps working until the paintings exist.
+## Completed assets
 
-Each painting should be a separate 16:9 hand-painted gouache scene, eye level, warm muted campus palette, no people, no readable text, and open space in the lower left for the event card. Do not replace the existing paintings. Do not use a collage.
+| File | Location | Used for |
+|---|---|---|
+| `quad.jpg` | Quad | Campus scenes, title, menu, credits, character creation |
+| `dorm.jpg` | Dorm room | Freshman housing |
+| `apartment.jpg` | Apartment | Later housing |
+| `library.jpg` | Library | Study scenes |
+| `lecture.jpg` | Lecture hall | Classes and exams |
+| `office.jpg` | Office hours | Faculty meetings |
+| `dining.jpg` | Dining hall | Meals |
+| `cafe.jpg` | Corner cafe | Cafe scenes |
+| `party.jpg` | House near campus | Parties and night social scenes |
+| `career.jpg` | Career fair | Career-fair scenes |
+| `street.jpg` | College street | Street scenes |
+| `store.jpg` | Campus store | Shopping |
+| `clinic.jpg` | Campus clinic | Health scenes |
+| `bus.jpg` | Bus stop | Travel |
+| `graduation.jpg` | Graduation lawn | Ceremony and diploma |
+
+The selector in `src/game/scenes.ts` stays locked to the scene location. Season, weather, time of day, category, and event tags can choose among paintings for that same location. A missing painting falls back to the location file. Until extra files exist, each location has one painting, and season or weather changes the tint and outdoor overlay rather than swapping art.
+
+## Still needed
+
+These files are planned and are not registered, because the files do not exist.
 
 | File | Category | Scene |
 |---|---|---|
@@ -69,3 +91,5 @@ Each painting should be a separate 16:9 hand-painted gouache scene, eye level, w
 | `graduation-hall.jpg` | Special | Commencement hall |
 | `event-holiday.jpg` | Special | Holiday gathering |
 | `event-springfest.jpg` | Special | Spring festival |
+
+Each new painting should be a separate 16:9 hand-painted scene in the existing campus style: eye level, warm muted palette, no people, and no readable text. Do not replace the existing paintings. Do not use a collage.
