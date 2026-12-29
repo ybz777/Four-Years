@@ -1,3 +1,4 @@
+import { readStored, writeStored } from './desktop';
 import { detectLocale, isLocale, type Locale } from './i18n';
 
 /** Player preferences, stored apart from saves so they apply to every life. */
@@ -52,24 +53,14 @@ const listeners = new Set<(settings: Settings) => void>();
 
 export function getSettings(): Settings {
   if (!current) {
-    let raw: string | null = null;
-    try {
-      raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(SETTINGS_KEY);
-    } catch {
-      raw = null;
-    }
-    current = parseSettings(raw);
+    current = parseSettings(readStored(SETTINGS_KEY));
   }
   return current;
 }
 
 export function updateSettings(patch: Partial<Settings>): Settings {
   current = { ...getSettings(), ...patch };
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(current));
-  } catch {
-    // Unavailable storage: the change still applies for this session.
-  }
+  writeStored(SETTINGS_KEY, JSON.stringify(current));
   listeners.forEach((listener) => listener(current!));
   return current;
 }

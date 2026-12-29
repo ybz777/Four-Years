@@ -1,3 +1,5 @@
+import { readStored, writeStored } from '../desktop';
+
 export type Bus = 'music' | 'sfx' | 'ambience' | 'voice';
 export const BUSES: Bus[] = ['music', 'sfx', 'ambience', 'voice'];
 
@@ -48,28 +50,22 @@ export function parseAudioSettings(raw: string | null): AudioSettings {
 }
 
 function read(): AudioSettings {
-  try {
-    return parseAudioSettings(typeof localStorage === 'undefined' ? null : localStorage.getItem(AUDIO_SETTINGS_KEY));
-  } catch {
-    return parseAudioSettings(null);
-  }
+  return parseAudioSettings(readStored(AUDIO_SETTINGS_KEY));
 }
 
-let settings = read();
+let settings: AudioSettings | null = null;
 const listeners = new Set<(settings: AudioSettings) => void>();
 
 export function getAudioSettings(): AudioSettings {
+  if (!settings) settings = read();
   return settings;
 }
 
 export function setAudioSettings(next: Partial<AudioSettings>): void {
-  settings = parseAudioSettings(JSON.stringify({ ...settings, ...next, mute: { ...settings.mute, ...next.mute } }));
-  try {
-    localStorage.setItem(AUDIO_SETTINGS_KEY, JSON.stringify(settings));
-  } catch {
-    // Storage may be unavailable (private mode); the setting still applies for this session.
-  }
-  listeners.forEach((listener) => listener(settings));
+  const current = getAudioSettings();
+  settings = parseAudioSettings(JSON.stringify({ ...current, ...next, mute: { ...current.mute, ...next.mute } }));
+  writeStored(AUDIO_SETTINGS_KEY, JSON.stringify(settings));
+  listeners.forEach((listener) => listener(settings!));
 }
 
 export function subscribeAudio(listener: (settings: AudioSettings) => void): () => void {

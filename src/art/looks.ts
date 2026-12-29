@@ -1,3 +1,4 @@
+import { assetUrl } from '../assetUrl';
 import type { PortraitSpec, PronounId } from '../game/types';
 
 export interface Look {
@@ -66,5 +67,5 @@ export function lookId(spec: PortraitSpec): string {
 }
 
 export function lookSrc(spec: PortraitSpec): string {
-  return `/art/people/look-${lookId(spec)}.png`;
+  return assetUrl(`art/people/look-${lookId(spec)}.png`);
 }

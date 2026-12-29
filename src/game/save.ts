@@ -1,4 +1,5 @@
 import { hasEvent, simSeed, worldSeed } from './engine';
+import { activeSlot, writeSlot } from './slots';
 import { AUTO_END_AFFECTION } from './friendship';
 import type { CastRole, GameState } from './types';
 import { emptyLife } from './week';
@@ -30,6 +31,11 @@ let installed: SaveStorage | null = null;
 
 export function setSaveStorage(store: SaveStorage | null): void {
   installed = store;
+}
+
+/** The store saves, slots, and settings should use. */
+export function saveStorage(): SaveStorage | null {
+  return storage();
 }
 
 const ROLES: CastRole[] = ['roommate', 'friend', 'network', 'interest', 'mentor'];
@@ -229,13 +235,35 @@ function activeKey(): string {
   return SAVE_KEY;
 }
 
-export function saveGame(state: GameState): void {
+/**
+ * Write a value without destroying the previous one if the write fails.
+ * The temporary key is verified before it replaces the live key.
+ */
+export function writeAtomic(key: string, value: string): boolean {
   const s = storage();
-  if (!s) return;
-  const key = activeKey();
+  if (!s) return false;
+  const temp = `${key}.writing`;
   const previous = s.getItem(key);
-  if (previous) s.setItem(key === SAVE_KEY ? 'four-years-autosave-1' : `four-years-autosave-${key.slice(-1)}`, previous);
-  s.setItem(key, JSON.stringify(state));
+  try {
+    s.setItem(temp, value);
+    if (s.getItem(temp) !== value) throw new Error('save verify failed');
+    s.setItem(key, value);
+    if (s.getItem(key) !== value) throw new Error('save verify failed');
+    s.removeItem(temp);
+    return true;
+  } catch {
+    try {
+      if (previous !== null) s.setItem(key, previous);
+      s.removeItem(temp);
+    } catch {
+      // The previous value is the recovery copy kept by the caller.
+    }
+    return false;
+  }
+}
+
+export function saveGame(state: GameState, kind: 'manual' | 'auto' = 'auto'): boolean {
+  return writeSlot(activeSlot(), state, kind);
 }
 
 /** Loads, migrates, and validates the saved game. Unreadable saves are backed up, never deleted. */

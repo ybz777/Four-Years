@@ -9,8 +9,11 @@ import '@fontsource-variable/noto-sans/wght.css';
 import '@fontsource-variable/noto-sans-sc/wght.css';
 import '@fontsource-variable/noto-sans-jp/wght.css';
 import { App } from './App';
+import { bootDesktop } from './desktop';
 import { I18nProvider } from './i18n/react';
 import './styles/global.css';
+
+bootDesktop();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
